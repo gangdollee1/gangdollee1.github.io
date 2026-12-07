@@ -1,0 +1,274 @@
+{
+const $=id=>document.getElementById(id);
+/* ---------- 상태 ---------- */
+let D={prompts:{},story:'',assets:[]};
+let isAdmin=false,cur=null,files=[];
+const local={}; // 방금 올린 이미지: 경로 → 미리보기 URL (배포 전까지 사용)
+const src=p=>local[p]||p;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- GitHub API ---------- */
+function guessRepo(){
+  const h=location.hostname,seg=location.pathname.split('/').filter(Boolean)[0];
+  if(!h.endsWith('.github.io'))return {owner:'',repo:''};
+  const owner=h.replace('.github.io','');
+  return {owner,repo:seg&&!seg.includes('.')?seg:h};
+}
+const cfg=()=>({token:store.get('gh_token')||'',owner:store.get('gh_owner')||guessRepo().owner,repo:store.get('gh_repo')||guessRepo().repo});
+async function gh(path,opt={}){
+  const c=cfg();
+  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`,{...opt,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  if(!r.ok){const t=await r.text();throw new Error(r.status+' '+(JSON.parse(t||'{}').message||''))}
+  return r.json();
+}
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+let saving=Promise.resolve();
+function saveData(mut){
+  // 저장은 한 번에 하나씩: 최신 data.json을 받아 변경을 적용하고 다시 올림
+  saving=saving.then(async()=>{
+    let sha,base=D;
+    try{const f=await gh('data.json');sha=f.sha;base=JSON.parse(unb64(f.content))}catch(e){if(!String(e.message).startsWith('404'))throw e}
+    const next=mut(JSON.parse(JSON.stringify(base)));
+    await gh('data.json',{method:'PUT',body:JSON.stringify({message:'update data',content:b64(JSON.stringify(next,null,2)),sha})});
+    D=next;renderAll();toast('저장했어요 · 사이트 반영까지 1~2분 걸려요');
+  });
+  return saving.catch(e=>{toast('저장 실패: '+e.message);throw e});
+}
+function shrink(file,max=1800){
+  return new Promise(res=>{
+    if(!/^image\/(png|jpe?g|webp)$/.test(file.type))return res(file);
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      if(k===1&&file.size<1.5e6){URL.revokeObjectURL(u);return res(file)}
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(b=>res(b||file),'image/webp',.9);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u;
+  });
+}
+async function uploadImage(file,i=0){
+  const blob=await shrink(file);
+  const ext=blob.type==='image/webp'?'webp':(file.name.split('.').pop()||'png').toLowerCase();
+  const path=`images/${Date.now().toString(36)}-${i}.${ext}`;
+  const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+  await gh(path,{method:'PUT',body:JSON.stringify({message:'add image',content:data})});
+  local[path]=URL.createObjectURL(blob);
+  return path;
+}
+async function removeImage(path){
+  if(!path||!path.startsWith('images/'))return;
+  try{const f=await gh(path);await gh(path,{method:'DELETE',body:JSON.stringify({message:'remove image',sha:f.sha})})}catch(e){}
+}
+
+/* ---------- 알림 ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+
+/* ---------- 라우팅 ---------- */
+function route(){
+  const v=location.hash==='#asset'?'asset':location.hash==='#story'?'story':'profile';
+  $('v-profile').hidden=v!=='profile';$('v-profile2').hidden=v!=='profile';$('v-asset').hidden=v!=='asset';$('v-story').hidden=v!=='story';
+  $('crumb').textContent=v.toUpperCase();
+  for(const [n,k] of [['nProfile','profile'],['nStory','story'],['nAsset','asset']]){if(k===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* ---------- 사원증 ---------- */
+$('flip').addEventListener('click',()=>$('flip').classList.toggle('on'));
+
+/* ---------- Prompt 카드 ---------- */
+const CARDS=[{k:'male',name:'Male',img:'male.webp'},{k:'female',name:'Female',img:'female.webp'},{k:'past',name:'Past',img:'past.webp'}];
+let sel='male';
+const prompts=()=>D.prompts||{};
+function renderCards(){
+  const box=$('pcards');box.textContent='';
+  CARDS.forEach((c,i)=>{
+    const w=document.createElement('div');w.className='pc'+(c.k===sel?' on':'');
+    const im=document.createElement('button');im.className='im';im.setAttribute('aria-label',c.name+' 사진 크게 보기');
+    const img=document.createElement('img');img.src=c.img;img.alt=c.name;im.append(img);
+    im.addEventListener('click',()=>openViewer({title:'Prompt',urls:CARDS.map(x=>x.img),labels:CARDS.map(x=>x.name)},i));
+    const lb=document.createElement('button');lb.className='lb';lb.setAttribute('aria-pressed',String(c.k===sel));
+    const t=document.createElement('span');t.textContent=c.name;const ic=document.createElement('i');ic.textContent=c.k===sel?'−':'+';lb.append(t,ic);
+    lb.addEventListener('click',()=>{if(!$('pedit').hidden)editMode(false);sel=c.k;renderCards();renderPrompt()});
+    w.append(im,lb);box.append(w);
+  });
+}
+function renderPrompt(){
+  const c=CARDS.find(x=>x.k===sel),v=prompts()[sel]||'';
+  $('pTitle').textContent=c.name+' Prompt';
+  $('ptext').textContent=v||(isAdmin?'아직 비어 있어요. 수정을 눌러 프롬프트를 넣어 주세요.':'아직 등록된 프롬프트가 없어요.');
+  $('ptext').classList.toggle('none',!v);$('pCopy').disabled=!v;
+  if($('pedit').hidden)$('pEditBtn').hidden=!isAdmin;
+}
+$('pCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(prompts()[sel]||'');$('pCopy').textContent='복사됨'}catch(e){$('pCopy').textContent='복사 실패'}
+  setTimeout(()=>$('pCopy').textContent='복사',1500);
+});
+function editMode(on){$('pbox').hidden=on;$('pedit').hidden=!on;$('pEditBtn').hidden=on||!isAdmin;$('pSave').hidden=!on;$('pCancel').hidden=!on;$('pCopy').hidden=on;if(on){$('pedit').value=prompts()[sel]||'';$('pedit').focus()}}
+$('pEditBtn').addEventListener('click',()=>editMode(true));
+$('pCancel').addEventListener('click',()=>editMode(false));
+$('pSave').addEventListener('click',async()=>{const v=$('pedit').value.trim(),k=sel;try{await saveData(d=>(d.prompts={...(d.prompts||{}),[k]:v},d));editMode(false)}catch(e){}});
+
+/* 인물 정보 */
+const DEF_INFO=[{k:'직장',v:'SAJANG COMPANY 기록관리실 2기'},{k:'좋아하는 것',v:''},{k:'싫어하는 것',v:''},{k:'액세서리',v:''},{k:'정체',v:'도깨비'}];
+let infoEditing=false;
+const infoRows=()=>Array.isArray(D.info)?D.info:DEF_INFO;
+function renderInfo(){
+  if(infoEditing)return;
+  const dl=$('infoList');dl.textContent='';
+  const rows=infoRows().filter(r=>isAdmin||(r.v&&r.v.trim()));
+  if(!rows.length){const dt=document.createElement('dd');dt.className='e';dt.textContent='아직 공개된 정보가 없어요';dl.append(dt)}
+  for(const r of rows){
+    const dt=document.createElement('dt');dt.textContent=r.k||'항목';
+    const dd=document.createElement('dd');dd.textContent=r.v||'—';if(!r.v)dd.className='e';
+    dl.append(dt,dd);
+  }
+  $('iEdit').hidden=!isAdmin;
+}
+function addRow(r={k:'',v:''}){
+  const w=document.createElement('div');w.className='irow';
+  const k=document.createElement('input');k.className='field';k.value=r.k;k.placeholder='항목';k.setAttribute('aria-label','항목 이름');
+  const v=document.createElement('textarea');v.className='field';v.rows=2;v.value=r.v;v.placeholder='내용';v.setAttribute('aria-label','내용');
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','항목 삭제');x.addEventListener('click',()=>w.remove());
+  w.append(k,x,v);$('infoEdit').append(w);return k;
+}
+function infoMode(on){
+  infoEditing=on;$('infoView').hidden=on;$('infoEdit').hidden=!on;
+  $('iEdit').hidden=on||!isAdmin;$('iAdd').hidden=!on;$('iCancel').hidden=!on;$('iSave').hidden=!on;
+  if(on){$('infoEdit').textContent='';infoRows().forEach(r=>addRow(r))}else renderInfo();
+}
+$('infoPhoto').addEventListener('click',()=>openViewer({title:'이강돌',urls:['male.webp']}));
+$('iEdit').addEventListener('click',()=>infoMode(true));
+$('iCancel').addEventListener('click',()=>infoMode(false));
+$('iAdd').addEventListener('click',()=>addRow().focus());
+$('iSave').addEventListener('click',async()=>{
+  const rows=[...$('infoEdit').querySelectorAll('.irow')].map(w=>{const k=w.querySelector('input'),v=w.querySelector('textarea');return {k:k.value.trim(),v:v.value.trim()}}).filter(r=>r.k||r.v);
+  $('iSave').disabled=true;
+  try{await saveData(d=>(d.info=rows,d));infoMode(false)}catch(e){$('iSave').textContent='저장 실패';setTimeout(()=>$('iSave').textContent='저장',1500)}
+  $('iSave').disabled=false;
+});
+
+/* ---------- STORY ---------- */
+const blocks=[...document.querySelectorAll('.blk[data-field]')];
+function renderBlocks(){
+  renderInfo();
+  for(const b of blocks){
+    const v=D[b.dataset.field],pre=b.querySelector('pre');
+    pre.textContent=v||(isAdmin?'아직 작성하지 않았어요. 수정을 눌러 내용을 넣어 주세요.':'아직 공개된 기록이 없어요.');
+    pre.classList.toggle('none',!v);
+    if(b.querySelector('textarea').hidden)b.querySelector('.eb').hidden=!isAdmin;
+  }
+}
+for(const b of blocks){
+  const ta=b.querySelector('textarea'),pre=b.querySelector('pre'),eb=b.querySelector('.eb'),cb=b.querySelector('.cb'),sb=b.querySelector('.sb'),k=b.dataset.field;
+  const mode=on=>{pre.hidden=on;ta.hidden=!on;eb.hidden=on||!isAdmin;cb.hidden=!on;sb.hidden=!on;if(on){ta.value=D[k]||'';ta.focus()}};
+  eb.addEventListener('click',()=>mode(true));cb.addEventListener('click',()=>mode(false));
+  sb.addEventListener('click',async()=>{sb.disabled=true;try{const v=ta.value.trim();await saveData(d=>(d[k]=v,d));mode(false)}catch(e){}sb.disabled=false});
+}
+
+/* ---------- ASSET ---------- */
+function today(){const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+const CAT_NAME={print:'개인출력',sleeve:'소매넣기'};let cat='print',upOn=false;
+$('upBtn').addEventListener('click',()=>{upOn=!upOn;renderGrid();if(upOn&&!$('title').value)$('title').value=today()+' '});
+document.querySelectorAll('.sg').forEach(b=>b.addEventListener('click',()=>{
+  cat=b.dataset.cat;document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  $('upCat').textContent=CAT_NAME[cat];renderGrid();
+}));
+function renderGrid(){
+  const g=$('grid');g.textContent='';if(!isAdmin)upOn=false;$('upBtn').hidden=!isAdmin;$('upBtn').classList.toggle('on',upOn);$('upPanel').hidden=!upOn;
+  const list=[...(D.assets||[])].filter(it=>(it.cat||'print')===cat).sort((a,b)=>(b.at||0)-(a.at||0));
+  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=CAT_NAME[cat]+' 자료가 아직 없어요';g.append(e);return}
+  for(const it of list){
+    if(!Array.isArray(it.images)||!it.images.length)continue;
+    const b=document.createElement('button');b.className='it';
+    const ph=document.createElement('div');ph.className='ph';
+    const im=document.createElement('img');im.loading='lazy';im.alt=it.title||'자료';im.src=src(it.images[0]);ph.append(im);
+    if(it.images.length>1){const s=document.createElement('span');s.className='badge';s.textContent='+'+(it.images.length-1);ph.append(s)}
+    const t=document.createElement('div');t.className='t';t.textContent=it.title||'제목 없음';
+    b.append(ph,t);b.addEventListener('click',()=>openViewer({...it,urls:it.images.map(src)}));g.append(b);
+  }
+}
+function setFiles(list){
+  files=[...list].filter(f=>f.type.startsWith('image/'));const p=$('prev');p.textContent='';
+  for(const f of files){const im=document.createElement('img');im.alt='';im.src=URL.createObjectURL(f);p.append(im)}
+  $('upMsg').textContent=files.length?files.length+'장 선택됨':'';
+  if(files.length&&!$('title').value)$('title').value=today()+' ';
+}
+$('file').addEventListener('change',e=>setFiles(e.target.files));
+const dr=$('drop');
+dr.addEventListener('dragover',e=>{e.preventDefault();dr.classList.add('over')});
+dr.addEventListener('dragleave',()=>dr.classList.remove('over'));
+dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');setFiles(e.dataTransfer.files)});
+$('upClear').addEventListener('click',()=>{setFiles([]);$('file').value=''});
+$('upGo').addEventListener('click',async()=>{
+  if(!files.length){$('upMsg').textContent='이미지를 먼저 골라 주세요';return}
+  const btn=$('upGo');btn.disabled=true;
+  try{
+    const images=[];
+    for(let i=0;i<files.length;i++){$('upMsg').textContent=`업로드 중 ${i+1}/${files.length}`;images.push(await uploadImage(files[i],i))}
+    const item={id:'a'+Date.now().toString(36),title:$('title').value.trim()||today(),images,at:Date.now(),cat};
+    await saveData(d=>(d.assets=[...(d.assets||[]),item],d));
+    setFiles([]);$('file').value='';$('title').value='';$('upMsg').textContent='';
+  }catch(e){$('upMsg').textContent='등록 실패: '+e.message}
+  btn.disabled=false;
+});
+
+/* ---------- 뷰어 ---------- */
+function openViewer(it,start=0){
+  cur=it;const r=$('rail');r.textContent='';
+  for(const u of it.urls){const s=document.createElement('div');s.className='slide';const im=document.createElement('img');im.src=u;im.alt=it.title||'';s.append(im);r.append(s)}
+  $('mTitle').textContent=it.title||'이미지 보기';
+  const many=it.urls.length>1;$('mPrev').hidden=!many;$('mNext').hidden=!many;
+  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id)$('mEdit').value=it.title||'';
+  $('modal').hidden=false;document.body.style.overflow='hidden';r.scrollLeft=start*r.clientWidth;count();$('mClose').focus();
+}
+function closeViewer(){$('modal').hidden=true;document.body.style.overflow='';cur=null}
+function idx(){const r=$('rail');return Math.round(r.scrollLeft/Math.max(1,r.clientWidth))}
+function count(){if(!cur)return;$('mCnt').textContent=cur.urls.length>1?(idx()+1)+' / '+cur.urls.length:'';if(cur.labels)$('mTitle').textContent=cur.labels[idx()]||cur.title}
+function go(d){const r=$('rail');const n=Math.max(0,Math.min(cur.urls.length-1,idx()+d));r.children[n].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+$('rail').addEventListener('scroll',count,{passive:true});
+$('mPrev').addEventListener('click',()=>go(-1));$('mNext').addEventListener('click',()=>go(1));
+$('mClose').addEventListener('click',closeViewer);
+addEventListener('keydown',e=>{if(!$('login').hidden&&e.key==='Escape'){$('login').hidden=true;return}if($('modal').hidden)return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+$('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),id=cur&&cur.id;if(!v||!id)return;try{await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id)a.title=v}),d));$('mTitle').textContent=v;cur.title=v}catch(e){}});
+let delArm=false;
+$('mDel').addEventListener('click',async()=>{
+  if(!delArm){delArm=true;$('mDel').textContent='한 번 더 누르면 삭제';setTimeout(()=>{delArm=false;$('mDel').textContent='삭제'},3000);return}
+  const it=cur;try{await saveData(d=>(d.assets=(d.assets||[]).filter(a=>a.id!==it.id),d));closeViewer();for(const p of it.images)await removeImage(p)}catch(e){}
+});
+
+/* ---------- 관리자 로그인 ---------- */
+function showAdminBtn(){$('adminBtn').hidden=!(isAdmin||location.hash==='#admin')}
+function setAdmin(on){
+  isAdmin=on;$('adminBtn').textContent=on?'로그아웃':'관리자';$('adminBtn').classList.toggle('on',on);showAdminBtn();renderAll();
+}
+function openLogin(){const c=cfg();$('lgOwner').value=c.owner;$('lgRepo').value=c.repo;$('lgToken').value='';$('lgMsg').textContent='';$('login').hidden=false;$('lgToken').focus()}
+addEventListener('hashchange',()=>{showAdminBtn();if(location.hash==='#admin'&&!isAdmin)openLogin()});
+$('adminBtn').addEventListener('click',()=>{
+  if(isAdmin){store.set('gh_token',null);setAdmin(false);toast('로그아웃했어요');return}
+  openLogin();
+});
+$('lgCancel').addEventListener('click',()=>$('login').hidden=true);
+$('lgForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const owner=$('lgOwner').value.trim(),repo=$('lgRepo').value.trim(),token=$('lgToken').value.trim();
+  if(!owner||!repo||!token){$('lgMsg').textContent='세 칸을 모두 채워 주세요';return}
+  $('lgMsg').textContent='확인 중…';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${owner}/${repo}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+    if(!r.ok)throw new Error(r.status===404?'저장소를 찾을 수 없어요':'토큰을 확인해 주세요');
+    const j=await r.json();if(!j.permissions||!j.permissions.push)throw new Error('이 토큰에는 쓰기 권한이 없어요');
+    store.set('gh_owner',owner);store.set('gh_repo',repo);store.set('gh_token',token);
+    $('login').hidden=true;setAdmin(true);toast('관리자 모드');
+  }catch(err){$('lgMsg').textContent=err.message}
+});
+
+/* ---------- 시작 ---------- */
+function renderAll(){renderCards();renderPrompt();renderBlocks();renderGrid()}
+renderAll();
+fetch('data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j)D={...D,...j};renderAll()}).catch(()=>renderAll());
+if(store.get('gh_token'))setAdmin(true);else{showAdminBtn();if(location.hash==='#admin')openLogin()}
+}

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이강돌 · SC-02-016</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Song+Myung&display=swap">
+<style>
+/* VOICE: 사내 인트라넷처럼 차갑고 단정하게, 조용한 은빛 디테일
+   IDEA: SAJANG COMPANY 내부 네트워크의 사원 열람 페이지
+   PICTURE: 손에 쥐고 뒤집을 수 있는 실물 사원증
+   COLOUR and TYPE: 먹색 바탕 + 은색 선 + 녹색 상태등 하나 / Cinzel + Noto Sans KR
+   LAYOUT: 상단 바, 단일 컬럼, 하단 PROFILE·ASSET 탭 */
+:root{color-scheme:dark;--bg:#0c0f14;--panel:#121722;--line:#262d3a;--ink:#eef1f5;--mute:#8d96a5;--silver:#c9ced6;--ok:#3ddc84;--warn:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.btn:hover{border-color:#3a4354}
+.btn.pri{background:var(--ink);color:#0c0f14;border-color:var(--ink);font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:370px){.chip{display:none}}
+</style>
+</head>
+<body>
+<div class="wisps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><svg class="bgc c1"><use href="#cloud"/></svg><svg class="bgc c2"><use href="#cloud"/></svg></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="curl" d="M20 0A20 20 0 0 0 -20 0A15 15 0 0 0 10 0A10 10 0 0 0 -10 0A5 5 0 0 0 0 0"/>
+    <linearGradient id="cfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f38"/><stop offset="1" stop-color="#11151c"/></linearGradient>
+    <symbol id="cloud" viewBox="0 0 250 110">
+      <path d="M16 84A20 20 0 0 1 42 58A28 28 0 0 1 96 40A25 25 0 0 1 146 50A19 19 0 0 1 174 78Q120 92 16 84Z" fill="url(#cfill)"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2">
+        <path d="M16 84A20 20 0 0 1 42 58A28 28 0 0 1 96 40A25 25 0 0 1 146 50A19 19 0 0 1 174 78"/>
+        <path d="M16 84Q100 92 174 78Q204 72 222 80"/>
+        <use href="#curl" transform="translate(64 70) scale(.78)"/>
+        <use href="#curl" transform="translate(112 62) scale(-1 1)"/>
+        <use href="#curl" transform="translate(150 70) scale(.58)"/>
+        <use href="#curl" transform="translate(231 79) scale(-.42 .42)"/>
+      </g>
+    </symbol>
+    <symbol id="wisp" viewBox="0 0 40 60"><path fill="currentColor" d="M20 2C25 13 36 21 36 38A16 16 0 0 1 4 38C4 29 11 23 14 13C16 19 18 21 20 23C21.5 15 20.5 8 20 2Z"/><ellipse cx="20" cy="42" rx="7" ry="9" fill="#fff" opacity=".7"/></symbol>
+    <symbol id="horn" viewBox="0 0 20 14"><path fill="currentColor" d="M2 13C2 8 3.6 3.6 6.6.6 5.9 4.6 6.2 8.8 7.6 13ZM18 13C18 8 16.4 3.6 13.4.6 14.1 4.6 13.8 8.8 12.4 13Z"/></symbol>
+  </defs>
+</svg>
+
+<style>
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='96'%3E%3Cg fill='none' stroke='%23c9ced6' stroke-opacity='.05' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 30A12 12 0 0 0 6 30A9 9 0 0 0 24 30A6 6 0 0 0 12 30A3 3 0 0 0 18 30'/%3E%3Cpath d='M96 78A12 12 0 0 0 72 78A9 9 0 0 0 90 78A6 6 0 0 0 78 78A3 3 0 0 0 84 78'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+.top{position:sticky;top:0;z-index:20;background:rgba(12,15,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:64px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:16px;white-space:nowrap}
+.ttl{display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.crumb{color:var(--mute);font-size:12px;letter-spacing:.16em;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);margin-left:auto;flex:none;box-shadow:0 0 10px rgba(61,220,132,.6)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;letter-spacing:.06em;white-space:nowrap;background:var(--panel)}
+
+</style>
+<header class="top"><div class="wrap">
+  <div class="ttl"><span class="brand"><svg class="horns" aria-hidden="true"><use href="#horn"/></svg>GANGDOL ARCHIVE</span><span class="crumb" id="crumb">PROFILE</span></div>
+  <span class="dot" aria-label="접속 중"></span><span class="chip">SC-02-016</span><button class="admin" id="adminBtn" hidden>관리자</button>
+</div></header>
+
+<style>
+.head{padding:36px 0 8px;position:relative}
+.head>*{position:relative;z-index:1}
+.head>.cl{position:absolute;z-index:0;pointer-events:none;color:var(--silver)}
+.cl.a{width:min(62vw,300px);aspect-ratio:250/110;right:-28px;top:-6px;opacity:.5;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{translate:-12px 4px}}
+.back .bc{width:46%;aspect-ratio:250/110;color:#cfd3d9;opacity:.75;margin:-2% 0 2%}
+.eyebrow{color:var(--mute);font-size:13px;letter-spacing:.12em}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--panel);white-space:nowrap}
+.sub{color:var(--mute);margin:10px 0 0;font-size:15px}
+.sec{margin-top:30px}
+.sech{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sech b{font-size:17px}.sech span{color:var(--mute);font-size:13px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;perspective:1600px}
+.flip{position:relative;width:100%;aspect-ratio:1086/1448;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);display:block}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.back{transform:rotateY(180deg);background:#000}
+.back.old::before{content:"";position:absolute;inset:3.2%;border:1px solid rgba(220,224,230,.45);border-radius:12px;pointer-events:none}
+.slot{width:28%;height:3.4%;border:2px solid #d8dbe0;border-radius:99px;margin-bottom:8%}
+.back h3{margin:0;font-size:clamp(15px,4.6vw,24px);letter-spacing:.28em;font-weight:500}
+.back .rule{width:70%;border-top:1px solid rgba(220,224,230,.5);margin:4% 0;position:relative}
+.back .tag{font-size:clamp(10px,2.6vw,13px);letter-spacing:.3em}
+.terms{font-family:"Noto Sans KR",sans-serif;font-size:clamp(11px,2.9vw,14px);line-height:1.8;color:#c8ccd2;margin:3% 0 0;padding:0;list-style:none;text-align:left;width:100%}
+.terms li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.terms li span{color:#8e949d;display:inline-block;width:5.5em}
+.found{margin-top:auto;font-size:clamp(10px,2.4vw,12px);letter-spacing:.18em;color:#a9aeb6}
+.bars{height:9%;width:78%;margin-top:4%;background:repeating-linear-gradient(90deg,#e9ebee 0 3px,transparent 3px 5px,#e9ebee 5px 6px,transparent 6px 10px,#e9ebee 10px 14px,transparent 14px 16px)}
+</style>
+<main>
+<section id="v-profile" class="wrap">
+  <div class="head">
+    <svg class="cl a" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="fl g" aria-hidden="true"><use href="#wisp"/></svg>
+    <svg class="fl b" aria-hidden="true"><use href="#wisp"/></svg>
+    <div class="eyebrow">GANGDOL LEE</div>
+    <div class="hrow"><h1>개인프로필</h1></div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><b>사원증</b><span>카드를 탭하면 뒤집기</span></div>
+    <div class="stage">
+      <button class="flip" id="flip" aria-label="사원증 뒤집기">
+        <div class="face"><img src="card.webp" alt="SAJANG COMPANY 인턴 사원증 앞면, 이강돌"></div>
+        <div class="face back"><img src="card-back.webp" alt="SAJANG COMPANY 인턴 사원증 뒷면, 이강돌"></div>
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px}
+.pc.on{border-color:#4a5468}
+.pc .im{display:block;width:100%;aspect-ratio:3/4;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#1a202b}
+.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .lb{margin-top:8px;width:100%;min-height:42px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#0f131b;font-size:15px}
+.pc .lb[aria-pressed=true]{border-color:var(--silver);background:#1b2130}
+.pc .lb i{font-style:normal;color:var(--mute)}
+.prompt{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.phd b{font-size:17px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.pbox{background:#0c0f14;border:1px solid var(--line);border-radius:12px;padding:16px}
+.prompt pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 "Noto Sans KR",sans-serif;color:#d6dae1}
+.prompt pre.none{color:var(--mute)}
+.prompt textarea{width:100%;min-height:220px;background:#0c0f14;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16px;line-height:1.7}
+.prow{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+@media(max-width:360px){.pc .lb{font-size:13px;padding:0 7px}}
+</style>
+<section class="wrap sec" id="v-profile2">
+  <div class="sech"><b>Prompt</b><span>사진을 탭하면 크게 보기</span></div>
+  <div class="pcards" id="pcards"></div>
+  <div class="prompt">
+    <div class="phd"><b id="pTitle">Male Prompt</b><button class="btn sm" id="pCopy">복사</button></div>
+    <div class="pbox" id="pbox"><pre id="ptext"></pre></div>
+    <textarea id="pedit" hidden aria-label="프롬프트 편집"></textarea>
+    <div class="prow"><button class="btn" id="pEditBtn" hidden>수정</button><button class="btn" id="pCancel" hidden>취소</button><button class="btn pri" id="pSave" hidden>저장</button></div>
+  </div>
+</section>
+
+<style>
+.admin{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}
+.admin.on{background:var(--ink);color:#0c0f14}
+.up{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:20px}
+.drop{display:flex;align-items:center;justify-content:center;min-height:96px;border:1px dashed #3a4354;border-radius:14px;color:var(--mute);font-size:14px;text-align:center;padding:12px;cursor:pointer}
+.drop.over{border-color:var(--silver);color:var(--ink)}
+.prev{display:flex;gap:8px;overflow-x:auto;margin-top:12px}
+.prev img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line)}
+.prev img:first-child{outline:2px solid var(--silver)}
+.field{width:100%;min-height:44px;margin-top:12px;background:#0c0f14;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}
+.msg{font-size:13px;color:var(--mute);margin:10px 0 0;min-height:1em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.it{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);padding:0;text-align:left}
+.it .ph{position:relative;aspect-ratio:1;background:#1a202b}
+.it img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;right:10px;bottom:10px;background:rgba(10,12,16,.85);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.it .t{padding:14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:22px}
+.sg{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px}
+.sg[aria-selected=true]{background:var(--ink);color:#0c0f14;font-weight:700}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
+</style>
+<section id="v-asset" class="wrap" hidden>
+  <div class="head">
+    <div class="eyebrow">SC / INTERNAL ARCHIVE</div>
+    <div class="hrow"><h1>ASSET</h1><button class="admin" id="upBtn" hidden>업로드</button></div>
+    <p class="sub">개인 보관용 자료</p>
+  </div>
+  <div class="seg" role="tablist" aria-label="자료 분류"><button class="sg" role="tab" data-cat="print" aria-selected="true">개인출력</button><button class="sg" role="tab" data-cat="sleeve" aria-selected="false">소매넣기</button></div>
+  <div class="up" id="upPanel" hidden>
+    <label class="drop" id="drop" for="file">이미지를 선택하거나 끌어다 놓기<br>여러 장이면 첫 장이 대표 사진이 돼요<br><b id="upCat">개인출력</b>에 등록돼요</label>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <div class="prev" id="prev"></div>
+    <input class="field" id="title" placeholder="제목 (예: 261206 @작가명)" aria-label="자료 제목">
+    <div class="prow"><button class="btn" id="upClear">비우기</button><button class="btn pri" id="upGo">자료 등록</button></div>
+    <p class="msg" id="upMsg"></p>
+  </div>
+  <div class="grid" id="grid"><div class="empty">불러오는 중…</div></div>
+</section>
+
+<style>
+.toc{display:flex;gap:8px;overflow-x:auto;margin-top:20px}
+.toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--panel)}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.blk h2{font-size:20px;margin:0 0 4px}
+.blk .en{font-family:Cinzel,serif;color:var(--mute);font-size:12px;letter-spacing:.2em;margin-bottom:14px}
+.blk pre{margin:0;white-space:pre-wrap;font:15px/1.85 "Noto Sans KR",sans-serif;color:#d6dae1}
+.blk pre.none{color:var(--mute)}
+.port{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:16px;align-items:start}
+.thumb{display:block;width:100%;aspect-ratio:3/4;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1a202b}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;font-size:15px;line-height:1.5}
+.info dt{color:var(--mute);white-space:nowrap}
+.info dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.info dd.e{color:#525b6b}
+.info .st{color:var(--ok)}
+#infoView .info dt{padding-right:16px}
+#infoView .info{gap:0}#infoView .info dt{padding-right:14px}#infoView .info dt,#infoView .info dd{padding:11px 0;border-bottom:1px solid var(--line)}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.irow:first-child{border-top:0;padding-top:0}
+.irow textarea.field{grid-column:1/-1;min-height:64px;padding:10px 12px;line-height:1.5;resize:vertical}
+.irow .field{margin:0;min-width:0}
+.irow .x{border:1px solid var(--line);border-radius:10px;background:#0c0f14;color:var(--mute)}
+@media(max-width:360px){.port{grid-template-columns:minmax(0,92px) minmax(0,1fr)}.info{font-size:14px}}
+.blk textarea{width:100%;min-height:260px;background:#0c0f14;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;line-height:1.7}
+</style>
+<section id="v-story" class="wrap" hidden>
+  <div class="head">
+    <div class="eyebrow">PERSONAL RECORD</div>
+    <div class="hrow"><h1>인물 기록</h1><span class="pill">열람 등급 · 일반</span></div>
+    <p class="sub">인물소개</p>
+  </div>
+  <article class="blk">
+    <h2>인물 정보</h2><div class="en">PROFILE</div>
+    <div class="port">
+      <button class="thumb" id="infoPhoto" aria-label="사진 크게 보기"><img src="male.webp" alt="이강돌"></button>
+      <dl class="info">
+        <dt>이름</dt><dd>이강돌</dd>
+        <dt>ID</dt><dd>GANGDOL_LEE</dd>
+        <dt>부서</dt><dd>기록관리실</dd>
+        <dt>구분</dt><dd>인턴</dd>
+        <dt>발급</dt><dd>2026. 10. 25</dd>
+        <dt>상태</dt><dd class="st">ACTIVE</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="blk" id="infoBlk">
+    <h2>캐릭터 설정</h2><div class="en">DETAILS</div>
+    <div id="infoView">
+      <dl class="info" id="infoList"></dl>
+    </div>
+    <div id="infoEdit" hidden></div>
+    <div class="prow"><button class="btn" id="iAdd" hidden>+ 항목 추가</button><button class="btn" id="iEdit" hidden>수정</button><button class="btn" id="iCancel" hidden>취소</button><button class="btn pri" id="iSave" hidden>저장</button></div>
+  </article>
+  <article class="blk" id="b-story" data-field="story">
+    <h2>기타 스토리</h2><div class="en">STORIES</div>
+    <pre></pre><textarea hidden aria-label="기타 스토리 편집"></textarea>
+    <div class="prow"><button class="btn eb" hidden>수정</button><button class="btn cb" hidden>취소</button><button class="btn pri sb" hidden>저장</button></div>
+  </article>
+</section>
+
+<style>
+.foot{max-width:560px;margin:44px auto 0;padding:20px;color:#5f6877;font-size:12px;line-height:1.7;border-top:1px solid var(--line)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(12,15,20,.95);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:14px;color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.1em;border:1px solid transparent}
+.nav a[aria-current=page]{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.nav svg{width:24px;height:24px}
+</style>
+<footer class="foot">이곳의 모든 기록과 그림은 AI와 함께 만들었습니다.<br>찾아 주셔서 감사합니다.</footer>
+<nav class="nav"><div class="in">
+  <a href="#profile" id="nProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></svg>PROFILE</a>
+  <a href="#story" id="nStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>STORY</a>
+  <a href="#asset" id="nAsset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>ASSET</a>
+</div></nav>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,9,.94);display:flex;flex-direction:column}
+.mbar{display:flex;align-items:center;gap:8px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+.mbar .mt{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{color:var(--mute);font-size:14px;white-space:nowrap}
+.rail{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:8px 16px}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(18,23,34,.85);font-size:22px}
+.arrow.l{left:12px}.arrow.r{right:12px}
+.mfoot{display:flex;gap:8px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.danger{color:var(--warn)}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="이미지 보기">
+  <div class="mbar"><span class="mt" id="mTitle">이미지 보기</span><span class="cnt" id="mCnt"></span><button class="btn" id="mClose" aria-label="닫기">✕</button></div>
+  <div class="rail" id="rail"></div>
+  <button class="arrow l" id="mPrev" aria-label="이전">‹</button><button class="arrow r" id="mNext" aria-label="다음">›</button>
+  <div class="mfoot" id="mAdmin" hidden>
+    <input class="field" id="mEdit" style="margin:0;flex:1 1 200px" aria-label="제목 수정">
+    <button class="btn" id="mSave">제목 저장</button>
+    <button class="btn danger" id="mDel">삭제</button>
+  </div>
+</div>
+
+<style>
+@media(max-width:430px){.top .dot{display:none}.brand{font-size:15px}}
+.lg{position:fixed;inset:0;z-index:60;background:rgba(5,6,9,.8);display:flex;align-items:center;justify-content:center;padding:20px}
+.lg form{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.lg h2{margin:0 0 6px;font-size:20px}
+.lg p{margin:0;color:var(--mute);font-size:14px}
+.lg label{display:block;margin-top:14px;font-size:14px;color:var(--mute)}
+.lg .field{margin-top:6px}
+.toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:70;background:var(--ink);color:#0c0f14;border-radius:999px;padding:10px 16px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+</style>
+<div class="lg" id="login" hidden>
+  <form id="lgForm">
+    <h2>관리자 인증</h2>
+    <p>GitHub 토큰은 이 기기 브라우저에만 저장돼요.</p>
+    <label for="lgOwner">GitHub 아이디</label><input class="field" id="lgOwner" autocomplete="username" autocapitalize="off">
+    <label for="lgRepo">저장소 이름</label><input class="field" id="lgRepo" autocapitalize="off">
+    <label for="lgToken">토큰</label><input class="field" id="lgToken" type="password" autocomplete="off" placeholder="github_pat_…">
+    <p class="msg" id="lgMsg"></p>
+    <div class="prow"><button type="button" class="btn" id="lgCancel">취소</button><button class="btn pri">인증하기</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<style id="theme">
+/* 자유로운 도깨비 테마: 맑은 하늘 바탕 + 먹선 구름 + 오드아이 두 빛(연두·하늘) 도깨비불 */
+:root,:root[data-theme]{color-scheme:light;--bg:#e6f0f5;--panel:rgba(255,255,255,.74);--line:#cddae3;--ink:#16202b;--mute:#5b6b79;--silver:#7f93a5;--g:#8fcf2c;--b:#3fa6e6;--ok:#4f8f10}
+body{background-color:#e6f0f5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='96'%3E%3Cg fill='none' stroke='%234a6a82' stroke-opacity='.07' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 30A12 12 0 0 0 6 30A9 9 0 0 0 24 30A6 6 0 0 0 12 30A3 3 0 0 0 18 30'/%3E%3Cpath d='M96 78A12 12 0 0 0 72 78A9 9 0 0 0 90 78A6 6 0 0 0 78 78A3 3 0 0 0 84 78'/%3E%3C/g%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(800px 480px at 88% -6%,rgba(63,166,230,.22),transparent 62%),radial-gradient(700px 460px at -10% 38%,rgba(143,207,44,.16),transparent 60%),linear-gradient(180deg,#d7e9f3 0%,#e9f2f2 55%,#f1f5ee 100%)}
+#cfill stop:first-child{stop-color:#ffffff}#cfill stop:last-child{stop-color:#dfeaf2}
+h1{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;font-size:40px;letter-spacing:.01em}
+.blk h2,.sech b,.phd b{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;letter-spacing:.02em}
+.blk h2{font-size:23px}.sech b,.phd b{font-size:19px}
+.eyebrow{font-family:Cinzel,serif;font-weight:700;letter-spacing:.24em;background:linear-gradient(90deg,#5c9a12,#1f86c8);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.top{background:rgba(255,255,255,.72);border-bottom-color:rgba(160,185,200,.45)}
+.brand{display:inline-flex;align-items:center;gap:7px}
+.horns{width:20px;height:14px;flex:none;color:#fff;filter:drop-shadow(0 0 1px rgba(20,30,40,.7)) drop-shadow(0 1px 2px rgba(20,30,40,.25))}
+.dot{background:var(--g);box-shadow:0 0 6px var(--g),0 0 16px rgba(143,207,44,.6)}
+.chip,.btn,.admin,.pill{background:rgba(255,255,255,.8);border-color:var(--line)}
+.admin.on{background:var(--ink);color:#fff}
+.btn.pri,.sg[aria-selected=true]{background:linear-gradient(135deg,#c9ef86,#a8dcff);border-color:transparent;color:#10202c}
+.field,.pbox,.prompt textarea,.blk textarea,.lg .field{background:#fff;color:var(--ink)}
+.prompt pre,.blk pre{color:#22303d}
+.blk,.prompt,.pc,.seg,.up{box-shadow:0 10px 30px rgba(40,80,110,.08);backdrop-filter:blur(6px)}
+.stage{transform:rotate(-1.2deg);border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--g),rgba(255,255,255,.5) 45%,var(--b)) border-box;box-shadow:0 18px 40px rgba(40,80,110,.16)}
+.pc:nth-child(1){transform:rotate(-1.5deg)}.pc:nth-child(3){transform:rotate(1.5deg)}
+.pc.on{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--g),var(--b)) border-box}
+.pc .im,.thumb,.it .ph{background:#e3ecf2}
+.pc .lb{background:#f3f7fa}.pc .lb[aria-pressed=true]{border-color:var(--b);background:#e5f3fc}.pc .lb[aria-pressed=true] i{color:var(--b)}
+.it{background:#fff}
+.drop{border-color:#a9bccb}
+.nav{background:rgba(255,255,255,.88);border-top-color:rgba(160,185,200,.45)}
+.nav a[aria-current=page]{background:#fff;border-color:var(--line);box-shadow:inset 0 -3px 0 var(--b)}
+.nav a[aria-current=page] svg{color:var(--b)}
+.info .st{color:var(--ok)}
+#infoView .info dt{padding-right:16px}
+.foot{color:#6c7b88;text-align:center}
+.toast{background:var(--ink);color:#fff}
+.modal{--ink:#eef1f5;--panel:#121722;--line:#262d3a;--mute:#8d96a5;color:#eef1f5}
+.modal .btn{background:#121722;border-color:#262d3a;color:#eef1f5}
+.lg{--panel:#fff}
+.cl.a{color:#5f7d93;opacity:.75}
+.fl{position:absolute;z-index:0;pointer-events:none;aspect-ratio:40/60;animation:flick 3.2s ease-in-out infinite alternate}
+.fl.g{width:30px;right:74px;top:92px;color:var(--g);filter:drop-shadow(0 0 6px var(--g)) drop-shadow(0 0 16px rgba(143,207,44,.55))}
+.fl.b{width:21px;right:24px;top:116px;color:var(--b);filter:drop-shadow(0 0 6px var(--b)) drop-shadow(0 0 16px rgba(63,166,230,.55));animation-delay:-1.4s;animation-duration:2.6s}
+@keyframes flick{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.07,.95)}100%{transform:translateY(-2px) scale(.95,1.06)}}
+.wisps{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.wisps i{position:absolute;bottom:-24px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 45%,transparent 72%);box-shadow:0 0 14px var(--c);opacity:0;animation:rise 19s linear infinite}
+.wisps i:nth-child(1){left:8%;--c:var(--g);animation-delay:-2s}
+.wisps i:nth-child(2){left:27%;--c:var(--b);animation-delay:-9s;animation-duration:23s}
+.wisps i:nth-child(3){left:51%;--c:var(--g);animation-delay:-15s;width:6px;height:6px}
+.wisps i:nth-child(4){left:70%;--c:var(--b);animation-delay:-5s;animation-duration:21s}
+.wisps i:nth-child(5){left:88%;--c:var(--g);animation-delay:-12s;width:6px;height:6px}
+.wisps i:nth-child(6){left:40%;--c:var(--b);animation-delay:-18s;animation-duration:26s}
+.wisps .bgc{position:absolute;aspect-ratio:250/110;color:#7f9bb0;opacity:.35;animation:float 70s linear infinite}
+.wisps .bgc.c1{width:220px;top:38%;left:-240px}
+.wisps .bgc.c2{width:150px;top:72%;left:-170px;opacity:.25;animation-duration:95s;animation-delay:-40s}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.85}55%{transform:translate(14px,-55vh)}88%{opacity:.5}100%{transform:translate(-8px,-112vh);opacity:0}}
+@keyframes float{to{translate:calc(100vw + 480px) 0}}
+@media(max-width:380px){.fl.g{right:58px}.fl.b{right:14px}h1{font-size:36px}}
+</style>
+<script src="app.js"></script>
+</body>
+</html>
