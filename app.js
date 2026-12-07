@@ -1,7 +1,7 @@
 {
 const $=id=>document.getElementById(id);
 /* ---------- 상태 ---------- */
-let D={prompts:{},story:'',assets:[]};
+let D={prompts:{},outfits:{},story:'',assets:[]};
 let isAdmin=false,cur=null,files=[];
 const local={}; // 방금 올린 이미지: 경로 → 미리보기 URL (배포 전까지 사용)
 const src=p=>local[p]||p;
@@ -12,7 +12,7 @@ function guessRepo(){
   const h=location.hostname,seg=location.pathname.split('/').filter(Boolean)[0];
   if(!h.endsWith('.github.io'))return {owner:'',repo:''};
   const owner=h.replace('.github.io','');
-  return {owner,repo:seg&&!seg.includes('.')?seg:h};
+  return {owner,repo:seg&&!/\.html?$/i.test(seg)?seg:h};
 }
 const cfg=()=>({token:store.get('gh_token')||'',owner:store.get('gh_owner')||guessRepo().owner,repo:store.get('gh_repo')||guessRepo().repo});
 async function gh(path,opt={}){
@@ -81,36 +81,95 @@ $('flip').addEventListener('click',()=>$('flip').classList.toggle('on'));
 
 /* ---------- Prompt 카드 ---------- */
 const CARDS=[{k:'male',name:'Male',img:'male.webp'},{k:'female',name:'Female',img:'female.webp'},{k:'past',name:'Past',img:'past.webp'}];
-let sel='male';
-const prompts=()=>D.prompts||{};
+let sel='male',open=true;
+const KINDS={prompts:'프롬프트'};
+const panels=[...document.querySelectorAll('#pPanels .prompt[data-kind]')];
 function renderCards(){
   const box=$('pcards');box.textContent='';
   CARDS.forEach((c,i)=>{
-    const w=document.createElement('div');w.className='pc'+(c.k===sel?' on':'');
+    const on=open&&c.k===sel;
+    const w=document.createElement('div');w.className='pc'+(on?' on':'');
     const im=document.createElement('button');im.className='im';im.setAttribute('aria-label',c.name+' 사진 크게 보기');
     const img=document.createElement('img');img.src=c.img;img.alt=c.name;im.append(img);
     im.addEventListener('click',()=>openViewer({title:'Prompt',urls:CARDS.map(x=>x.img),labels:CARDS.map(x=>x.name)},i));
-    const lb=document.createElement('button');lb.className='lb';lb.setAttribute('aria-pressed',String(c.k===sel));
-    const t=document.createElement('span');t.textContent=c.name;const ic=document.createElement('i');ic.textContent=c.k===sel?'−':'+';lb.append(t,ic);
-    lb.addEventListener('click',()=>{if(!$('pedit').hidden)editMode(false);sel=c.k;renderCards();renderPrompt()});
+    const lb=document.createElement('button');lb.className='lb';lb.setAttribute('aria-pressed',String(on));lb.setAttribute('aria-expanded',String(on));
+    const t=document.createElement('span');t.textContent=c.name;const ic=document.createElement('i');ic.textContent=on?'−':'+';lb.append(t,ic);
+    lb.addEventListener('click',()=>{panels.forEach(p=>p._mode&&p._mode(false));oMode(false);if(c.k===sel)open=!open;else{sel=c.k;open=true;osel=0}renderCards();renderPrompt()});
     w.append(im,lb);box.append(w);
   });
 }
 function renderPrompt(){
-  const c=CARDS.find(x=>x.k===sel),v=prompts()[sel]||'';
-  $('pTitle').textContent=c.name+' Prompt';
-  $('ptext').textContent=v||(isAdmin?'아직 비어 있어요. 수정을 눌러 프롬프트를 넣어 주세요.':'아직 등록된 프롬프트가 없어요.');
-  $('ptext').classList.toggle('none',!v);$('pCopy').disabled=!v;
-  if($('pedit').hidden)$('pEditBtn').hidden=!isAdmin;
+  $('pPanels').hidden=!open;
+  const c=CARDS.find(x=>x.k===sel);
+  for(const p of panels){
+    const kind=p.dataset.kind,v=(D[kind]||{})[sel]||'',pre=p.querySelector('pre');
+    p.querySelector('.pt').textContent=c.name+' '+p.dataset.label;
+    pre.textContent=v||(isAdmin?'아직 비어 있어요. 수정을 눌러 '+KINDS[kind]+'를 넣어 주세요.':'아직 등록된 '+KINDS[kind]+'가 없어요.');
+    pre.classList.toggle('none',!v);p.querySelector('.pcp').disabled=!v;
+    if(p.querySelector('textarea').hidden)p.querySelector('.pe').hidden=!isAdmin;
+  }
+  renderOutfit();
 }
-$('pCopy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(prompts()[sel]||'');$('pCopy').textContent='복사됨'}catch(e){$('pCopy').textContent='복사 실패'}
-  setTimeout(()=>$('pCopy').textContent='복사',1500);
+for(const p of panels){
+  const kind=p.dataset.kind,ta=p.querySelector('textarea'),box=p.querySelector('.pbox'),pe=p.querySelector('.pe'),pcan=p.querySelector('.pcan'),psv=p.querySelector('.psv'),pcp=p.querySelector('.pcp');
+  p._mode=on=>{box.hidden=on;ta.hidden=!on;pe.hidden=on||!isAdmin;psv.hidden=!on;pcan.hidden=!on;pcp.hidden=on;if(on){ta.value=(D[kind]||{})[sel]||'';ta.focus()}};
+  pcp.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText((D[kind]||{})[sel]||'');pcp.textContent='복사됨'}catch(e){pcp.textContent='복사 실패'}
+    setTimeout(()=>pcp.textContent='복사',1500);
+  });
+  pe.addEventListener('click',()=>p._mode(true));
+  pcan.addEventListener('click',()=>p._mode(false));
+  psv.addEventListener('click',async()=>{const v=ta.value.trim(),k=sel;psv.disabled=true;try{await saveData(d=>(d[kind]={...(d[kind]||{}),[k]:v},d));p._mode(false)}catch(e){}psv.disabled=false});
+}
+
+
+/* 복장: 카드마다 여러 벌 (이름 + 프롬프트) */
+let osel=0,oNew=false,oEditing=false;
+function outfitList(k){const v=(D.outfits||{})[k];if(Array.isArray(v))return v;if(typeof v==='string'&&v)return [{name:'기본',text:v}];return []}
+function renderOutfit(){
+  if(oEditing)return;
+  const c=CARDS.find(x=>x.k===sel),list=outfitList(sel);
+  if(osel>=list.length)osel=Math.max(0,list.length-1);
+  $('oPanel').hidden=!list.length&&!isAdmin;
+  $('oTitle').textContent=c.name+' Outfit';
+  const t=$('otabs');t.textContent='';
+  list.forEach((o,i)=>{const b=document.createElement('button');b.className='ot';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===osel));b.textContent=o.name||'복장 '+(i+1);b.addEventListener('click',()=>{osel=i;renderOutfit()});t.append(b)});
+  if(isAdmin){const a=document.createElement('button');a.className='ot add';a.textContent='+ 복장 추가';a.addEventListener('click',()=>{oNew=true;oMode(true)});t.append(a)}
+  const cur=list[osel];
+  $('otext').textContent=cur?(cur.text||'아직 비어 있어요.'):(isAdmin?'복장이 없어요. + 복장 추가를 눌러 회사 유니폼, 일상복처럼 만들어 보세요.':'');
+  $('otext').classList.toggle('none',!cur||!cur.text);
+  $('oCopy').disabled=!cur||!cur.text;
+  $('oEdit').hidden=!isAdmin||!cur;$('oDel').hidden=!isAdmin||!cur;
+}
+function oMode(on){
+  oEditing=on;$('obox').hidden=on;$('oedit').hidden=!on;$('otabs').hidden=on;
+  $('oSave').hidden=!on;$('oCancel').hidden=!on;$('oCopy').hidden=on;
+  if(on){$('oEdit').hidden=true;$('oDel').hidden=true;const cur=oNew?{name:'',text:''}:outfitList(sel)[osel]||{name:'',text:''};$('oname').value=cur.name||'';$('oarea').value=cur.text||'';$('oname').focus()}
+  else{oNew=false;renderOutfit()}
+}
+$('oEdit').addEventListener('click',()=>{oNew=false;oMode(true)});
+$('oCancel').addEventListener('click',()=>oMode(false));
+$('oSave').addEventListener('click',async()=>{
+  const name=$('oname').value.trim()||'복장',text=$('oarea').value.trim(),k=sel,idx=osel,isNew=oNew;
+  $('oSave').disabled=true;
+  try{
+    await saveData(d=>{const all={...(d.outfits||{})};let l=Array.isArray(all[k])?[...all[k]]:(typeof all[k]==='string'&&all[k]?[{name:'기본',text:all[k]}]:[]);
+      if(isNew)l.push({name,text});else l[idx]={name,text};all[k]=l;d.outfits=all;return d});
+    if(isNew)osel=outfitList(k).length-1;oMode(false);
+  }catch(e){}
+  $('oSave').disabled=false;
 });
-function editMode(on){$('pbox').hidden=on;$('pedit').hidden=!on;$('pEditBtn').hidden=on||!isAdmin;$('pSave').hidden=!on;$('pCancel').hidden=!on;$('pCopy').hidden=on;if(on){$('pedit').value=prompts()[sel]||'';$('pedit').focus()}}
-$('pEditBtn').addEventListener('click',()=>editMode(true));
-$('pCancel').addEventListener('click',()=>editMode(false));
-$('pSave').addEventListener('click',async()=>{const v=$('pedit').value.trim(),k=sel;try{await saveData(d=>(d.prompts={...(d.prompts||{}),[k]:v},d));editMode(false)}catch(e){}});
+let oArm=false;
+$('oDel').addEventListener('click',async()=>{
+  if(!oArm){oArm=true;$('oDel').textContent='한 번 더 누르면 삭제';setTimeout(()=>{oArm=false;$('oDel').textContent='삭제'},3000);return}
+  oArm=false;$('oDel').textContent='삭제';const k=sel,idx=osel;
+  try{await saveData(d=>{const all={...(d.outfits||{})};let l=Array.isArray(all[k])?[...all[k]]:(typeof all[k]==='string'&&all[k]?[{name:'기본',text:all[k]}]:[]);l.splice(idx,1);all[k]=l;d.outfits=all;return d});osel=Math.max(0,idx-1);renderOutfit()}catch(e){}
+});
+$('oCopy').addEventListener('click',async()=>{
+  const cur=outfitList(sel)[osel];
+  try{await navigator.clipboard.writeText(cur&&cur.text||'');$('oCopy').textContent='복사됨'}catch(e){$('oCopy').textContent='복사 실패'}
+  setTimeout(()=>$('oCopy').textContent='복사',1500);
+});
 
 /* 인물 정보 */
 const DEF_INFO=[{k:'직장',v:'SAJANG COMPANY 기록관리실 2기'},{k:'좋아하는 것',v:''},{k:'싫어하는 것',v:''},{k:'액세서리',v:''},{k:'정체',v:'도깨비'}];
