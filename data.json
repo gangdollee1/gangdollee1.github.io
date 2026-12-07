@@ -5,7 +5,26 @@
     "past": "1male, handsome boy, solo, white hair, light blue tips, gradient hair, two-tone hair, messy hair, short hair, split bangs, purple eyes, half-closed eyes, languid eyes, pale skin, sharp jawline, circle-shaped glasses, soft lighting, masterpiece, highly detailed"
   },
   "story": "",
-  "assets": [],
+  "assets": [
+    {
+      "id": "amxcvpy50",
+      "title": "과거",
+      "images": [
+        "images/mxcvpect-0.webp",
+        "images/mxcvpgn5-1.webp",
+        "images/mxcvpi9t-2.webp",
+        "images/mxcvpk0g-3.webp",
+        "images/mxcvplq8-4.png",
+        "images/mxcvpnum-5.png",
+        "images/mxcvpq7z-6.png",
+        "images/mxcvps8x-7.png",
+        "images/mxcvpuds-8.webp",
+        "images/mxcvpvux-9.png"
+      ],
+      "at": 1796624300052,
+      "cat": "print"
+    }
+  ],
   "outfits": {
     "male": [
       {
