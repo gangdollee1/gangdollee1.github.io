@@ -328,6 +328,26 @@ $('lgForm').addEventListener('submit',async e=>{
 /* ---------- 시작 ---------- */
 function renderAll(){renderCards();renderPrompt();renderBlocks();renderGrid()}
 renderAll();
-fetch('data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j)D={...D,...j};renderAll()}).catch(()=>renderAll());
+/* 최신 내용 불러오기: 저장소(GitHub API)에서 바로 읽고, 안 되면 사이트의 data.json으로 */
+async function loadData(){
+  const c=cfg();
+  try{
+    if(!c.owner||!c.repo)throw 0;
+    const h={Accept:'application/vnd.github+json'};if(c.token)h.Authorization='Bearer '+c.token;
+    const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/data.json?ref=main&t=${Date.now()}`,{headers:h,cache:'no-store'});
+    if(!r.ok)throw 0;
+    const f=await r.json();return JSON.parse(unb64(f.content));
+  }catch(e){
+    const r=await fetch('data.json?v='+Date.now(),{cache:'no-store'});return r.ok?r.json():null;
+  }
+}
+loadData().then(j=>{if(j)D={...D,...j};renderAll()}).catch(()=>renderAll());
+/* 방금 올린 사진이 사이트에 아직 없으면 저장소 원본 주소로 보여주기 */
+document.addEventListener('error',e=>{
+  const t=e.target;if(!t||t.tagName!=='IMG'||t.dataset.raw)return;
+  const p=t.getAttribute('src')||'';if(!p.startsWith('images/'))return;
+  const c=cfg();if(!c.owner||!c.repo)return;
+  t.dataset.raw='1';t.src=`https://raw.githubusercontent.com/${c.owner}/${c.repo}/main/${p}`;
+},true);
 if(store.get('gh_token'))setAdmin(true);else{showAdminBtn();if(location.hash==='#admin')openLogin()}
 }
