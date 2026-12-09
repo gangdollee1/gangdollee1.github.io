@@ -230,11 +230,12 @@ for(const b of blocks){
 
 /* ---------- ASSET ---------- */
 function today(){const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-const CAT_NAME={print:'개인출력',sleeve:'소매넣기'};let cat='print',upOn=false;
+const CAT_NAME={print:'개인출력',quote:'인용출력',sleeve:'소매넣기'};
+const CAT_DESC={print:'직접 프롬프트를 넣어 출력한 결과물',quote:'다른 분의 프롬프트를 인용해 출력한 결과물',sleeve:'다른 분들이 강돌이로 만들어 주신 결과물'};let cat='print',upOn=false;
 $('upBtn').addEventListener('click',()=>{upOn=!upOn;renderGrid();if(upOn&&!$('title').value)$('title').value=today()+' '});
 document.querySelectorAll('.sg').forEach(b=>b.addEventListener('click',()=>{
   cat=b.dataset.cat;document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
-  $('upCat').textContent=CAT_NAME[cat];renderGrid();
+  $('upCat').textContent=CAT_NAME[cat];$('segd').textContent=CAT_DESC[cat];renderGrid();
 }));
 function renderGrid(){
   const g=$('grid');g.textContent='';if(!isAdmin)upOn=false;$('upBtn').hidden=!isAdmin;$('upBtn').classList.toggle('on',upOn);$('upPanel').hidden=!upOn;
@@ -281,7 +282,7 @@ function openViewer(it,start=0){
   for(const u of it.urls){const s=document.createElement('div');s.className='slide';const im=document.createElement('img');im.src=u;im.alt=it.title||'';s.append(im);r.append(s)}
   $('mTitle').textContent=it.title||'이미지 보기';
   const many=it.urls.length>1;$('mPrev').hidden=!many;$('mNext').hidden=!many;
-  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id)$('mEdit').value=it.title||'';
+  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id){$('mEdit').value=it.title||'';$('mCat').value=it.cat||'print'}
   $('modal').hidden=false;document.body.style.overflow='hidden';r.scrollLeft=start*r.clientWidth;count();$('mClose').focus();
 }
 function closeViewer(){$('modal').hidden=true;document.body.style.overflow='';cur=null}
@@ -292,7 +293,7 @@ $('rail').addEventListener('scroll',count,{passive:true});
 $('mPrev').addEventListener('click',()=>go(-1));$('mNext').addEventListener('click',()=>go(1));
 $('mClose').addEventListener('click',closeViewer);
 addEventListener('keydown',e=>{if(!$('login').hidden&&e.key==='Escape'){$('login').hidden=true;return}if($('modal').hidden)return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-$('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),id=cur&&cur.id;if(!v||!id)return;try{await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id)a.title=v}),d));$('mTitle').textContent=v;cur.title=v}catch(e){}});
+$('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),c=$('mCat').value,id=cur&&cur.id;if(!v||!id)return;try{await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id){a.title=v;a.cat=c}}),d));$('mTitle').textContent=v;cur.title=v;cur.cat=c;if(c!==cat)closeViewer()}catch(e){}});
 let delArm=false;
 $('mDel').addEventListener('click',async()=>{
   if(!delArm){delArm=true;$('mDel').textContent='한 번 더 누르면 삭제';setTimeout(()=>{delArm=false;$('mDel').textContent='삭제'},3000);return}
