@@ -176,7 +176,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 .it{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);padding:0;text-align:left}
 .it .ph{position:relative;aspect-ratio:1;background:#1a202b}
 .it img{width:100%;height:100%;object-fit:cover;display:block}
-.badge{position:absolute;right:10px;bottom:10px;background:rgba(10,12,16,.85);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.badge{position:absolute;right:10px;bottom:10px;background:#fff;color:#16202b;border:1px solid #d6dee6;box-shadow:0 2px 6px rgba(20,40,60,.18);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
 .it .t{padding:14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:22px}
 .sg{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px}
@@ -196,6 +196,8 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="prev" id="prev"></div>
     <input class="field" id="title" placeholder="제목 (예: 261206 @작가명)" aria-label="자료 제목">
+    <textarea class="field" id="upNote" placeholder="추가 노트 (길게 써도 돼요, 자동으로 접혀요)" aria-label="추가 노트" style="min-height:70px;resize:vertical;font-family:inherit;line-height:1.6;margin-top:10px"></textarea>
+    <label class="hidchk"><input type="checkbox" id="upHid"> 숨김으로 올리기 <span>(나만 보기)</span></label>
     <div class="prow"><button class="btn" id="upClear">비우기</button><button class="btn pri" id="upGo">자료 등록</button></div>
     <p class="msg" id="upMsg"></p>
   </div>
@@ -279,7 +281,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 </div></nav>
 
 <style>
-.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,9,.94);display:flex;flex-direction:column}
+.modal{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
 .mbar{display:flex;align-items:center;gap:8px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
 .mbar .mt{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt{color:var(--mute);font-size:14px;white-space:nowrap}
@@ -287,7 +289,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 .rail::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:8px 16px}
 .slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(18,23,34,.85);font-size:22px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:22px}
 .arrow.l{left:12px}.arrow.r{right:12px}
 .mfoot{display:flex;gap:8px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
 .danger{color:var(--warn)}
@@ -296,8 +298,12 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
   <div class="mbar"><span class="mt" id="mTitle">이미지 보기</span><span class="cnt" id="mCnt"></span><button class="btn" id="mClose" aria-label="닫기">✕</button></div>
   <div class="rail" id="rail"></div>
   <button class="arrow l" id="mPrev" aria-label="이전">‹</button><button class="arrow r" id="mNext" aria-label="다음">›</button>
+  <div class="note" id="mNoteBox" hidden><p class="ntext" id="nText"></p><div class="ntw"><button class="ntog" id="nToggle" hidden>펼치기</button></div></div>
   <div class="mfoot" id="mAdmin" hidden>
+    <select class="field" id="mNoteClr" style="margin:0;flex:0 0 auto;width:auto" aria-label="노트 테두리 색"><option value="sky">하늘색 테두리</option><option value="dark">검정 테두리</option></select>
+    <textarea class="field" id="mNote" placeholder="추가 노트 (길게 써도 돼요, 자동으로 접혀요)" aria-label="추가 노트" style="margin:0;flex:1 1 100%;min-height:58px;resize:vertical;font-family:inherit;line-height:1.6"></textarea>
     <input class="field" id="mEdit" style="margin:0;flex:1 1 200px" aria-label="제목 수정">
+    <select class="field" id="mVis" style="margin:0;flex:0 0 auto;width:auto" aria-label="공개 설정"><option value="pub">공개</option><option value="hid">숨김</option></select>
     <select class="field" id="mCat" style="margin:0;flex:0 0 auto;width:auto" aria-label="분류"><option value="print">개인출력</option><option value="quote">인용출력</option><option value="sleeve">소매넣기</option></select>
     <button class="btn" id="mSave">저장</button>
     <button class="btn danger" id="mDel">삭제</button>
@@ -327,6 +333,16 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
 <style id="theme">
+.hidchk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;min-height:40px}
+.hidchk input{width:20px;height:20px}.hidchk span{color:var(--mute);font-size:13px}
+.hidtag{position:absolute;left:10px;top:10px;background:rgba(22,32,43,.82);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.it.hid .ph img{opacity:.55;filter:grayscale(.4)}
+.note{flex:0 0 auto;align-self:center;width:calc(100% - 32px);max-width:720px;box-sizing:border-box;margin:0 0 8px;background:#fff;border:1.5px solid #3fa6e6;border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px rgba(63,166,230,.16)}
+.ntext{margin:0;white-space:pre-wrap;font-size:14.5px;line-height:1.7;color:#16202b;max-height:5.1em;overflow:hidden}
+.note.dark{border-color:#16202b;box-shadow:0 4px 14px rgba(22,32,43,.18)}
+.note.open .ntext{max-height:40vh;overflow-y:auto}
+.ntw{text-align:right;margin-top:4px}
+.ntog{background:none;border:0;color:#3a8fc4;font-size:13px;font-weight:700;padding:4px 2px;cursor:pointer;font-family:inherit}
 .segd{margin:10px 2px 0;font-size:13px;color:var(--mute)}
 @media(max-width:360px){.sg{font-size:14px}}
 .otabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
@@ -368,8 +384,8 @@ h1{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;font-size:40px
 #infoView .info dt{padding-right:16px}
 .foot{color:#6c7b88;text-align:center}
 .toast{background:var(--ink);color:#fff}
-.modal{--ink:#eef1f5;--panel:#121722;--line:#262d3a;--mute:#8d96a5;color:#eef1f5}
-.modal .btn{background:#121722;border-color:#262d3a;color:#eef1f5}
+.modal{--ink:#16202b;--panel:#fff;--line:#cddae3;--mute:#5b6b79;color:#16202b}
+.modal .btn{background:#fff;border-color:#cddae3;color:#16202b}
 .lg{--panel:#fff}
 .cl.a{color:#5f7d93;opacity:.75}
 .fl{position:absolute;z-index:0;pointer-events:none;aspect-ratio:40/60;animation:flick 3.2s ease-in-out infinite alternate}
@@ -391,6 +407,6 @@ h1{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;font-size:40px
 @keyframes float{to{translate:calc(100vw + 480px) 0}}
 @media(max-width:380px){.fl.g{right:58px}.fl.b{right:14px}h1{font-size:36px}}
 </style>
-<script src="app.js?v=20261209a"></script>
+<script src="app.js?v=20261218a"></script>
 </body>
 </html>
