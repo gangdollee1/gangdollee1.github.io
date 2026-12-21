@@ -401,7 +401,10 @@
         "images/mxmmt72f-0.jpg"
       ],
       "at": 1797213998639,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "안녕 자기들!! 엔딩포즈?! 문제없지!",
+      "noteClr": "sky"
     },
     {
       "id": "amxmmtme3",
