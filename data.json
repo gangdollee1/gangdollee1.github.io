@@ -335,7 +335,10 @@
         "images/mxksjw16-0.jpg"
       ],
       "at": 1797102709558,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "그러니까 이곳을 떠날 수 없다는 건가...? 그것도 그거대로 재밌는 상황이네?",
+      "noteClr": "sky"
     },
     {
       "id": "amxkskkns",
