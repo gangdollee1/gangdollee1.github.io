@@ -728,7 +728,10 @@
         "images/mxogxyq8-1.webp"
       ],
       "at": 1797325075506,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "아쀼쀼?\n(귀여워!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!)",
+      "noteClr": "sky"
     },
     {
       "id": "amxoxfgrj",
