@@ -743,7 +743,10 @@
         "images/mxoxffc8-3.jpg"
       ],
       "at": 1797352764319,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "빛나는 거 좋아해? 나도 좋아해 ! 이거 선물이야!",
+      "noteClr": "sky"
     },
     {
       "id": "amxoxfvto",
