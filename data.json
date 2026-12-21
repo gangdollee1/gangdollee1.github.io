@@ -478,7 +478,10 @@
         "images/mxmmwvxm-0.jpg"
       ],
       "at": 1797214170576,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "PLAYLIST : WHEN THE SECOND ROSE OPENS\n두 번째 장미가 피면\n\n“This bud should open tomorrow. Same time, just the two of us?”\n“이 봉오리는 내일쯤 피겠네요. 내일도 이맘때 우리 둘이서 볼까요?”",
+      "noteClr": "sky"
     },
     {
       "id": "amxmnwhyc",
