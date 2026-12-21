@@ -627,7 +627,10 @@
         "images/mxo9pdyu-0.jpg"
       ],
       "at": 1797312918863,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "서프라이즈! 깜짝 놀랐지?",
+      "noteClr": "sky"
     },
     {
       "id": "amxo9psuo",
