@@ -715,7 +715,10 @@
         "images/mxogx5sx-1.png"
       ],
       "at": 1797325038026,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "그러니까 누가 건드렸다고?",
+      "noteClr": "sky"
     },
     {
       "id": "amxogxzxu",
