@@ -504,7 +504,10 @@
         "images/mxmnwvsh-2.png"
       ],
       "at": 1797215850161,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "겨울에 어울리는 꽃이니까",
+      "noteClr": "sky"
     },
     {
       "id": "amxmos10h",
