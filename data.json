@@ -877,7 +877,7 @@
     },
     {
       "id": "amxwu5fi6",
-      "title": "by",
+      "title": "by 일리님",
       "images": [
         "images/mxwu5ba3-0.jpeg",
         "images/mxwu5cfe-1.jpeg",
@@ -887,7 +887,8 @@
       "at": 1797830986686,
       "cat": "sleeve",
       "hidden": false,
-      "note": ""
+      "note": "",
+      "noteClr": "sky"
     }
   ],
   "outfits": {
