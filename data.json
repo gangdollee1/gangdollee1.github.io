@@ -640,7 +640,10 @@
         "images/mxo9pro5-1.jpg"
       ],
       "at": 1797312935760,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "찹쌀떡 좋아 딸기 좋아...!",
+      "noteClr": "sky"
     },
     {
       "id": "amxo9q6tt",
