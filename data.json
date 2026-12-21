@@ -441,7 +441,10 @@
         "images/mxmmuedd-1.png"
       ],
       "at": 1797214054652,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "인간들하고 노는 게 재미있어서 이 세상을 못 떠나겠어~!",
+      "noteClr": "sky"
     },
     {
       "id": "amxmmvbp8",
