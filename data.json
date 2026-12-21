@@ -702,7 +702,10 @@
         "images/mxoesurs-0.jpg"
       ],
       "at": 1797321477844,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "너도 뿔이있네? 우린 친구인가봐",
+      "noteClr": "sky"
     },
     {
       "id": "amxogx70p",
