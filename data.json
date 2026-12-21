@@ -275,7 +275,10 @@
         "images/mxfrdiyq-1.webp"
       ],
       "at": 1796798402282,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "그러니까~ 다른 자기는 안된다고 했죠?",
+      "noteClr": "sky"
     },
     {
       "id": "amxfs8t3x",
