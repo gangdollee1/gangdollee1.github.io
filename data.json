@@ -262,7 +262,10 @@
         "images/mxfmtuh3-0.jpg"
       ],
       "at": 1796790765832,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "트리에 장식하는 순간을 기다릴게...!",
+      "noteClr": "sky"
     },
     {
       "id": "amxfrdka2",
