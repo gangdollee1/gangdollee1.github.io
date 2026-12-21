@@ -310,7 +310,10 @@
         "images/mxh59wz4-0.webp"
       ],
       "at": 1796882214579,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "반짝 반짝 빛나는 인생도 재밌네~?",
+      "noteClr": "sky"
     },
     {
       "id": "amxjjn0el",
