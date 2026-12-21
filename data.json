@@ -653,7 +653,10 @@
         "images/mxo9q5lq-1.webp"
       ],
       "at": 1797312953873,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "자! 이 꽃은 네 거야! 근데 너한텐 꽃이 필요 없을 것 같아~! 너가 이 꽃보다 더 예뻐서!",
+      "noteClr": "sky"
     },
     {
       "id": "amxobgchh",
