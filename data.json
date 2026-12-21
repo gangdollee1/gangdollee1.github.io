@@ -298,7 +298,10 @@
         "images/mxh59kn9-1.jpg"
       ],
       "at": 1796882198607,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "내가 선물이야 - !",
+      "noteClr": "sky"
     },
     {
       "id": "amxh59y9f",
