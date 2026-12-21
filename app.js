@@ -302,6 +302,20 @@ $('rail').addEventListener('scroll',count,{passive:true});
 $('mPrev').addEventListener('click',()=>go(-1));$('mNext').addEventListener('click',()=>go(1));
 $('mClose').addEventListener('click',closeViewer);
 addEventListener('keydown',e=>{if(!$('login').hidden&&e.key==='Escape'){$('login').hidden=true;return}if($('modal').hidden)return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+$('mAddImg').addEventListener('click',()=>$('mAddFile').click());
+$('mAddFile').addEventListener('change',async e=>{
+  const fs=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';
+  if(!fs.length||!cur||!cur.id)return;
+  const id=cur.id,btn=$('mAddImg'),label=btn.textContent;btn.disabled=true;
+  try{
+    const added=[];
+    for(let i=0;i<fs.length;i++){btn.textContent=`업로드 중 ${i+1}/${fs.length}`;added.push(await uploadImage(fs[i],i))}
+    let all=null;
+    await saveData(d=>{const a=(d.assets||[]).find(x=>x.id===id);if(a){a.images=[...(a.images||[]),...added];all=a.images}return d});
+    if(all&&cur&&cur.id===id){const start=cur.urls.length;openViewer({...cur,images:all,urls:all.map(src)},start)}
+  }catch(err){}
+  btn.disabled=false;btn.textContent=label;
+});
 $('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),c=$('mCat').value,hd=$('mVis').value==='hid',n=$('mNote').value.trim(),nc=$('mNoteClr').value,id=cur&&cur.id;if(!v||!id)return;try{await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id){a.title=v;a.cat=c;a.hidden=hd;a.note=n;a.noteClr=nc}}),d));$('mTitle').textContent=v;cur.title=v;cur.cat=c;cur.hidden=hd;cur.note=n;cur.noteClr=nc;showNote(cur);if(c!==cat)closeViewer()}catch(e){}});
 let delArm=false;
 $('mDel').addEventListener('click',async()=>{
