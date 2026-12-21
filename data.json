@@ -490,7 +490,10 @@
         "images/mxmnwglb-0.jpg"
       ],
       "at": 1797215830501,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "어? 왔어? 별일 아니였어 그냥 좀 노는 중이였어!",
+      "noteClr": "sky"
     },
     {
       "id": "amxmnwx4h",
