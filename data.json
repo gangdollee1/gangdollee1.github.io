@@ -690,7 +690,10 @@
         "images/mxoby66m-4.png"
       ],
       "at": 1797316687117,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "아까부터 연못 속에 \n웬 훤칠한 자가 있기에 \n손을 흔들었더니 \n글쎄 그쪽도 흔들더이다",
+      "noteClr": "sky"
     },
     {
       "id": "amxoesvys",
