@@ -225,7 +225,10 @@
         "images/mxfmiiuf-1.png"
       ],
       "at": 1796790237339,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "그러니까 왜 제 과자 가져가신겁니까",
+      "noteClr": "sky"
     },
     {
       "id": "amxfmjvw5",
