@@ -389,7 +389,10 @@
         "images/mxmmsv3e-0.jpg"
       ],
       "at": 1797213983280,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "PLAYLIST : THE YEARS PLAY ON\nI’ve lost count of the years. I still know every note.",
+      "noteClr": "sky"
     },
     {
       "id": "amxmmt8ha",
