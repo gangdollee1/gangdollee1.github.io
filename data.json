@@ -413,7 +413,10 @@
         "images/mxmmtl34-0.webp"
       ],
       "at": 1797214016667,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "겨울에는 역시 호떡이지!",
+      "noteClr": "sky"
     },
     {
       "id": "amxmmu0ao",
