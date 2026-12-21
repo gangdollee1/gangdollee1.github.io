@@ -323,7 +323,10 @@
         "images/mxjjmywy-1.png"
       ],
       "at": 1797027270861,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "좋아해!",
+      "noteClr": "sky"
     },
     {
       "id": "amxksjx9y",
