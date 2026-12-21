@@ -237,7 +237,10 @@
         "images/mxfmju92-0.jpg"
       ],
       "at": 1796790299189,
-      "cat": "sleeve"
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "-연지님 생일을 축하해주기 위해 빛나는 촛불 하나-",
+      "noteClr": "sky"
     },
     {
       "id": "amxfmm1hl",
