@@ -1818,14 +1818,15 @@
     },
     {
       "id": "amy15bg50",
-      "title": "by",
+      "title": "by 크뽀님",
       "images": [
         "images/my15bf43-0.jpeg"
       ],
       "at": 1798091607924,
       "cat": "sleeve",
       "hidden": false,
-      "note": ""
+      "note": "",
+      "noteClr": "sky"
     }
   ],
   "outfits": {
