@@ -2214,14 +2214,15 @@
     },
     {
       "id": "amy6fivr4",
-      "title": "by 시우",
+      "title": "by 시우님",
       "images": [
         "images/my6fiunz-0.jpg"
       ],
       "at": 1798411081792,
       "cat": "sleeve",
       "hidden": false,
-      "note": ""
+      "note": "",
+      "noteClr": "sky"
     }
   ],
   "outfits": {
