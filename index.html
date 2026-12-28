@@ -179,7 +179,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 .badge{position:absolute;right:10px;bottom:10px;background:#fff;color:#16202b;border:1px solid #d6dee6;box-shadow:0 2px 6px rgba(20,40,60,.18);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
 .it .t{padding:14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:22px}
-.sg{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px}
+.sg{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .sg[aria-selected=true]{background:var(--ink);color:#0c0f14;font-weight:700}
 .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
 </style>
@@ -189,14 +189,19 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
     <div class="hrow"><h1>ASSET</h1><button class="admin" id="upBtn" hidden>업로드</button></div>
     <p class="sub">개인 보관용 자료</p>
   </div>
-  <div class="seg" role="tablist" aria-label="자료 분류"><button class="sg" role="tab" data-cat="print" aria-selected="true">개인출력</button><button class="sg" role="tab" data-cat="quote" aria-selected="false">인용출력</button><button class="sg" role="tab" data-cat="sleeve" aria-selected="false">소매넣기</button></div>
+  <div class="chartabs" role="tablist" aria-label="캐릭터"><button class="chb" data-char="gang" aria-selected="true">이강돌</button><button class="chb" data-char="etc" aria-selected="false">기타캐릭터</button><button class="btn" id="hideEtcBtn" hidden>기타캐릭터 버튼 숨기기</button><button class="btn" id="scTabBtn" hidden>SC 버튼 공개</button></div>
+  <div class="seg" role="tablist" aria-label="자료 분류"><button class="sg" role="tab" data-cat="print" aria-selected="true">개인출력</button><button class="sg" role="tab" data-cat="quote" aria-selected="false">인용출력</button><button class="sg" role="tab" data-cat="sleeve" aria-selected="false">소매넣기</button><button class="sg" role="tab" data-cat="prompt" aria-selected="false">프롬프트</button><button class="sg" role="tab" data-cat="sc" aria-selected="false">SC</button></div>
   <p class="segd" id="segd">직접 프롬프트를 넣어 출력한 결과물</p>
+  <input class="field" id="search" placeholder="제목·노트 검색" aria-label="검색" style="margin:10px 0 0">
   <div class="up" id="upPanel" hidden>
     <label class="drop" id="drop" for="file">이미지를 선택하거나 끌어다 놓기<br>여러 장이면 첫 장이 대표 사진이 돼요<br><b id="upCat">개인출력</b>에 등록돼요</label>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="prev" id="prev"></div>
     <input class="field" id="title" placeholder="제목 (예: 261206 @작가명)" aria-label="자료 제목">
     <textarea class="field" id="upNote" placeholder="추가 노트 (길게 써도 돼요, 자동으로 접혀요)" aria-label="추가 노트" style="min-height:70px;resize:vertical;font-family:inherit;line-height:1.6;margin-top:10px"></textarea>
+    <select class="field" id="upClr" aria-label="노트 테두리 색" style="margin-top:10px"><option value="sky">노트 하늘색 테두리</option><option value="dark">노트 검정 테두리</option></select>
+    <select class="field" id="upChar" aria-label="캐릭터" style="margin-top:10px"><option value="gang">이강돌</option><option value="etc">기타캐릭터</option></select>
+    <details class="fdet"><summary>항목 (선택)</summary><div id="upFields"></div></details>
     <label class="hidchk"><input type="checkbox" id="upHid"> 숨김으로 올리기 <span>(나만 보기)</span></label>
     <div class="prow"><button class="btn" id="upClear">비우기</button><button class="btn pri" id="upGo">자료 등록</button></div>
     <p class="msg" id="upMsg"></p>
@@ -298,13 +303,20 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
   <div class="mbar"><span class="mt" id="mTitle">이미지 보기</span><span class="cnt" id="mCnt"></span><button class="btn" id="mClose" aria-label="닫기">✕</button></div>
   <div class="rail" id="rail"></div>
   <button class="arrow l" id="mPrev" aria-label="이전">‹</button><button class="arrow r" id="mNext" aria-label="다음">›</button>
-  <div class="note" id="mNoteBox" hidden><p class="ntext" id="nText"></p><div class="ntw"><button class="ntog" id="nToggle" hidden>펼치기</button></div></div>
+  <div class="note" id="mNoteBox" hidden><p class="ntext" id="nText"></p><div class="ntw"><button class="ntog" id="nCopy" style="margin-right:6px">복사</button><button class="ntog" id="nToggle" hidden>펼치기</button></div></div>
+  <div class="note" id="mFieldsBox" hidden><div id="mFieldsList"></div></div>
   <div class="mfoot" id="mAdmin" hidden>
     <select class="field" id="mNoteClr" style="margin:0;flex:0 0 auto;width:auto" aria-label="노트 테두리 색"><option value="sky">하늘색 테두리</option><option value="dark">검정 테두리</option></select>
     <textarea class="field" id="mNote" placeholder="추가 노트 (길게 써도 돼요, 자동으로 접혀요)" aria-label="추가 노트" style="margin:0;flex:1 1 100%;min-height:58px;resize:vertical;font-family:inherit;line-height:1.6"></textarea>
     <input class="field" id="mEdit" style="margin:0;flex:1 1 200px" aria-label="제목 수정">
     <select class="field" id="mVis" style="margin:0;flex:0 0 auto;width:auto" aria-label="공개 설정"><option value="pub">공개</option><option value="hid">숨김</option></select>
-    <select class="field" id="mCat" style="margin:0;flex:0 0 auto;width:auto" aria-label="분류"><option value="print">개인출력</option><option value="quote">인용출력</option><option value="sleeve">소매넣기</option></select>
+    <select class="field" id="mCat" style="margin:0;flex:0 0 auto;width:auto" aria-label="분류"><option value="print">개인출력</option><option value="quote">인용출력</option><option value="sleeve">소매넣기</option><option value="prompt">프롬프트</option><option value="sc">SC</option></select>
+    <select class="field" id="mChar" aria-label="캐릭터" style="margin:0;flex:0 0 auto;width:auto"><option value="gang">이강돌</option><option value="etc">기타캐릭터</option></select>
+    <details class="fdet" style="flex:1 1 100%"><summary>항목 편집</summary><div id="mFields"></div></details>
+    <button class="btn" id="mImgL">◀ 앞으로</button>
+    <button class="btn" id="mImgR">뒤로 ▶</button>
+    <button class="btn danger" id="mImgDel">사진 삭제</button>
+    <label class="hidchk" style="margin:0;min-height:44px"><input type="checkbox" id="mPin"> 맨 위 고정</label>
     <button class="btn" id="mAddImg">사진 추가</button>
     <input type="file" id="mAddFile" accept="image/*" multiple hidden>
     <button class="btn" id="mSave">저장</button>
@@ -340,7 +352,28 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 .hidtag{position:absolute;left:10px;top:10px;background:rgba(22,32,43,.82);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .it.hid .ph img{opacity:.55;filter:grayscale(.4)}
 .note{flex:0 0 auto;align-self:center;width:calc(100% - 32px);max-width:720px;box-sizing:border-box;margin:0 0 8px;background:#fff;border:1.5px solid #3fa6e6;border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px rgba(63,166,230,.16)}
-.ntext{margin:0;white-space:pre-wrap;font-size:14.5px;line-height:1.7;color:#16202b;max-height:5.1em;overflow:hidden}
+.ntext{margin:0;user-select:text;-webkit-user-select:text;white-space:pre-wrap;font-size:14.5px;line-height:1.7;color:#16202b;max-height:5.1em;overflow:hidden}
+.chartabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.chb{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-weight:700;font-size:14px;cursor:pointer}
+.chb[aria-selected=true]{color:var(--ink);border-color:#3fa6e6;box-shadow:0 0 0 2px rgba(63,166,230,.2)}
+.chb[hidden],#hideEtcBtn[hidden],#scTabBtn[hidden]{display:none}
+.fdet{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}
+.fdet summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--mute)}
+.fin{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.fcnt{display:block;text-align:right;font-size:12px;color:var(--mute)}
+.frow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.flbl{flex:0 0 84px;font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
+.fval{flex:1;min-width:0;white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--ink);user-select:text;-webkit-user-select:text;word-break:break-word}
+.frow .ntog{flex:0 0 auto}
+.seg{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:400px){.sg{font-size:13px;letter-spacing:-.3px}}
+@media(max-width:340px){.sg{font-size:12px}}
+.seg{overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:900px){#v-asset:not([hidden]){max-width:1040px}}
+.pintag{position:absolute;right:10px;top:10px;background:#fff;color:#16202b;border:1px solid #d6dee6;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .note.dark{border-color:#16202b;box-shadow:0 4px 14px rgba(22,32,43,.18)}
 .note.open .ntext{max-height:40vh;overflow-y:auto}
 .ntw{text-align:right;margin-top:4px}

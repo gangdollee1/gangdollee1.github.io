@@ -230,25 +230,81 @@ for(const b of blocks){
 
 /* ---------- ASSET ---------- */
 function today(){const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-const CAT_NAME={print:'개인출력',quote:'인용출력',sleeve:'소매넣기'};
-const CAT_DESC={print:'직접 프롬프트를 넣어 출력한 결과물',quote:'다른 분의 프롬프트를 인용해 출력한 결과물',sleeve:'다른 분들이 강돌이로 만들어 주신 결과물'};let cat='print',upOn=false;
+const CAT_NAME={print:'개인출력',quote:'인용출력',sleeve:'소매넣기',prompt:'프롬프트',sc:'SC'};
+const CAT_DESC={print:'직접 프롬프트를 넣어 출력한 결과물',quote:'다른 분의 프롬프트를 인용해 출력한 결과물',sleeve:'다른 분들이 강돌이로 만들어 주신 결과물',sc:'SC 사원 저장용 자료예요. 자료마다 공개/숨김을 고를 수 있어요',prompt:'직접 만든 프롬프트예요. 아래 복사 버튼으로 그대로 가져갈 수 있어요'};let cat='print',upOn=false;
 const defTitle=()=>cat==='sleeve'?'by ':today()+' ';
+const CHO=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const chos=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
+const isJamo=s=>/^[ㄱ-ㅎ\s]+$/.test(s);
+const hit=(t,q)=>!q||t.toLowerCase().includes(q)||(isJamo(q)&&chos(t).replace(/\s/g,'').includes(q.replace(/\s/g,'')));
+let curChar='gang';
+const FIELDS=[['charP','캐릭터프롬프트','textarea'],['staffP','캐릭터사원복프롬프트','textarea'],['name','이름','input'],['rel','관계','input'],['fixed','고정설정 (500자 이내)','textarea',500],['trait','특성','textarea']];
+function buildFieldInputs(host,prefix){
+  host.textContent='';
+  for(const [k,label,tag,max] of FIELDS){
+    const w=document.createElement('label');w.className='fin';w.textContent=label;
+    const el=document.createElement(tag);el.id=prefix+k;el.className='field';el.setAttribute('aria-label',label);
+    if(max)el.maxLength=max;
+    el.style.cssText=tag==='textarea'?'min-height:54px;resize:vertical;font-family:inherit;line-height:1.5;margin-top:4px;width:100%':'margin-top:4px;width:100%';
+    w.append(el);
+    if(max){const c=document.createElement('span');c.className='fcnt';c.id=prefix+k+'Cnt';c.textContent='0/'+max;w.append(c);el.addEventListener('input',()=>{c.textContent=el.value.length+'/'+max})}
+    host.append(w);
+  }
+}
+function readFields(prefix){const o={};for(const [k] of FIELDS)o[k]=($(prefix+k).value||'').trim();return o}
+function fillFields(prefix,f){for(const [k,,,max] of FIELDS){const el=$(prefix+k);el.value=(f&&f[k])||'';const c=$(prefix+k+'Cnt');if(c)c.textContent=el.value.length+'/'+(max||500)}}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch(e){toast('길게 눌러서 복사해 주세요')}}
+function showFields(it){
+  const box=$('mFieldsBox'),list=$('mFieldsList');list.textContent='';
+  const rows=FIELDS.filter(([k])=>it.fields&&it.fields[k]);
+  box.hidden=!rows.length;
+  for(const [k,label] of rows){
+    const r=document.createElement('div');r.className='frow';
+    const l=document.createElement('div');l.className='flbl';l.textContent=label;
+    const v=document.createElement('div');v.className='fval';v.textContent=it.fields[k];
+    const bt=document.createElement('button');bt.className='ntog';bt.textContent='복사';
+    bt.addEventListener('click',()=>copyText(it.fields[k]));
+    r.append(l,v,bt);list.append(r);
+  }
+}
+function syncScTab(){
+  const btn=document.querySelector('.sg[data-cat=sc]');
+  btn.hidden=!isAdmin&&!D.scTab;
+  if(!isAdmin&&!D.scTab&&cat==='sc')cat='print';
+  document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.cat===cat)));
+  $('scTabBtn').hidden=!isAdmin;$('scTabBtn').textContent=D.scTab?'SC 버튼 숨기기':'SC 버튼 공개';
+}
+$('scTabBtn').addEventListener('click',()=>{saveData(d=>{d.scTab=!d.scTab;return d}).catch(()=>{})});
+function syncChars(){
+  const hideEtc=!!D.hideEtc&&!isAdmin;
+  document.querySelector('.chb[data-char=etc]').hidden=hideEtc;
+  if(hideEtc&&curChar==='etc')curChar='gang';
+  document.querySelectorAll('.chb').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.char===curChar)));
+  $('hideEtcBtn').hidden=!isAdmin;$('hideEtcBtn').textContent=D.hideEtc?'기타캐릭터 버튼 보이기':'기타캐릭터 버튼 숨기기';
+}
+$('hideEtcBtn').addEventListener('click',()=>{saveData(d=>{d.hideEtc=!d.hideEtc;return d}).catch(()=>{})});
+document.querySelectorAll('.chb').forEach(b=>b.addEventListener('click',()=>{curChar=b.dataset.char;renderGrid()}));
+buildFieldInputs($('upFields'),'upF_');buildFieldInputs($('mFields'),'mF_');
 $('upBtn').addEventListener('click',()=>{upOn=!upOn;renderGrid();if(upOn&&!$('title').value)$('title').value=defTitle()});
 document.querySelectorAll('.sg').forEach(b=>b.addEventListener('click',()=>{
   cat=b.dataset.cat;document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   const tv=$('title').value.trim();if(!tv||/^(\d{6}|by)$/.test(tv))$('title').value=defTitle();
   $('upCat').textContent=CAT_NAME[cat];$('segd').textContent=CAT_DESC[cat];renderGrid();
 }));
+$('search').addEventListener('input',()=>renderGrid());
 function renderGrid(){
+  syncChars();syncScTab();
   const g=$('grid');g.textContent='';if(!isAdmin)upOn=false;$('upBtn').hidden=!isAdmin;$('upBtn').classList.toggle('on',upOn);$('upPanel').hidden=!upOn;
-  const list=[...(D.assets||[])].filter(it=>(it.cat||'print')===cat&&(isAdmin||!it.hidden)).sort((a,b)=>(b.at||0)-(a.at||0));
-  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=CAT_NAME[cat]+' 자료가 아직 없어요';g.append(e);return}
+  const q=($('search').value||'').trim().toLowerCase();
+  const list=[...(D.assets||[])].filter(it=>(it.cat||'print')===cat&&(isAdmin||!it.hidden)&&(it.char||'gang')===curChar&&(!q||hit((it.title||'')+' '+(it.note||''),q))).sort((a,b)=>(!!b.pin-!!a.pin)||((b.at||0)-(a.at||0)));
+  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=q?'검색 결과가 없어요':CAT_NAME[cat]+' 자료가 아직 없어요';g.append(e);return}
   for(const it of list){
     if(!Array.isArray(it.images)||!it.images.length)continue;
     const b=document.createElement('button');b.className='it'+(it.hidden?' hid':'');
     const ph=document.createElement('div');ph.className='ph';
     const im=document.createElement('img');im.loading='lazy';im.alt=it.title||'자료';im.src=src(it.images[0]);ph.append(im);
     if(it.hidden){const h=document.createElement('span');h.className='hidtag';h.textContent='숨김';ph.append(h)}
+    if(it.pin){const pn=document.createElement('span');pn.className='pintag';pn.textContent='고정';ph.append(pn)}
     if(it.images.length>1){const s=document.createElement('span');s.className='badge';s.textContent='+'+(it.images.length-1);ph.append(s)}
     const t=document.createElement('div');t.className='t';t.textContent=it.title||'제목 없음';
     b.append(ph,t);b.addEventListener('click',()=>openViewer({...it,urls:it.images.map(src)}));g.append(b);
@@ -272,9 +328,9 @@ $('upGo').addEventListener('click',async()=>{
   try{
     const images=[];
     for(let i=0;i<files.length;i++){$('upMsg').textContent=`업로드 중 ${i+1}/${files.length}`;images.push(await uploadImage(files[i],i))}
-    const item={id:'a'+Date.now().toString(36),title:$('title').value.trim()||(cat==='sleeve'?'by':today()),images,at:Date.now(),cat,hidden:$('upHid').checked,note:$('upNote').value.trim()};
+    const item={id:'a'+Date.now().toString(36),title:$('title').value.trim()||(cat==='sleeve'?'by':today()),images,at:Date.now(),cat,hidden:$('upHid').checked,note:$('upNote').value.trim(),noteClr:$('upClr').value,fields:readFields('upF_'),char:$('upChar').value};
     await saveData(d=>(d.assets=[...(d.assets||[]),item],d));
-    setFiles([]);$('file').value='';$('title').value='';$('upNote').value='';$('upHid').checked=false;$('upMsg').textContent='';
+    setFiles([]);$('file').value='';$('title').value='';$('upNote').value='';$('upClr').value='sky';fillFields('upF_',{});$('upChar').value=curChar;$('upHid').checked=false;$('upMsg').textContent='';
   }catch(e){$('upMsg').textContent='등록 실패: '+e.message}
   btn.disabled=false;
 });
@@ -283,9 +339,9 @@ $('upGo').addEventListener('click',async()=>{
 function openViewer(it,start=0){
   cur=it;const r=$('rail');r.textContent='';
   for(const u of it.urls){const s=document.createElement('div');s.className='slide';const im=document.createElement('img');im.src=u;im.alt=it.title||'';s.append(im);r.append(s)}
-  $('mTitle').textContent=it.title||'이미지 보기';showNote(it);
+  $('mTitle').textContent=it.title||'이미지 보기';showNote(it);showFields(it);
   const many=it.urls.length>1;$('mPrev').hidden=!many;$('mNext').hidden=!many;
-  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id){$('mEdit').value=it.title||'';$('mNote').value=it.note||'';$('mNoteClr').value=it.noteClr||'sky';$('mCat').value=it.cat||'print';$('mVis').value=it.hidden?'hid':'pub'}
+  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id){$('mEdit').value=it.title||'';$('mNote').value=it.note||'';$('mNoteClr').value=it.noteClr||'sky';$('mPin').checked=!!it.pin;fillFields('mF_',it.fields);$('mChar').value=it.char||'gang';$('mCat').value=it.cat||'print';$('mVis').value=it.hidden?'hid':'pub'}
   $('modal').hidden=false;document.body.style.overflow='hidden';r.scrollLeft=start*r.clientWidth;count();$('mClose').focus();
 }
 function closeViewer(){$('modal').hidden=true;document.body.style.overflow='';cur=null}
@@ -294,6 +350,11 @@ function showNote(it){
   box.hidden=!txt;box.classList.remove('open');box.classList.toggle('dark',it.noteClr==='dark');tg.textContent='펼치기';tg.hidden=true;t.textContent=txt;
   if(txt)requestAnimationFrame(()=>{tg.hidden=t.scrollHeight<=t.clientHeight+2});
 }
+$('nCopy').addEventListener('click',async()=>{
+  const t=$('nText').textContent;
+  try{await navigator.clipboard.writeText(t);toast('복사했어요')}
+  catch(e){const r=document.createRange();r.selectNodeContents($('nText'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('복사했어요')}catch(_){toast('길게 눌러서 복사해 주세요')}}
+});
 $('nToggle').addEventListener('click',()=>{const open=$('mNoteBox').classList.toggle('open');$('nToggle').textContent=open?'접기':'펼치기'});
 function idx(){const r=$('rail');return Math.round(r.scrollLeft/Math.max(1,r.clientWidth))}
 function count(){if(!cur)return;$('mCnt').textContent=cur.urls.length>1?(idx()+1)+' / '+cur.urls.length:'';if(cur.labels)$('mTitle').textContent=cur.labels[idx()]||cur.title}
@@ -303,6 +364,25 @@ $('mPrev').addEventListener('click',()=>go(-1));$('mNext').addEventListener('cli
 $('mClose').addEventListener('click',closeViewer);
 addEventListener('keydown',e=>{if(!$('login').hidden&&e.key==='Escape'){$('login').hidden=true;return}if($('modal').hidden)return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 $('mAddImg').addEventListener('click',()=>$('mAddFile').click());
+async function setImages(newImgs,start){
+  const id=cur&&cur.id;let all=null;
+  await saveData(d=>{const a=(d.assets||[]).find(x=>x.id===id);if(a){a.images=newImgs;all=a.images}return d});
+  if(all&&cur&&cur.id===id)openViewer({...cur,images:all,urls:all.map(src)},Math.min(start,all.length-1));
+}
+function moveImg(d){
+  const imgs=[...(cur.images||[])],i=idx(),j=i+d;if(j<0||j>=imgs.length)return;
+  [imgs[i],imgs[j]]=[imgs[j],imgs[i]];setImages(imgs,j).catch(()=>{});
+}
+$('mImgL').addEventListener('click',()=>moveImg(-1));$('mImgR').addEventListener('click',()=>moveImg(1));
+let imgDelArm=false;
+$('mImgDel').addEventListener('click',async()=>{
+  if(!cur||!cur.id)return;const imgs=cur.images||[];
+  if(imgs.length<=1){toast('사진이 한 장뿐이라 지울 수 없어요. 글을 삭제해 주세요');return}
+  if(!imgDelArm){imgDelArm=true;$('mImgDel').textContent='한 번 더 누르면 삭제';setTimeout(()=>{imgDelArm=false;$('mImgDel').textContent='사진 삭제'},3000);return}
+  imgDelArm=false;$('mImgDel').textContent='사진 삭제';
+  const i=idx(),path=imgs[i];
+  try{await setImages(imgs.filter((_,k)=>k!==i),i);await removeImage(path)}catch(e){}
+});
 $('mAddFile').addEventListener('change',async e=>{
   const fs=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';
   if(!fs.length||!cur||!cur.id)return;
@@ -316,7 +396,7 @@ $('mAddFile').addEventListener('change',async e=>{
   }catch(err){}
   btn.disabled=false;btn.textContent=label;
 });
-$('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),c=$('mCat').value,hd=$('mVis').value==='hid',n=$('mNote').value.trim(),nc=$('mNoteClr').value,id=cur&&cur.id;if(!v||!id)return;try{await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id){a.title=v;a.cat=c;a.hidden=hd;a.note=n;a.noteClr=nc}}),d));$('mTitle').textContent=v;cur.title=v;cur.cat=c;cur.hidden=hd;cur.note=n;cur.noteClr=nc;showNote(cur);if(c!==cat)closeViewer()}catch(e){}});
+$('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),c=$('mCat').value,hd=$('mVis').value==='hid',n=$('mNote').value.trim(),nc=$('mNoteClr').value,pn=$('mPin').checked,fl=readFields('mF_'),ch=$('mChar').value,id=cur&&cur.id;if(!v||!id)return;try{await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id){a.title=v;a.cat=c;a.hidden=hd;a.note=n;a.noteClr=nc;a.pin=pn;a.fields=fl;a.char=ch}}),d));$('mTitle').textContent=v;cur.title=v;cur.cat=c;cur.hidden=hd;cur.note=n;cur.noteClr=nc;cur.pin=pn;cur.fields=fl;cur.char=ch;showNote(cur);showFields(cur);if(c!==cat||ch!==curChar)closeViewer()}catch(e){}});
 let delArm=false;
 $('mDel').addEventListener('click',async()=>{
   if(!delArm){delArm=true;$('mDel').textContent='한 번 더 누르면 삭제';setTimeout(()=>{delArm=false;$('mDel').textContent='삭제'},3000);return}
