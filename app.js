@@ -253,6 +253,7 @@ for(const b of blocks){
 function today(){const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 const CAT_NAME={scprompt:'캐릭터 프롬프트',print:'개인출력',quote:'인용출력',sleeve:'소매넣기',prompt:'프롬프트',sc:'사원 저장용'};
 const CAT_DESC={scprompt:'SC 캐릭터 이미지와 프롬프트를 보관합니다',print:'직접 프롬프트를 넣어 출력한 결과물',quote:'다른 분의 프롬프트를 인용해 출력한 결과물',sleeve:'다른 분들이 강돌이로 만들어 주신 결과물',sc:'SC 사원 저장용 자료예요. 자료마다 공개/숨김을 고를 수 있어요',prompt:'직접 만든 프롬프트예요. 아래 복사 버튼으로 그대로 가져갈 수 있어요'};let cat='print',upOn=false;
+const isScCategory=c=>c==='sc'||c==='scprompt';
 const defTitle=()=>cat==='sleeve'?'by ':today()+' ';
 const CHO=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const chos=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
@@ -294,6 +295,9 @@ function syncScTab(){
   document.querySelectorAll('.sg').forEach(x=>{x.hidden=sc!==['sc','scprompt'].includes(x.dataset.cat);x.setAttribute('aria-selected',String(x.dataset.cat===cat))});
   $('scTabBtn').hidden=!isAdmin;$('scTabBtn').textContent=D.scTab?'SC 메뉴 숨김':'SC 메뉴 공개';
   $('upCat').textContent=CAT_NAME[cat];$('segd').textContent=CAT_DESC[cat];$('upChar').hidden=sc;
+  $('upNote').hidden=sc;$('upClr').hidden=sc;
+  $('upPhotoLabel').textContent=sc?'사진 선택 (선택 사항)':'이미지를 선택하거나 끌어다 놓기';
+  $('upPhotoHint').textContent=sc?'사진 없이도 등록할 수 있어요':'여러 장이면 첫 장이 대표 사진이 돼요';
   if(sc&&upOn)$('upDetails').open=true;
 }
 $('scTabBtn').addEventListener('click',()=>{saveData(d=>{d.scTab=!d.scTab;return d}).catch(()=>{})});
@@ -302,7 +306,7 @@ function syncChars(){
   document.querySelector('.chb[data-char=etc]').hidden=hideEtc;
   if(hideEtc&&curChar==='etc')curChar='gang';
   document.querySelectorAll('.chb').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.char===curChar)));
-  $('hideEtcBtn').hidden=!isAdmin;$('hideEtcBtn').textContent=D.hideEtc?'기타캐릭터 버튼 보이기':'기타캐릭터 버튼 숨기기';
+  $('hideEtcBtn').hidden=!isAdmin;$('hideEtcBtn').textContent='기타캐릭터 '+(D.hideEtc?'OFF':'ON');$('hideEtcBtn').setAttribute('aria-pressed',String(!D.hideEtc));$('hideEtcBtn').title='방문자에게 기타캐릭터 메뉴 공개/숨김';
 }
 $('hideEtcBtn').addEventListener('click',()=>{saveData(d=>{d.hideEtc=!d.hideEtc;return d}).catch(()=>{})});
 document.querySelectorAll('.chb').forEach(b=>b.addEventListener('click',()=>{curChar=b.dataset.char;renderGrid()}));
@@ -324,9 +328,9 @@ function renderGrid(){
   if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=q?'검색 결과가 없어요':CAT_NAME[cat]+' 자료가 아직 없어요';g.append(e);return}
   for(const it of list){
     const imgs=Array.isArray(it.images)?it.images:[];
-    const b=document.createElement('button');b.className='it'+(it.hidden?' hid':'');
+    const b=document.createElement('button');b.className='it'+(it.hidden?' hid':'')+(sc&&!imgs.length?' text-record':'');
     const ph=document.createElement('div');ph.className='ph';
-    if(imgs.length){const im=document.createElement('img');im.loading='lazy';im.alt=it.title||'자료';im.src=src(imgs[0]);ph.append(im)}else{ph.classList.add('no-photo');ph.textContent='사진 없음'}
+    if(imgs.length){const im=document.createElement('img');im.loading='lazy';im.alt=it.title||'자료';im.src=src(imgs[0]);ph.append(im)}else{ph.classList.add('no-photo');const mark=document.createElement('span');mark.className='text-mark';mark.textContent=sc?'텍스트 자료':'사진 없음';ph.append(mark)}
     if(it.hidden){const h=document.createElement('span');h.className='hidtag';h.textContent='숨김';ph.append(h)}
     if(it.pin){const pn=document.createElement('span');pn.className='pintag';pn.textContent='고정';ph.append(pn)}
     if(imgs.length>1){const s=document.createElement('span');s.className='badge';s.textContent='+'+(imgs.length-1);ph.append(s)}
@@ -350,10 +354,10 @@ dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');se
 $('upClear').addEventListener('click',()=>{setFiles([]);$('file').value=''});
 $('upGo').addEventListener('click',async()=>{
   if(!isAdmin)return;
-  if(!files.length){$('upMsg').textContent='이미지를 먼저 골라 주세요';return}
+  if(!files.length&&!isScCategory(cat)){$('upMsg').textContent='이미지를 먼저 골라 주세요';return}
   const btn=$('upGo');btn.disabled=true;
   try{
-    const chosen=[...files], targetCat=cat, targetChar=activePage==='sc'?'gang':$('upChar').value, fields=readFields('upF_'),title=$('title').value.trim(),note=$('upNote').value.trim(),hidden=$('upHid').checked,noteClr=$('upClr').value;
+    const chosen=[...files], targetCat=cat, targetChar=activePage==='sc'?'gang':$('upChar').value, fields=readFields('upF_'),title=$('title').value.trim(),note=isScCategory(cat)?'':$('upNote').value.trim(),hidden=$('upHid').checked,noteClr=isScCategory(cat)?'sky':$('upClr').value;
     const images=[];
     for(let i=0;i<chosen.length;i++){$('upMsg').textContent=`업로드 중 ${i+1}/${chosen.length}`;images.push(await uploadImage(chosen[i],i))}
     const item={id:'a'+Date.now().toString(36),title:title||fields.name||(targetCat==='sleeve'?'by':today()),images,at:Date.now(),cat:targetCat,hidden,note,noteClr,fields,char:targetChar};
@@ -366,13 +370,19 @@ $('upGo').addEventListener('click',async()=>{
 /* ---------- 뷰어 ---------- */
 function openViewer(it,start=0){
   cur=it;const r=$('rail');r.textContent='';
-  if(!it.urls.length){const e=document.createElement('div');e.className='slide';e.textContent='사진 없음';r.append(e)}
+  $('modal').classList.toggle('sc-view',isScCategory(it.cat));r.hidden=!it.urls.length;
   for(const u of it.urls){const s=document.createElement('div');s.className='slide';const im=document.createElement('img');im.src=u;im.alt=it.title||'';s.append(im);r.append(s)}
-  $('mTitle').textContent=it.title||'이미지 보기';showNote(it);showFields(it);
+  $('mTitle').textContent=(isScCategory(it.cat)&&it.fields?.name)||it.title||'이미지 보기';showNote(it);showFields(it);
   const many=it.urls.length>1;$('mPrev').hidden=!many;$('mNext').hidden=!many;
   $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id){$('mEdit').value=it.title||'';$('mNote').value=it.note||'';$('mNoteClr').value=it.noteClr||'sky';$('mPin').checked=!!it.pin;fillFields('mF_',it.fields);$('mChar').value=it.char||'gang';$('mCat').value=it.cat||'print';$('mVis').value=it.hidden?'hid':'pub'}
-  $('modal').hidden=false;document.body.style.overflow='hidden';r.scrollLeft=start*r.clientWidth;count();$('mClose').focus();
+  syncViewerForm();$('modal').hidden=false;$('modal').scrollTop=0;document.body.style.overflow='hidden';r.scrollLeft=Math.max(0,start)*r.clientWidth;count();$('mClose').focus({preventScroll:true});
 }
+function syncViewerForm(){
+  const sc=isScCategory($('mCat').value), count=cur?.urls?.length||0;
+  $('mNote').hidden=sc;$('mNoteClr').hidden=sc;
+  $('mImgL').hidden=count<2;$('mImgR').hidden=count<2;$('mImgDel').hidden=count===0;
+}
+$('mCat').addEventListener('change',syncViewerForm);
 function closeViewer(){$('modal').hidden=true;document.body.style.overflow='';cur=null}
 function showNote(it){
   const box=$('mNoteBox'),t=$('nText'),tg=$('nToggle');const txt=(it.note||'').trim();
@@ -396,7 +406,7 @@ $('mAddImg').addEventListener('click',()=>$('mAddFile').click());
 async function setImages(newImgs,start){
   const id=cur&&cur.id;let all=null;
   await saveData(d=>{const a=(d.assets||[]).find(x=>x.id===id);if(a){a.images=newImgs;all=a.images}return d});
-  if(all&&cur&&cur.id===id)openViewer({...cur,images:all,urls:all.map(src)},Math.min(start,all.length-1));
+  if(all&&cur&&cur.id===id)openViewer({...cur,images:all,urls:all.map(src)},Math.max(0,Math.min(start,all.length-1)));
 }
 function moveImg(d){
   const imgs=[...(cur.images||[])],i=idx(),j=i+d;if(j<0||j>=imgs.length)return;
@@ -406,7 +416,8 @@ $('mImgL').addEventListener('click',()=>moveImg(-1));$('mImgR').addEventListener
 let imgDelArm=false;
 $('mImgDel').addEventListener('click',async()=>{
   if(!cur||!cur.id)return;const imgs=cur.images||[];
-  if(imgs.length<=1){toast('사진이 한 장뿐이라 연결을 해제할 수 없어요. 게시물을 삭제하면 원본 사진 파일은 남습니다.');return}
+  if(!imgs.length)return;
+  if(imgs.length===1&&!isScCategory(cur.cat)){toast('사진이 한 장뿐이라 연결을 해제할 수 없어요. 게시물을 삭제하면 원본 사진 파일은 남습니다.');return}
   if(!imgDelArm){imgDelArm=true;$('mImgDel').textContent='다시 누르면 연결 해제';setTimeout(()=>{imgDelArm=false;$('mImgDel').textContent='사진 연결 해제'},3000);return}
   imgDelArm=false;$('mImgDel').textContent='사진 연결 해제';
   const i=idx(),path=imgs[i];
@@ -425,11 +436,21 @@ $('mAddFile').addEventListener('change',async e=>{
   }catch(err){}
   btn.disabled=false;btn.textContent=label;
 });
-$('mSave').addEventListener('click',async()=>{const v=$('mEdit').value.trim(),c=$('mCat').value,hd=$('mVis').value==='hid',n=$('mNote').value.trim(),nc=$('mNoteClr').value,pn=$('mPin').checked,ch=$('mChar').value,id=cur&&cur.id;if(!v||!id)return;try{const fl={...(cur.fields||{}),...readFields('mF_')};await saveData(d=>((d.assets||[]).forEach(a=>{if(a.id===id){a.title=v;a.cat=c;a.hidden=hd;a.note=n;a.noteClr=nc;a.pin=pn;a.fields=fl;a.char=ch}}),d));$('mTitle').textContent=v;cur.title=v;cur.cat=c;cur.hidden=hd;cur.note=n;cur.noteClr=nc;cur.pin=pn;cur.fields=fl;cur.char=ch;showNote(cur);showFields(cur);if(c!==cat||(activePage!=='sc'&&ch!==curChar))closeViewer()}catch(e){toast(e.message)}});
+$('mSave').addEventListener('click',async()=>{
+  const v=$('mEdit').value.trim(),c=$('mCat').value,hd=$('mVis').value==='hid',pn=$('mPin').checked,ch=$('mChar').value,id=cur&&cur.id;if(!v||!id)return;
+  if(!isScCategory(c)&&!(cur.images||[]).length){toast('ASSET으로 이동하려면 먼저 사진을 추가해 주세요');return}
+  try{
+    const fl={...(cur.fields||{}),...readFields('mF_')};
+    const n=$('mNote').value.trim(),nc=$('mNoteClr').value;
+    await saveData(d=>{const a=(d.assets||[]).find(a=>a.id===id);if(!a)throw new Error('게시물을 찾을 수 없어요');Object.assign(a,{title:v,cat:c,hidden:hd,pin:pn,fields:fl,char:ch});if(!isScCategory(c)){a.note=n;a.noteClr=nc}return d});
+    Object.assign(cur,{title:v,cat:c,hidden:hd,pin:pn,fields:fl,char:ch});if(!isScCategory(c)){cur.note=n;cur.noteClr=nc}
+    $('mTitle').textContent=(isScCategory(c)&&fl.name)||v;showNote(cur);showFields(cur);if(c!==cat||(activePage!=='sc'&&ch!==curChar))closeViewer();
+  }catch(e){toast(e.message)}
+});
 let delArm=false;
 $('mDel').addEventListener('click',async()=>{
   if(!delArm){delArm=true;$('mDel').textContent='다시 누르면 게시물 삭제';setTimeout(()=>{delArm=false;$('mDel').textContent='게시물 삭제'},3000);return}
-  const it=cur;try{await saveData(d=>(d.assets=(d.assets||[]).filter(a=>a.id!==it.id),d));closeViewer();for(const p of it.images)await removeImage(p)}catch(e){}
+  const it=cur;try{await saveData(d=>(d.assets=(d.assets||[]).filter(a=>a.id!==it.id),d));closeViewer();for(const p of (it.images||[]))await removeImage(p)}catch(e){}
 });
 
 /* ---------- 관리자 로그인 ---------- */
@@ -472,8 +493,7 @@ function renderIdentity(c){
 function renderCharacterTabs(){
   const list=visibleCharacters();if(!list.some(c=>c.id===selectedCharacter)){selectedCharacter=list[0]?.id||'gang';resetEditors()}
   const host=$('characterTabs');host.replaceChildren();
-  for(const c of list){const b=document.createElement('button');b.type='button';b.className='character-tab';b.setAttribute('aria-selected',String(c.id===selectedCharacter));const path=c.profileImages?.male||c.cardFront||c.profileImages?.female||c.profileImages?.past;
-    if(path){const im=document.createElement('img');im.src=src(path);im.alt='';b.append(im)}else{const placeholder=document.createElement('span');placeholder.className='initial';placeholder.textContent=(c.name||'?').slice(0,1);b.append(placeholder)}
+  for(const c of list){const b=document.createElement('button');b.type='button';b.className='character-tab';b.setAttribute('aria-selected',String(c.id===selectedCharacter));
     const name=document.createElement('span');name.textContent=c.name;b.append(name);if(c.hidden){const tag=document.createElement('small');tag.textContent='숨김';b.append(tag)}
     b.onclick=()=>{if(selectedCharacter!==c.id){selectedCharacter=c.id;resetEditors();route()}};host.append(b)}
   $('characterEmpty').hidden=!!list.length;$('addCharacter').hidden=!isAdmin;$('editCharacter').hidden=!isAdmin||!activeCharacter();

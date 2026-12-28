@@ -101,7 +101,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 </style>
 <main id="archiveMain">
 <div id="characterNav" class="wrap character-nav" hidden>
-  <div class="character-head"><div><span class="eyebrow">CHARACTER INDEX</span><b>캐릭터 선택</b></div><div class="character-actions"><button id="editCharacter" class="btn sm" hidden>인물 관리</button><button id="addCharacter" class="btn sm pri" hidden>+ 인물 추가</button></div></div>
+  <div class="character-head"><div><b>캐릭터 선택</b></div><div class="character-actions"><button id="editCharacter" class="btn sm" hidden>인물 관리</button><button id="addCharacter" class="btn sm pri" hidden>+ 인물 추가</button></div></div>
   <div id="characterTabs" class="character-tabs" role="group" aria-label="캐릭터 선택"></div>
   <p id="characterEmpty" class="sub" hidden>공개된 캐릭터가 없습니다.</p>
 </div>
@@ -196,12 +196,12 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
     <div class="hrow"><h1 id="assetTitle">ASSET</h1><button class="admin" id="upBtn" hidden>업로드</button></div>
     <p class="sub" id="assetSub">개인 보관용 자료</p>
   </div>
-  <div class="chartabs" id="assetChars" role="group" aria-label="캐릭터"><button class="chb" data-char="gang" aria-selected="true">이강돌</button><button class="chb" data-char="etc" aria-selected="false">기타캐릭터</button><button class="btn" id="hideEtcBtn" hidden>기타캐릭터 버튼 숨기기</button></div>
+  <div class="chartabs" id="assetChars" role="group" aria-label="캐릭터"><button class="chb" data-char="gang" aria-selected="true">이강돌</button><button class="chb" data-char="etc" aria-selected="false">기타캐릭터</button><button class="btn" id="hideEtcBtn" aria-pressed="false" hidden>기타캐릭터 ON</button></div>
   <div class="seg" role="tablist" aria-label="자료 분류"><button class="sg" role="tab" data-cat="print" aria-selected="true">개인출력</button><button class="sg" role="tab" data-cat="quote" aria-selected="false">인용출력</button><button class="sg" role="tab" data-cat="sleeve" aria-selected="false">소매넣기</button><button class="sg" role="tab" data-cat="prompt" aria-selected="false">프롬프트</button><button class="sg" role="tab" data-cat="scprompt" aria-selected="false" hidden>캐릭터 프롬프트</button><button class="sg" role="tab" data-cat="sc" aria-selected="false" hidden>사원 저장용</button></div>
   <p class="segd" id="segd">직접 프롬프트를 넣어 출력한 결과물</p>
   <input class="field" id="search" placeholder="제목·노트·항목 검색 (초성 가능)" aria-label="검색" style="margin:10px 0 0">
   <div class="up" id="upPanel" hidden>
-    <label class="drop" id="drop" for="file">이미지를 선택하거나 끌어다 놓기<br>여러 장이면 첫 장이 대표 사진이 돼요<br><b id="upCat">개인출력</b>에 등록돼요</label>
+    <label class="drop" id="drop" for="file"><span id="upPhotoLabel">이미지를 선택하거나 끌어다 놓기</span><br><span id="upPhotoHint">여러 장이면 첫 장이 대표 사진이 돼요</span><br><b id="upCat">개인출력</b>에 등록돼요</label>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="prev" id="prev"></div>
     <input class="field" id="title" placeholder="제목 (예: 261206 @작가명)" aria-label="자료 제목">
@@ -244,12 +244,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 .blk textarea{width:100%;min-height:260px;background:#0c0f14;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;line-height:1.7}
 </style>
 <section id="v-story" class="wrap" hidden>
-  <div class="head">
-    <div class="eyebrow">PERSONAL RECORD</div>
-    <div class="hrow"><h1>인물 기록</h1><span class="pill">열람 등급 · 일반</span></div>
-    <p class="sub">인물소개</p>
-  </div>
-  <article class="blk">
+  <article class="blk" id="storyIdentity">
     <h2>인물 정보</h2><div class="en">PROFILE</div>
     <div class="port">
       <button class="thumb" id="infoPhoto" aria-label="사진 크게 보기"><img id="storyPhoto" src="male.webp" alt="이강돌"></button>
@@ -491,6 +486,24 @@ h1{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;font-size:40px
 @media(min-width:1380px){.grid{grid-template-columns:repeat(8,minmax(0,1fr))}.sc-mode .grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:599px){.top .wrap{height:62px;gap:7px}.top .chip{display:none}.top .brand{font-size:13px}.top .admin{font-size:12px;padding:0 8px;min-height:36px}.top #scTabBtn{white-space:normal;max-width:78px;line-height:1.2}.nav a{font-size:11px;letter-spacing:.04em}.nav svg{width:21px;height:21px}.nav{padding-left:10px;padding-right:10px}.profile-board .head{padding-top:20px}.profile-board .stage{max-width:260px}.pcards{gap:8px}.pc .lb{padding:0 7px;font-size:13px}.pc{padding:6px}.seg{width:100%}.sg{min-width:86px;padding:0 10px;font-size:13px}.frow{flex-wrap:wrap}.flbl{flex:0 0 100%}.fval{flex:1}.character-dialog{padding:16px}.character-form-grid{grid-template-columns:1fr 1fr}}
 </style>
-<script src="app.js?v=20261228-archive2"></script>
+
+<style>
+/* ARCHIVE 3 : compact navigation, text-only SC records */
+.character-nav{padding-top:18px;padding-bottom:10px}
+.character-head{gap:8px}.character-head b{font-size:16px}.character-actions{gap:6px}.character-actions .btn{min-height:36px;padding:0 10px;font-size:12px}
+.character-tabs{gap:7px;padding:10px 2px 6px}.character-tab{justify-content:center;gap:6px;min-height:40px;max-width:220px;padding:7px 16px;border-radius:11px;white-space:nowrap}.character-tab img,.character-tab .initial{display:none}
+#v-story:not([hidden]){padding-top:8px}.profile-board .head{padding-top:14px}
+#assetChars{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
+#assetChars .chb,#hideEtcBtn{min-width:0;min-height:40px;padding:0 12px;white-space:nowrap;font-size:13px;letter-spacing:-.02em}
+#hideEtcBtn{margin-left:auto;border-radius:999px;font-weight:700}#hideEtcBtn[aria-pressed=true]{border-color:var(--b);background:linear-gradient(135deg,#c9ef86,#a8dcff);color:var(--ink)}
+#v-asset .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:100%;gap:4px;overflow:visible}
+.sc-mode #v-asset .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-asset .sg{min-width:0;padding:0 3px;font-size:14px;white-space:nowrap;letter-spacing:-.03em;min-height:42px}
+.it.text-record{display:flex;flex-direction:column;text-align:left;min-height:96px}.it.text-record .ph.no-photo{aspect-ratio:auto;min-height:30px;background:transparent;display:flex;justify-content:flex-start;align-items:center;padding:8px 10px 0;position:relative}.it.text-record .ph.no-photo .text-mark{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--mute)}.it.text-record .t{padding-top:5px}.it.text-record .ph.no-photo .hidtag,.it.text-record .ph.no-photo .pintag{position:static;margin-left:auto;font-size:10px}
+.modal.sc-view{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}.modal.sc-view .mbar{position:sticky;top:0;z-index:3;background:#fff;flex:none}.modal.sc-view .rail{flex:none;height:clamp(150px,30vh,300px);min-height:0}.modal.sc-view .slide{height:100%}.modal.sc-view .note{flex:none;max-height:none;overflow:visible}.modal.sc-view .mfoot{flex:none;max-height:none;overflow:visible}.modal.sc-view .arrow{position:absolute;top:calc(60px + clamp(75px,15vh,150px))}
+@media(min-width:900px){#v-story #storyIdentity{grid-column:1;grid-row:1}#v-story #infoBlk{grid-column:1;grid-row:2}#v-story #b-story{grid-column:2;grid-row:1/span 2}}
+@media(max-width:599px){#assetChars{gap:5px}#assetChars .chb,#hideEtcBtn{font-size:clamp(10.5px,3.15vw,13px);padding:0 clamp(6px,2.4vw,11px);min-height:40px}#v-asset .seg{gap:3px;padding:4px}#v-asset .sg{font-size:clamp(11px,3.45vw,13px);padding:0 1px;min-height:42px}#v-story:not([hidden]){padding-top:4px}.character-head{flex-wrap:nowrap}.character-actions{flex-wrap:nowrap}.character-tab{min-height:40px}}
+</style>
+<script src="app.js?v=20261228-archive3"></script>
 </body>
 </html>
