@@ -2862,6 +2862,6 @@
       "v": "190인가~?"
     }
   ],
-  "hideEtc": false,
+  "hideEtc": true,
   "scTab": false
 }
