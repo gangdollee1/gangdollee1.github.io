@@ -2687,8 +2687,9 @@
       ],
       "at": 1798487972865,
       "cat": "sleeve",
-      "hidden": true,
-      "note": ""
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky"
     }
   ],
   "outfits": {
