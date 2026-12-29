@@ -2799,27 +2799,6 @@
       "note": ""
     },
     {
-      "id": "amy7ruw9k",
-      "title": "261228",
-      "images": [
-        "images/my7ruuzr-e75b6503-c5c0-4a0e-b343-95080e24b1c0-0.webp"
-      ],
-      "at": 1798492263896,
-      "cat": "sc",
-      "hidden": false,
-      "note": "",
-      "noteClr": "sky",
-      "fields": {
-        "charP": "a",
-        "staffP": "b",
-        "name": "c",
-        "rel": "d",
-        "fixed": "e",
-        "trait": "f"
-      },
-      "char": "gang"
-    },
-    {
       "id": "amy89nw4r",
       "title": "261228",
       "images": [
