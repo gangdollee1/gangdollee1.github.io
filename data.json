@@ -2886,6 +2886,29 @@
         "trait": "성격\n첫인상은 차갑고 무심해 보이지만 실제로는 나긋나긋한 편이다. 낯선 사람에게 먼저 다가가거나 쉽게 곁을 내주지는 않으며, 자신만의 거리와 시간을 중요하게 여긴다. 다만 친밀해진 상대에게는 경계가 서서히 풀리고, 먼저 말을 걸거나 사소한 행동으로 다정함을 표현한다. 업무에서는 원칙과 절차를 중요하게 여기는 은근한 FM 성향으로, 맡은 일은 꼼꼼하고 정확하게 처리한다."
       },
       "char": "gang"
+    },
+    {
+      "id": "amy8ev1d0",
+      "title": "261229",
+      "images": [
+        "images/my8euxlk-b217b212-cc96-47f4-9de5-256d0a3ddc89-0.webp",
+        "images/my8euyri-9231261a-ff03-41e6-89d9-fa85d7b9fdec-1.webp",
+        "images/my8euzz0-bd6933f0-769e-40d5-983d-e00d03f4c9d5-2.webp"
+      ],
+      "at": 1798530901668,
+      "cat": "print",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
