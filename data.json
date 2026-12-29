@@ -2863,7 +2863,8 @@
         "fixed": "",
         "trait": ""
       },
-      "char": "gang"
+      "char": "gang",
+      "pin": false
     },
     {
       "id": "amy89we8h",
