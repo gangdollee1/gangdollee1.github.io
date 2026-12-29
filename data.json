@@ -2931,7 +2931,8 @@
         "fixed": "",
         "trait": ""
       },
-      "char": "gang"
+      "char": "gang",
+      "pin": false
     }
   ],
   "outfits": {
