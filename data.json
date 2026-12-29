@@ -2843,6 +2843,27 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy89sqnq",
+      "title": "설",
+      "images": [
+        "images/my89spll-79b7a7c3-d7c7-4da8-a5f8-6e017980ddbb-0.jpeg"
+      ],
+      "at": 1798522396406,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "boy, youthful and soft-looking face, soft rounded oval face, naturally plump cheeks, smooth gentle jawline, delicate chin, delicate facial features, slightly droopy almond-shaped eyes, vivid ruby red eyes, (white eyelashes:1.4), (pure white upper eyelashes:1.5), white lower eyelashes, clearly visible individual white eyelashes, delicate long eyelashes, soft and alluring gaze, small cute :3 mouth, cat-like mouth, pale clear skin,\n\nwhite hair, fluffy layered hairstyle, naturally voluminous hair, soft tousled texture, soft wispy hair tips, naturally layered sides, (very short blunt bangs ending distinctly above the eyebrows:1.6), (fully exposed forehead and clearly visible white eyebrows:1.5), neatly trimmed short straight fringe, evenly cut fringe, visible gap between bangs and eyebrows, eyebrows completely unobstructed,\n\n(white lop-eared rabbit ears:1.5), (two long floppy rabbit ears:1.5), naturally drooping ears on both sides of the head, soft rounded ear tips, fluffy white fur, pale pink inner ears, small round fluffy white rabbit tail,",
+        "staffP": "white oversized hoodie, white shorts, rabbit paw sole knee-high socks",
+        "name": "설이",
+        "rel": "여명의 동거인",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
