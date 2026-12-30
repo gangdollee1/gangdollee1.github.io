@@ -3761,6 +3761,27 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9q73y0",
+      "title": "by 레브님",
+      "images": [
+        "images/my9q72yq-1373b66a-a7c5-4fbe-b10a-5c34f164debc-0.webp"
+      ],
+      "at": 1798610406840,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
