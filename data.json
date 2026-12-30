@@ -3867,6 +3867,30 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9qastv",
+      "title": "by 여명님",
+      "images": [
+        "images/my9qao4d-690d86a7-b88a-4484-9134-5317e39c5bc9-0.jpeg",
+        "images/my9qap9q-43be0c64-4301-403d-a2f7-3422e2753a18-1.jpeg",
+        "images/my9qaqpa-0a4f338c-3ce0-4afa-871c-c1791fb08d3e-2.jpeg",
+        "images/my9qarvq-6bd876d3-d20d-4948-9ee1-037710afcd89-3.jpeg"
+      ],
+      "at": 1798610579059,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
