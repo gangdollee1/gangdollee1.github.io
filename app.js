@@ -254,40 +254,77 @@ function today(){const d=new Date();return String(d.getFullYear()).slice(2)+Stri
 const CAT_NAME={scprompt:'캐릭터 프롬프트',print:'개인출력',quote:'인용출력',sleeve:'소매넣기',prompt:'프롬프트',sc:'사원 저장용'};
 const CAT_DESC={scprompt:'SC 캐릭터 이미지와 프롬프트를 보관합니다',print:'직접 프롬프트를 넣어 출력한 결과물',quote:'다른 분의 프롬프트를 인용해 출력한 결과물',sleeve:'다른 분들이 강돌이로 만들어 주신 결과물',sc:'SC 사원 저장용 자료예요. 자료마다 공개/숨김을 고를 수 있어요',prompt:'직접 만든 프롬프트예요. 아래 복사 버튼으로 그대로 가져갈 수 있어요'};let cat='print',upOn=false;
 const isScCategory=c=>c==='sc'||c==='scprompt';
-const defTitle=()=>cat==='sleeve'?'by ':today()+' ';
+const isTextCategory=c=>c==='prompt'||isScCategory(c);
+const defTitle=()=>isTextCategory(cat)?'':cat==='sleeve'?'by ':today()+' ';
 const CHO=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const chos=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
 const isJamo=s=>/^[ㄱ-ㅎ\s]+$/.test(s);
 const hit=(t,q)=>!q||t.toLowerCase().includes(q)||(isJamo(q)&&chos(t).replace(/\s/g,'').includes(q.replace(/\s/g,'')));
 let curChar='gang';
-const FIELDS=[['charP','캐릭터프롬프트','textarea'],['staffP','캐릭터사원복프롬프트','textarea'],['name','이름','input'],['rel','관계','input'],['fixed','고정설정 (500자 이내)','textarea',500],['trait','특성','textarea']];
+const FIELDS=[['charP','캐릭터 프롬프트','textarea'],['staffP','캐릭터 사원복 프롬프트','textarea'],['name','이름','input'],['rel','관계','input'],['fixed','고정설정 (500자 이내)','textarea',500],['trait','특성','textarea']];
+const PROMPT_FIELDS=[['promptGroup','분류','select'],['mainP','메인 프롬프트','textarea'],['outfit1','복장 예시 1','textarea'],['outfit2','복장 예시 2','textarea'],['negativeP','네거티브 프롬프트','textarea'],['optionsP','추가 옵션','textarea'],['memo','메모','textarea']];
+const CHAR_FIELDS=[FIELDS[0],['staffP','의상 프롬프트','textarea'],PROMPT_FIELDS[4]];
+const GROUPS=['솔로','투샷','단체','범용','페어포즈','외형','복장','헤어','외형·복장·헤어','기타','부록'];
+const schemas={prompt:PROMPT_FIELDS,scprompt:CHAR_FIELDS,sc:FIELDS};
+const schema=c=>schemas[c]||[];
+const ALL_FIELDS=[...FIELDS,...PROMPT_FIELDS];
+const fieldSet=prefix=>prefix==='guestF_'?FIELDS:ALL_FIELDS;
 function buildFieldInputs(host,prefix){
   host.textContent='';
-  for(const [k,label,tag,max] of FIELDS){
-    const w=document.createElement('label');w.className='fin';w.textContent=label;
+  for(const [k,label,tag,max] of fieldSet(prefix)){
+    const w=document.createElement('div');w.className='fin';w.id=prefix+k+'Wrap';
+    const l=document.createElement('label');l.htmlFor=prefix+k;l.id=prefix+k+'Label';l.textContent=label;
     const el=document.createElement(tag);el.id=prefix+k;el.className='field';el.setAttribute('aria-label',label);
+    if(tag==='select'){for(const v of ['',...GROUPS]){const op=document.createElement('option');op.value=v;op.textContent=v||'분류 선택 (선택 사항)';el.append(op)}}
     if(max)el.maxLength=max;
-    el.style.cssText=tag==='textarea'?'min-height:54px;resize:vertical;font-family:inherit;line-height:1.5;margin-top:4px;width:100%':'margin-top:4px;width:100%';
-    w.append(el);
+    el.style.cssText=tag==='textarea'?'min-height:86px;resize:vertical;font-family:inherit;line-height:1.5;margin-top:4px;width:100%':'margin-top:4px;width:100%';
+    w.append(l,el);
     if(max){const c=document.createElement('span');c.className='fcnt';c.id=prefix+k+'Cnt';c.textContent='0/'+max;w.append(c);el.addEventListener('input',()=>{c.textContent=el.value.length+'/'+max})}
     host.append(w);
   }
 }
-function readFields(prefix){const o={};for(const [k,,,max] of FIELDS){const value=($(prefix+k).value||'').trim();if(max&&value.length>max)throw new Error('고정설정은 500자 이내로 입력해 주세요');o[k]=value}return o}
-function fillFields(prefix,f){for(const [k,,,max] of FIELDS){const el=$(prefix+k);el.value=(f&&f[k])||'';const c=$(prefix+k+'Cnt');if(c)c.textContent=el.value.length+'/'+(max||500)}}
-async function copyText(t){try{await navigator.clipboard.writeText(t);toast('복사했어요')}catch(e){toast('길게 눌러서 복사해 주세요')}}
+function syncFieldInputs(prefix,c){
+  const rows=prefix==='guestF_'?FIELDS:schema(c),labels=new Map(rows.map(([k,l])=>[k,l]));
+  for(const [k] of fieldSet(prefix)){const w=$(prefix+k+'Wrap');w.hidden=!labels.has(k);if(labels.has(k)){$(prefix+k+'Label').textContent=labels.get(k);$(prefix+k).setAttribute('aria-label',labels.get(k))}}
+  if(prefix!=='guestF_'){const det=$(prefix==='upF_'?'upDetails':'mDetails');det.hidden=!rows.length;if(rows.length)det.open=true;det.querySelector('summary').textContent=CAT_NAME[c]+' · 글 양식'}
+}
+function readFields(prefix,c=prefix==='guestF_'?'sc':cat){const o={};for(const [k,,,max] of (prefix==='guestF_'?FIELDS:schema(c))){const value=$(prefix+k).value||'';if(max&&value.length>max)throw new Error('고정설정은 500자 이내로 입력해 주세요');o[k]=value}return o}
+function fillFields(prefix,f){for(const [k,,,max] of fieldSet(prefix)){const el=$(prefix+k);const value=(f&&f[k])||'';if(el.tagName==='SELECT'&&value&&!Array.from(el.options).some(o=>o.value===value)){const op=document.createElement('option');op.value=value;op.textContent=value;el.append(op)}el.value=value;const c=$(prefix+k+'Cnt');if(c)c.textContent=el.value.length+'/'+(max||500)}}
+// Read legacy data without changing the original data.json or image links.
+function displayFields(it){
+  const f={...(it.fields||{})},has=k=>Object.prototype.hasOwnProperty.call(f,k);
+  if(it.cat==='prompt'){
+    if(!has('mainP')&&it.note)f.mainP=it.note;
+    if(!has('memo')&&f.trait)f.memo=f.trait;
+    if(!has('promptGroup')){const group=(it.title||'').match(/^\[([^\]]+)\]/)?.[1];if(group)f.promptGroup=group}
+  }else if(it.cat==='scprompt'&&!has('charP')&&it.note)f.charP=it.note;
+  return f;
+}
+async function copyText(t){
+  if(!t)return;
+  try{await navigator.clipboard.writeText(t);toast('복사했어요');return}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';document.body.append(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
+  try{if(!document.execCommand('copy'))throw Error();toast('복사했어요')}catch(e){toast('텍스트를 선택해 복사해 주세요')}finally{ta.remove()}
+}
 function showFields(it){
   const box=$('mFieldsBox'),list=$('mFieldsList');list.textContent='';
-  const rows=FIELDS.filter(([k])=>it.fields&&it.fields[k]);
-  box.hidden=!rows.length;
-  for(const [k,label] of rows){
+  const f=displayFields(it),rows=schema(it.cat),copy=isTextCategory(it.cat);
+  function add(label,value){
+    if(value===undefined||value===null||String(value)==='')return;
     const r=document.createElement('div');r.className='frow';
-    const l=document.createElement('div');l.className='flbl';l.textContent=label;
-    const v=document.createElement('div');v.className='fval';v.textContent=it.fields[k];
-    const bt=document.createElement('button');bt.className='ntog';bt.textContent='복사';
-    bt.addEventListener('click',()=>copyText(it.fields[k]));
-    r.append(l,v,bt);list.append(r);
+    const head=document.createElement('div');head.className='field-head';
+    const l=document.createElement('div');l.className='flbl';l.textContent=label;head.append(l);
+    const v=document.createElement('div');v.className='fval';v.textContent=String(value);
+    if(copy){const bt=document.createElement('button');bt.type='button';bt.className='ntog';bt.textContent='복사';bt.setAttribute('aria-label',label+' 복사');bt.addEventListener('click',()=>copyText(String(value)));head.append(bt)}
+    r.append(head,v);list.append(r);
   }
+  if(copy)add('메인 제목',it.title);
+  for(const [k,label] of rows)add(label,f[k]);
+  // Old optional fields remain accessible; no hidden data is erased on save.
+  const keys=new Set(rows.map(([k])=>k));
+  for(const [k,label] of ALL_FIELDS){if(!keys.has(k)&&f[k]&&!(it.cat==='prompt'&&k==='trait'&&f[k]===f.memo))add('기존 · '+label,f[k])}
+  if(copy&&it.note&&!(it.cat==='prompt'&&(!Object.hasOwn(it.fields||{},'mainP')||it.note===f.mainP))&&!(it.cat==='scprompt'&&(!Object.hasOwn(it.fields||{},'charP')||it.note===f.charP)))add('기존 추가 노트',it.note);
+  box.hidden=!list.childElementCount;
 }
 function syncScTab(){
   $('nSc').hidden=!isAdmin&&!D.scTab;
@@ -295,10 +332,10 @@ function syncScTab(){
   document.querySelectorAll('.sg').forEach(x=>{x.hidden=sc!==['sc','scprompt'].includes(x.dataset.cat);x.setAttribute('aria-selected',String(x.dataset.cat===cat))});
   $('scTabBtn').hidden=!isAdmin;$('scTabBtn').textContent=D.scTab?'SC 메뉴 숨김':'SC 메뉴 공개';
   $('upCat').textContent=CAT_NAME[cat];$('segd').textContent=CAT_DESC[cat];$('upChar').hidden=sc;
-  $('upNote').hidden=sc;$('upClr').hidden=sc;
-  $('upPhotoLabel').textContent=sc?'사진 선택 (선택 사항)':'이미지를 선택하거나 끌어다 놓기';
-  $('upPhotoHint').textContent=sc?'사진 없이도 등록할 수 있어요':'여러 장이면 첫 장이 대표 사진이 돼요';
-  if(sc&&upOn)$('upDetails').open=true;
+  const text=isTextCategory(cat);$('upNote').hidden=text;$('upClr').hidden=text;syncFieldInputs('upF_',cat);
+  $('upPhotoLabel').textContent=text?'사진 선택 (선택 사항)':'이미지를 선택하거나 끌어다 놓기';
+  $('upPhotoHint').textContent=text?'사진 없이도 등록할 수 있어요':'여러 장이면 첫 장이 대표 사진이 돼요';
+  $('title').placeholder=text?'메인 제목':'제목 (예: 261206 @작가명)';
 }
 $('scTabBtn').addEventListener('click',()=>{saveData(d=>{d.scTab=!d.scTab;return d}).catch(()=>{})});
 function syncChars(){
@@ -311,15 +348,66 @@ function syncChars(){
 $('hideEtcBtn').addEventListener('click',()=>{saveData(d=>{d.hideEtc=!d.hideEtc;return d}).catch(()=>{})});
 document.querySelectorAll('.chb').forEach(b=>b.addEventListener('click',()=>{curChar=b.dataset.char;renderGrid()}));
 buildFieldInputs($('upFields'),'upF_');buildFieldInputs($('mFields'),'mF_');
-$('upBtn').addEventListener('click',()=>{upOn=!upOn;$('upChar').value=curChar;if(activePage!=='sc')$('upDetails').open=false;renderGrid();if(upOn&&!$('title').value)$('title').value=defTitle()});
+/* ---------- SC guestbook: independent of admin upload and GitHub token ---------- */
+const guestLimits={name:100,rel:200,charP:6000,staffP:6000,fixed:500,trait:2000};
+let guestOpen=false,guestBusy=false,guestRequestId=null,guestPayloadKey='';
+function guestURL(raw){
+  if(!raw||typeof raw!=='string')return '';
+  try{const u=new URL(raw.trim());if(u.protocol!=='https:'||!u.hostname.endsWith('.workers.dev')||u.username||u.password||u.port||u.search||u.hash||!['','/','/sc-guest','/sc-guest/'].includes(u.pathname))return '';return u.origin+'/sc-guest'}catch{return ''}
+}
+function guestAllowed(){return !isAdmin&&activePage==='sc'&&cat==='sc'&&D.scTab===true&&!!guestURL(D.scGuestEndpoint)}
+function syncGuest(){
+  const allowed=guestAllowed(),manage=isAdmin&&activePage==='sc'&&cat==='sc';
+  $('guestBtn').hidden=!allowed;$('guestBtn').setAttribute('aria-expanded',String(allowed&&guestOpen));
+  if(!allowed)guestOpen=false;
+  $('guestForm').hidden=!(allowed&&guestOpen);
+  $('guestSettings').hidden=!manage;
+  if(!manage)$('guestSettings').open=false;
+  $('guestStatus').textContent=guestURL(D.scGuestEndpoint)?(D.scTab?'서버 설정됨 · SC 공개 중':'서버 설정됨 · 방문자 글쓰기 잠김'):'아직 저장 서버 미연결 · 일반 방문자 등록 불가';
+}
+buildFieldInputs($('guestFields'),'guestF_');
+for(const [k,max] of Object.entries(guestLimits))$('guestF_'+k).maxLength=max;
+$('guestF_name').required=true;
+$('guestBtn').addEventListener('click',()=>{if(!guestAllowed())return;guestOpen=!guestOpen;syncGuest();if(guestOpen)$('guestForm').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('guestCancel').addEventListener('click',()=>{guestOpen=false;syncGuest()});
+$('guestSettings').addEventListener('toggle',()=>{if($('guestSettings').open&&isAdmin)$('guestEndpoint').value=D.scGuestEndpoint||''});
+$('guestSettingsSave').addEventListener('click',async()=>{
+  if(!isAdmin||activePage!=='sc'||cat!=='sc')return;
+  const raw=$('guestEndpoint').value.trim(),url=guestURL(raw),msg=$('guestSettingsMsg');
+  if(raw&&!url){msg.textContent='Cloudflare Worker의 HTTPS workers.dev 주소를 입력해 주세요.';return}
+  $('guestSettingsSave').disabled=true;
+  try{await saveData(d=>{if(url)d.scGuestEndpoint=url;else delete d.scGuestEndpoint;return d});msg.textContent=url?'저장 서버 주소를 설정했어요. 연결 확인을 눌러 주세요.':'방문자 글쓰기 연결을 해제했어요.';}catch{msg.textContent='설정 저장 실패'}finally{$('guestSettingsSave').disabled=false}
+});
+$('guestCheck').addEventListener('click',async()=>{
+  if(!isAdmin||activePage!=='sc'||cat!=='sc')return;
+  const url=guestURL($('guestEndpoint').value),msg=$('guestSettingsMsg');if(!url){msg.textContent='유효한 서버 주소를 입력해 주세요.';return}
+  $('guestCheck').disabled=true;msg.textContent='연결 확인 중…';
+  try{const r=await fetch(url,{method:'GET',cache:'no-store',signal:AbortSignal.timeout(12000)});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'서버 응답 오류');msg.textContent=j.open?'연결 정상 · 방문자 글쓰기 가능':'연결 정상 · SC 숨김으로 글쓰기 잠김';}catch(e){msg.textContent='연결 실패: '+e.message}finally{$('guestCheck').disabled=false}
+});
+$('guestForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!guestAllowed()||guestBusy)return;
+  const msg=$('guestMsg'),btn=$('guestSubmit');let fields;
+  try{fields=readFields('guestF_');if(!fields.name)throw new Error('이름을 입력해 주세요.');}catch(err){msg.textContent=err.message;return}
+  const title=$('guestTitle').value.trim(),key=JSON.stringify({fields,title});
+  if(!guestRequestId||guestPayloadKey!==key){guestRequestId=crypto.randomUUID();guestPayloadKey=key}
+  guestBusy=true;btn.disabled=true;msg.textContent='등록 중…';
+  try{
+    const r=await fetch(guestURL(D.scGuestEndpoint),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:guestRequestId,fields,title}),signal:AbortSignal.timeout(30000)});
+    const j=await r.json();if(!r.ok||!j.ok||!j.item||j.item.cat!=='sc')throw new Error(j.error||'등록 실패');
+    if(!(D.assets||[]).some(a=>a.id===j.item.id))D.assets=[...(D.assets||[]),j.item];
+    fillFields('guestF_',{});$('guestTitle').value='';guestRequestId=null;guestPayloadKey='';msg.textContent='등록했어요!';guestOpen=false;renderGrid();toast('사원 저장용에 등록했어요');
+  }catch(err){msg.textContent='등록 실패: '+err.message+' (입력 내용은 남아 있어요)'}finally{guestBusy=false;btn.disabled=false}
+});
+
+$('upBtn').addEventListener('click',()=>{upOn=!upOn;$('upChar').value=curChar;if(upOn&&cat==='prompt'&&!$('title').value)$('upHid').checked=true;renderGrid();if(upOn&&!$('title').value)$('title').value=defTitle()});
 document.querySelectorAll('.sg').forEach(b=>b.addEventListener('click',()=>{
-  cat=b.dataset.cat;document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  const oldCat=cat;cat=b.dataset.cat;if(oldCat!==cat&&cat==='prompt')$('upHid').checked=true;document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   const tv=$('title').value.trim();if(!tv||/^(\d{6}|by)$/.test(tv))$('title').value=defTitle();
   $('upCat').textContent=CAT_NAME[cat];$('segd').textContent=CAT_DESC[cat];renderGrid();
 }));
 $('search').addEventListener('input',()=>renderGrid());
 function renderGrid(){
-  syncChars();syncScTab();
+  syncChars();syncScTab();syncGuest();
   const g=$('grid');g.textContent='';if(!isAdmin)upOn=false;$('upBtn').hidden=!isAdmin;$('upBtn').classList.toggle('on',upOn);$('upPanel').hidden=!upOn;
   const q=($('search').value||'').trim().toLowerCase();
   const sc=activePage==='sc';
@@ -328,15 +416,15 @@ function renderGrid(){
   if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=q?'검색 결과가 없어요':CAT_NAME[cat]+' 자료가 아직 없어요';g.append(e);return}
   for(const it of list){
     const imgs=Array.isArray(it.images)?it.images:[];
-    const b=document.createElement('button');b.className='it'+(it.hidden?' hid':'')+(sc&&!imgs.length?' text-record':'');
+    const b=document.createElement('button');b.className='it'+(it.hidden?' hid':'')+(isTextCategory(it.cat)&&!imgs.length?' text-record':'');
     const ph=document.createElement('div');ph.className='ph';
-    if(imgs.length){const im=document.createElement('img');im.loading='lazy';im.alt=it.title||'자료';im.src=src(imgs[0]);ph.append(im)}else{ph.classList.add('no-photo');const mark=document.createElement('span');mark.className='text-mark';mark.textContent=sc?'텍스트 자료':'사진 없음';ph.append(mark)}
+    if(imgs.length){const im=document.createElement('img');im.loading='lazy';im.alt=it.title||'자료';im.src=src(imgs[0]);ph.append(im)}else{ph.classList.add('no-photo');const mark=document.createElement('span');mark.className='text-mark';mark.textContent=isTextCategory(it.cat)?'텍스트 자료':'사진 없음';ph.append(mark)}
     if(it.hidden){const h=document.createElement('span');h.className='hidtag';h.textContent='숨김';ph.append(h)}
     if(it.pin){const pn=document.createElement('span');pn.className='pintag';pn.textContent='고정';ph.append(pn)}
     if(imgs.length>1){const s=document.createElement('span');s.className='badge';s.textContent='+'+(imgs.length-1);ph.append(s)}
     const t=document.createElement('div');t.className='t';t.textContent=it.title||'제목 없음';
-    if(sc&&it.fields?.name)t.textContent=it.fields.name;
-    b.append(ph,t);if(sc&&it.fields?.rel){const sub=document.createElement('div');sub.className='sc-line';sub.textContent=it.fields.rel;b.append(sub)}
+    if(sc&&!it.title&&it.fields?.name)t.textContent=it.fields.name;
+    b.append(ph,t);if(it.cat==='prompt'&&displayFields(it).promptGroup){const sub=document.createElement('div');sub.className='sc-line';sub.textContent=displayFields(it).promptGroup;b.append(sub)}if(sc&&it.fields?.rel){const sub=document.createElement('div');sub.className='sc-line';sub.textContent=it.fields.rel;b.append(sub)}
     b.addEventListener('click',()=>openViewer({...it,images:imgs,urls:imgs.map(src)}));g.append(b);
   }
 }
@@ -354,15 +442,16 @@ dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');se
 $('upClear').addEventListener('click',()=>{setFiles([]);$('file').value=''});
 $('upGo').addEventListener('click',async()=>{
   if(!isAdmin)return;
-  if(!files.length&&!isScCategory(cat)){$('upMsg').textContent='이미지를 먼저 골라 주세요';return}
+  if(!files.length&&!isTextCategory(cat)){$('upMsg').textContent='이미지를 먼저 골라 주세요';return}
   const btn=$('upGo');btn.disabled=true;
   try{
-    const chosen=[...files], targetCat=cat, targetChar=activePage==='sc'?'gang':$('upChar').value, fields=readFields('upF_'),title=$('title').value.trim(),note=isScCategory(cat)?'':$('upNote').value.trim(),hidden=$('upHid').checked,noteClr=isScCategory(cat)?'sky':$('upClr').value;
+    const chosen=[...files], targetCat=cat, targetChar=activePage==='sc'?'gang':$('upChar').value, fields=readFields('upF_',targetCat),title=$('title').value.trim(),note=isTextCategory(targetCat)?'':$('upNote').value.trim(),hidden=$('upHid').checked,noteClr=isTextCategory(targetCat)?'sky':$('upClr').value;
+    if(isTextCategory(targetCat)&&!title&&!fields.name)throw new Error('메인 제목을 입력해 주세요');
     const images=[];
     for(let i=0;i<chosen.length;i++){$('upMsg').textContent=`업로드 중 ${i+1}/${chosen.length}`;images.push(await uploadImage(chosen[i],i))}
     const item={id:'a'+Date.now().toString(36),title:title||fields.name||(targetCat==='sleeve'?'by':today()),images,at:Date.now(),cat:targetCat,hidden,note,noteClr,fields,char:targetChar};
     await saveData(d=>(d.assets=[...(d.assets||[]),item],d));
-    setFiles([]);$('file').value='';$('title').value='';$('upNote').value='';$('upClr').value='sky';fillFields('upF_',{});$('upChar').value=curChar;$('upHid').checked=false;$('upMsg').textContent='';
+    setFiles([]);$('file').value='';$('title').value='';$('upNote').value='';$('upClr').value='sky';fillFields('upF_',{});$('upChar').value=curChar;$('upHid').checked=cat==='prompt';$('upMsg').textContent='';
   }catch(e){$('upMsg').textContent='등록 실패: '+e.message}
   btn.disabled=false;
 });
@@ -370,24 +459,24 @@ $('upGo').addEventListener('click',async()=>{
 /* ---------- 뷰어 ---------- */
 function openViewer(it,start=0){
   cur=it;const r=$('rail');r.textContent='';
-  $('modal').classList.toggle('sc-view',isScCategory(it.cat));r.hidden=!it.urls.length;
+  $('modal').classList.toggle('sc-view',isTextCategory(it.cat));r.hidden=!it.urls.length;
   for(const u of it.urls){const s=document.createElement('div');s.className='slide';const im=document.createElement('img');im.src=u;im.alt=it.title||'';s.append(im);r.append(s)}
-  $('mTitle').textContent=(isScCategory(it.cat)&&it.fields?.name)||it.title||'이미지 보기';showNote(it);showFields(it);
+  $('mTitle').textContent=it.title||it.fields?.name||'이미지 보기';showNote(it);showFields(it);
   const many=it.urls.length>1;$('mPrev').hidden=!many;$('mNext').hidden=!many;
-  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id){$('mEdit').value=it.title||'';$('mNote').value=it.note||'';$('mNoteClr').value=it.noteClr||'sky';$('mPin').checked=!!it.pin;fillFields('mF_',it.fields);$('mChar').value=it.char||'gang';$('mCat').value=it.cat||'print';$('mVis').value=it.hidden?'hid':'pub'}
+  $('mAdmin').hidden=!(isAdmin&&it.id);if(it.id){$('mEdit').value=it.title||'';$('mNote').value=it.note||'';$('mNoteClr').value=it.noteClr||'sky';$('mPin').checked=!!it.pin;fillFields('mF_',displayFields(it));$('mChar').value=it.char||'gang';$('mCat').value=it.cat||'print';$('mVis').value=it.hidden?'hid':'pub'}
   syncViewerForm();$('modal').hidden=false;$('modal').scrollTop=0;document.body.style.overflow='hidden';r.scrollLeft=Math.max(0,start)*r.clientWidth;count();$('mClose').focus({preventScroll:true});
 }
 function syncViewerForm(){
-  const sc=isScCategory($('mCat').value), count=cur?.urls?.length||0;
-  $('mNote').hidden=sc;$('mNoteClr').hidden=sc;
+  const c=$('mCat').value,text=isTextCategory(c), count=cur?.urls?.length||0;
+  $('mNote').hidden=text;$('mNoteClr').hidden=text;$('mChar').hidden=isScCategory(c);syncFieldInputs('mF_',c);
   $('mImgL').hidden=count<2;$('mImgR').hidden=count<2;$('mImgDel').hidden=count===0;
 }
 $('mCat').addEventListener('change',syncViewerForm);
 function closeViewer(){$('modal').hidden=true;document.body.style.overflow='';cur=null}
 function showNote(it){
   const box=$('mNoteBox'),t=$('nText'),tg=$('nToggle');const txt=(it.note||'').trim();
-  box.hidden=!txt;box.classList.remove('open');box.classList.toggle('dark',it.noteClr==='dark');tg.textContent='펼치기';tg.hidden=true;t.textContent=txt;
-  if(txt)requestAnimationFrame(()=>{tg.hidden=t.scrollHeight<=t.clientHeight+2});
+  box.hidden=!txt||isTextCategory(it.cat);$('nCopy').hidden=true;box.classList.remove('open');box.classList.toggle('dark',it.noteClr==='dark');tg.textContent='펼치기';tg.hidden=true;t.textContent=txt;
+  if(txt&&!isTextCategory(it.cat))requestAnimationFrame(()=>{tg.hidden=t.scrollHeight<=t.clientHeight+2});
 }
 $('nCopy').addEventListener('click',async()=>{
   const t=$('nText').textContent;
@@ -417,7 +506,7 @@ let imgDelArm=false;
 $('mImgDel').addEventListener('click',async()=>{
   if(!cur||!cur.id)return;const imgs=cur.images||[];
   if(!imgs.length)return;
-  if(imgs.length===1&&!isScCategory(cur.cat)){toast('사진이 한 장뿐이라 연결을 해제할 수 없어요. 게시물을 삭제하면 원본 사진 파일은 남습니다.');return}
+  if(imgs.length===1&&!isTextCategory(cur.cat)){toast('사진이 한 장뿐이라 연결을 해제할 수 없어요. 게시물을 삭제하면 원본 사진 파일은 남습니다.');return}
   if(!imgDelArm){imgDelArm=true;$('mImgDel').textContent='다시 누르면 연결 해제';setTimeout(()=>{imgDelArm=false;$('mImgDel').textContent='사진 연결 해제'},3000);return}
   imgDelArm=false;$('mImgDel').textContent='사진 연결 해제';
   const i=idx(),path=imgs[i];
@@ -438,13 +527,13 @@ $('mAddFile').addEventListener('change',async e=>{
 });
 $('mSave').addEventListener('click',async()=>{
   const v=$('mEdit').value.trim(),c=$('mCat').value,hd=$('mVis').value==='hid',pn=$('mPin').checked,ch=$('mChar').value,id=cur&&cur.id;if(!v||!id)return;
-  if(!isScCategory(c)&&!(cur.images||[]).length){toast('ASSET으로 이동하려면 먼저 사진을 추가해 주세요');return}
+  if(!isTextCategory(c)&&!(cur.images||[]).length){toast('ASSET으로 이동하려면 먼저 사진을 추가해 주세요');return}
   try{
-    const fl={...(cur.fields||{}),...readFields('mF_')};
+    const edits=readFields('mF_',c),fl={...(cur.fields||{}),...edits};
     const n=$('mNote').value.trim(),nc=$('mNoteClr').value;
-    await saveData(d=>{const a=(d.assets||[]).find(a=>a.id===id);if(!a)throw new Error('게시물을 찾을 수 없어요');Object.assign(a,{title:v,cat:c,hidden:hd,pin:pn,fields:fl,char:ch});if(!isScCategory(c)){a.note=n;a.noteClr=nc}return d});
-    Object.assign(cur,{title:v,cat:c,hidden:hd,pin:pn,fields:fl,char:ch});if(!isScCategory(c)){cur.note=n;cur.noteClr=nc}
-    $('mTitle').textContent=(isScCategory(c)&&fl.name)||v;showNote(cur);showFields(cur);if(c!==cat||(activePage!=='sc'&&ch!==curChar))closeViewer();
+    await saveData(d=>{const a=(d.assets||[]).find(a=>a.id===id);if(!a)throw new Error('게시물을 찾을 수 없어요');Object.assign(a,{title:v,cat:c,hidden:hd,pin:pn,fields:{...(a.fields||{}),...edits},char:ch});if(!isTextCategory(c)){a.note=n;a.noteClr=nc}return d});
+    Object.assign(cur,{title:v,cat:c,hidden:hd,pin:pn,fields:fl,char:ch});if(!isTextCategory(c)){cur.note=n;cur.noteClr=nc}
+    $('mTitle').textContent=v;showNote(cur);showFields(cur);if(c!==cat||(activePage!=='sc'&&ch!==curChar))closeViewer();
   }catch(e){toast(e.message)}
 });
 let delArm=false;

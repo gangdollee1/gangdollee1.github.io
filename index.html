@@ -193,13 +193,29 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
 <section id="v-asset" class="wrap" hidden>
   <div class="head">
     <div class="eyebrow" id="assetEyebrow">SC / INTERNAL ARCHIVE</div>
-    <div class="hrow"><h1 id="assetTitle">ASSET</h1><button class="admin" id="upBtn" hidden>업로드</button></div>
+    <div class="hrow"><h1 id="assetTitle">ASSET</h1><button class="admin" id="guestBtn" hidden>+ 글 등록</button><button class="admin" id="upBtn" hidden>업로드</button></div>
     <p class="sub" id="assetSub">개인 보관용 자료</p>
   </div>
   <div class="chartabs" id="assetChars" role="group" aria-label="캐릭터"><button class="chb" data-char="gang" aria-selected="true">이강돌</button><button class="chb" data-char="etc" aria-selected="false">기타캐릭터</button><button class="btn" id="hideEtcBtn" aria-pressed="false" hidden>기타캐릭터 ON</button></div>
   <div class="seg" role="tablist" aria-label="자료 분류"><button class="sg" role="tab" data-cat="print" aria-selected="true">개인출력</button><button class="sg" role="tab" data-cat="quote" aria-selected="false">인용출력</button><button class="sg" role="tab" data-cat="sleeve" aria-selected="false">소매넣기</button><button class="sg" role="tab" data-cat="prompt" aria-selected="false">프롬프트</button><button class="sg" role="tab" data-cat="scprompt" aria-selected="false" hidden>캐릭터 프롬프트</button><button class="sg" role="tab" data-cat="sc" aria-selected="false" hidden>사원 저장용</button></div>
   <p class="segd" id="segd">직접 프롬프트를 넣어 출력한 결과물</p>
   <input class="field" id="search" placeholder="제목·노트·항목 검색 (초성 가능)" aria-label="검색" style="margin:10px 0 0">
+  <details class="up guest-settings" id="guestSettings" hidden>
+    <summary>방문자 글쓰기 연결 설정 · 관리자 전용</summary>
+    <p class="segd" id="guestStatus"></p>
+    <label class="fin">저장 서버 주소<input id="guestEndpoint" type="url" class="field" placeholder="https://이름.workers.dev"></label>
+    <p class="segd">사원 저장용 새 글만 허용됩니다. SC 메뉴를 숨기면 방문자 등록도 잠깁니다. 주소만 입력하고 토큰은 넣지 마세요.</p>
+    <div class="prow"><button class="btn" id="guestCheck" type="button">연결 확인</button><button class="btn pri" id="guestSettingsSave" type="button">설정 저장</button></div>
+    <p class="msg" id="guestSettingsMsg" aria-live="polite"></p>
+  </details>
+  <form class="up guest-form" id="guestForm" hidden>
+    <h2>사원 저장용 · 새 글 등록</h2>
+    <p class="segd">로그인 없이 글을 등록할 수 있어요. 사진은 관리자만 추가할 수 있습니다. 등록된 글은 공개되며 수정·삭제는 관리자에게 문의해 주세요.</p>
+    <label class="fin">제목 (선택)<input class="field" id="guestTitle" maxlength="120" placeholder="비워두면 이름으로 저장"></label>
+    <div id="guestFields"></div>
+    <div class="prow"><button class="btn" type="button" id="guestCancel">취소</button><button class="btn pri" type="submit" id="guestSubmit">글 등록</button></div>
+    <p class="msg" id="guestMsg" role="status" aria-live="polite"></p>
+  </form>
   <div class="up" id="upPanel" hidden>
     <label class="drop" id="drop" for="file"><span id="upPhotoLabel">이미지를 선택하거나 끌어다 놓기</span><br><span id="upPhotoHint">여러 장이면 첫 장이 대표 사진이 돼요</span><br><b id="upCat">개인출력</b>에 등록돼요</label>
     <input type="file" id="file" accept="image/*" multiple hidden>
@@ -317,7 +333,7 @@ h1{font-size:34px;line-height:1.1;margin:0;font-weight:900}
     <select class="field" id="mVis" style="margin:0;flex:0 0 auto;width:auto" aria-label="공개 설정"><option value="pub">공개</option><option value="hid">숨김</option></select>
     <select class="field" id="mCat" style="margin:0;flex:0 0 auto;width:auto" aria-label="분류"><option value="print">개인출력</option><option value="quote">인용출력</option><option value="sleeve">소매넣기</option><option value="prompt">프롬프트</option><option value="sc">SC · 사원 저장용</option><option value="scprompt">SC · 캐릭터 프롬프트</option></select>
     <select class="field" id="mChar" aria-label="캐릭터" style="margin:0;flex:0 0 auto;width:auto"><option value="gang">이강돌</option><option value="etc">기타캐릭터</option></select>
-    <details class="fdet" style="flex:1 1 100%"><summary>항목 편집</summary><div id="mFields"></div></details>
+    <details class="fdet" id="mDetails" style="flex:1 1 100%"><summary>항목 편집</summary><div id="mFields"></div></details>
     <button class="btn" id="mImgL">◀ 앞으로</button>
     <button class="btn" id="mImgR">뒤로 ▶</button>
     <button class="btn danger" id="mImgDel">사진 연결 해제</button>
@@ -504,6 +520,19 @@ h1{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;font-size:40px
 @media(min-width:900px){#v-story #storyIdentity{grid-column:1;grid-row:1}#v-story #infoBlk{grid-column:1;grid-row:2}#v-story #b-story{grid-column:2;grid-row:1/span 2}}
 @media(max-width:599px){#assetChars{gap:5px}#assetChars .chb,#hideEtcBtn{font-size:clamp(10.5px,3.15vw,13px);padding:0 clamp(6px,2.4vw,11px);min-height:40px}#v-asset .seg{gap:3px;padding:4px}#v-asset .sg{font-size:clamp(11px,3.45vw,13px);padding:0 1px;min-height:42px}#v-story:not([hidden]){padding-top:4px}.character-head{flex-wrap:nowrap}.character-actions{flex-wrap:nowrap}.character-tab{min-height:40px}}
 </style>
-<script src="app.js?v=20261228-archive3"></script>
+<style>
+.guest-settings,.guest-form{margin:14px 0;max-width:900px}.guest-settings summary{font-size:14px;font-weight:700;cursor:pointer}.guest-form h2{font-size:18px;margin:0 0 10px}.guest-form .fin,.guest-settings .fin{display:block;margin-top:12px}.guest-form .field,.guest-settings .field{width:100%;font-size:16px;box-sizing:border-box}.guest-form .segd,.guest-settings .segd{line-height:1.6;overflow-wrap:anywhere}.guest-form .prow,.guest-settings .prow{display:flex;gap:8px;flex-wrap:wrap}#guestBtn{white-space:nowrap}#guestForm[hidden],#guestSettings[hidden],#guestBtn[hidden]{display:none!important}
+</style>
+<style id="archive-forms-v5">
+#upDetails[hidden],#mDetails[hidden],.fin[hidden],#nCopy[hidden],#mChar[hidden]{display:none!important}
+#upFields .fin,#mFields .fin{margin-top:12px}#upFields .field,#mFields .field{box-sizing:border-box;font-size:16px}
+#upFields label,#mFields label{display:block;font-weight:700}
+#upDetails,#mDetails{width:100%;box-sizing:border-box}
+#mFieldsList .frow{display:block;padding:12px 0}#mFieldsList .frow:last-child{border-bottom:0}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.field-head .flbl{flex:1;font-size:13px}.field-head .ntog{min-height:36px;min-width:52px;padding:4px 10px;white-space:nowrap}
+#mFieldsList .fval{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-width:0;line-height:1.7}
+.modal.sc-view .note{width:calc(100% - 24px);max-width:900px;padding:12px 15px}.modal.sc-view .mbar{flex-shrink:0}.modal.sc-view .mt{overflow-wrap:anywhere}
+</style>
+<script src="app.js?v=20261230-archive5-forms"></script>
 </body>
 </html>
