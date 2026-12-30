@@ -3824,6 +3824,27 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9qa34u",
+      "title": "by 시우님",
+      "images": [
+        "images/my9qa1wu-352a794a-dcf4-499e-a551-bce3515bdc2b-0.jpeg"
+      ],
+      "at": 1798610545758,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
