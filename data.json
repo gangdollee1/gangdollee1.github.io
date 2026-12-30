@@ -3845,6 +3845,28 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9qaeth",
+      "title": "by 우오왕님",
+      "images": [
+        "images/my9qacvo-887e7476-26e9-44e4-b73d-dd8a8dd9451e-0.jpeg",
+        "images/my9qadt7-9120a7c0-cf56-4dbe-a8af-c69374244eea-1.jpeg"
+      ],
+      "at": 1798610560901,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
