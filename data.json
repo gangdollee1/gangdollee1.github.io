@@ -3803,6 +3803,27 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9q7yyz",
+      "title": "by 오묘님",
+      "images": [
+        "images/my9q7xh3-c2bec4e4-e374-4983-aa9b-996532b01eae-0.jpeg"
+      ],
+      "at": 1798610447051,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
