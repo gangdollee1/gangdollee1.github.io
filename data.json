@@ -3976,6 +3976,28 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9qfy8s",
+      "title": "261230",
+      "images": [
+        "images/my9qfv8q-d46fe8f9-94db-4e04-8260-17529f00567b-0.png",
+        "images/my9qfwvb-7f241fa1-e410-4692-9dc5-83e56e6db5e5-1.png"
+      ],
+      "at": 1798610819356,
+      "cat": "print",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
