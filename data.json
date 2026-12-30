@@ -3782,6 +3782,27 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9q7hz5",
+      "title": "by 이비님",
+      "images": [
+        "images/my9q7guc-652dc9ca-4e88-487c-8664-00d18e89d09a-0.jpeg"
+      ],
+      "at": 1798610425025,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
