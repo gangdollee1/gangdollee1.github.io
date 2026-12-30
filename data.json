@@ -3733,6 +3733,34 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amy9q6qap",
+      "title": "우오왕님",
+      "images": [
+        "images/my9q6gwh-d79ea570-3b3f-4857-82da-da397094155d-0.jpeg",
+        "images/my9q6i8p-76990999-edd7-4028-9722-ec9aaf682225-1.jpeg",
+        "images/my9q6jgb-ba11e9ee-3e84-4e12-a176-1eb2c5f654bb-2.jpeg",
+        "images/my9q6km1-0e509f6a-047f-4b08-89b7-1aca0bd59309-3.jpeg",
+        "images/my9q6lka-284693df-e76c-4578-90f1-0ca2a16cd50a-4.jpeg",
+        "images/my9q6mno-668640a0-e66a-4f68-91b8-4f76df0bb647-5.jpeg",
+        "images/my9q6nv3-f03a9a8b-3237-42de-a8e7-5ab16b2101cd-6.jpeg",
+        "images/my9q6p1l-52fc3631-ed75-4556-be09-34de33b662e0-7.jpeg"
+      ],
+      "at": 1798610389153,
+      "cat": "sleeve",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
