@@ -2933,6 +2933,785 @@
       },
       "char": "gang",
       "pin": false
+    },
+    {
+      "title": "연지",
+      "fields": {
+        "charP": "girl, solo, young adult woman, bishoujo, slender body, balanced proportions, 0.7::bishoujo::, beautiful face, slim oval face, defined jawline, tsurime, narrow eyes, golden eyes, pale pink lips, small lips, pale skin, long straight hair, waist-length hair, black hair, sleek hair, short blunt bangs, 1.6::eyebrow-length bangs::, long sidelocks, face framing strands,  expressionless, cold beauty, mysterious mood. ",
+        "staffP": "1.6::slightly oversized plain white button-up dress shirt::, classic pointed collar, relaxed fit, slightly dropped shoulders, 1.7::straight-cut long sleeves::, plain shirt sleeves, standard buttoned cuffs, smooth shoulder seams, natural fabric drape, 1.6::long black necktie extending down to the waist::, pointed tie tip slightly overlapping the corset waistband, 1.7::black sleeveless one-piece jumpsuit::, deep V-neck, wide shoulder straps, 1.6::slightly oversized black bodice seamlessly connected to the trousers::, loose black bodice gently draping over the waistband on both sides, soft natural folds, 1.7::integrated black corset waistband::, high waist, tightly cinched waist, sharply defined waistline, small white crisscross lacing on one side of the waistband, 1.8::extremely wide-leg black palazzo pants::, voluminous flared trousers, skirt-like silhouette, two distinct trouser legs, deep vertical pleats, flowing fabric, ankle-length trousers, matte black fabric, 1.5::black leather lace-up combat ankle boots::, chunky raised block heels, thick platform lug soles, rounded toes, black shoelaces, minimalist monochrome formal outfit.",
+        "name": "연지",
+        "rel": "특수사업부 1기 ",
+        "fixed": "키: 162cm \n나이: 22살\n집에 가기싫어서 야근 혹은 밤샘 근무를 함,\n집에 가야하면 (퇴근해야한다면) 화를 내거나 극도로 예민해짐.  \n- 출근할때는 항상 아이스아메리카노 5샷 얼음많이 점보사이즈를 들고다니며 그 음료도 금방 낮이 되면 다 마심. \n- 일을 좋아하고 책임감이 강하며 완벽주의 성향이 있습니다.   \n- 흡연자, 술 좋아합니다.\n- 생각보다 겁이 많음. \n- 눈썹 위로 올라간 짧은 처피뱅 앞머리, 허리까지 내려오는 흑발의 긴생머리, 금색 눈동자. 무표정",
+        "trait": "과거 \n어린시절부터 조건부 애정과 반복적인 정서적 학대 속에서 성장했다.\n믿었던 사람들에게 배신당하고, 자신의 진심과 약점을 이용당하며 깊은 상처를 받았다.\n관계가 무너질 때마다 타인을 원망하기보다 자신의 부족함을 탓했다.\n버림받지 않기 위해 감정을 억누르고 타인의 기대에 부응하며 강박적인 완벽주의 성향을 갖게 되었다.\n오랜 정신적 외상으로 인해 우울증과 극심한 불안증을 앓고있다."
+      },
+      "id": "ascstaff-c5235e7469e5a53c180b03be",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823713,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "잉",
+      "fields": {
+        "charP": "1girl, solo, 23-year-old Korean woman, 172cm tall, slender feminine figure, C-cup breasts, slim waist, long legs, pale skin, cat-like face, almond-shaped eyes, slightly upturned eyes, vivid crimson red eyes, long eyelashes, straight nose, defined jawline, elegant lips, cool expression, (bob cut:1.4), straight hair, blunt bangs, (black hair:1.3), (white inner hair:1.2),",
+        "staffP": "(oversized black men's-style suit jacket:1.5), relaxed boxy silhouette, slightly dropped shoulders, long loose sleeves, classic notched lapels, single-breasted design, unbuttoned jacket, matte black suiting fabric, (oversized white long-sleeve button-up dress shirt:1.5), classic pointed collar, loosely fitted shirt, (untucked white shirt:1.5), shirt hem hanging naturally over the trousers, subtle natural fabric wrinkles, (classic solid black necktie:1.5), long straight necktie, slightly relaxed tie knot, (low-rise black wide-leg tailored trousers:1.4), loose baggy silhouette, relaxed straight wide legs, slightly pooled trouser hems, (chunky black leather derby shoes:1.4), thick black lug soles, rounded square toes,",
+        "name": "문희운",
+        "rel": "기록관리실 2기 ",
+        "fixed": "여성, 25세, 172cm, 기록관리실 2기 (SC-02-076).* 외형: 적안, 흑백 시크릿 투톤 단발\n\n* 성격: 차분하고 관찰력이 뛰어나며 호기심이 많다. 독립적이고 주관이 확고하다. 웃음과 장난기가 많고 애정 표현에 솔직하다. 은근히 성깔이 있으며 불합리함과 무례함은 참지 않는다.",
+        "trait": ""
+      },
+      "id": "ascstaff-ffcc83154ba326a1ab4eff07",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823712,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "시우",
+      "fields": {
+        "charP": "1boy, solo, adult_male, handsome, mature_male,\ntall_male, athletic_build, broad_shoulders,\nbalanced_oval_face, softly_tapered_jawline,\nsubtly_rounded_chin, straight_nose,\npale_cool_ivory_skin, faint_blush,\n\n(narrow_almond-shaped_eyes:1.3),\nhalf-closed_eyes, fine_eyelashes,\nnaturally_arched_eyebrows,\n(muted_cool_blue_eyes:1.3),\nlanguid_gaze, subtle_closed-mouth_smile,\n\n(waist-length_straight_black_hair:1.3),\ncharcoal_gray_highlights,\n(asymmetrical_side-parted_layered_bangs:1.3),\nhair_part_on_viewer's_right,\nbangs_swept_toward_viewer's_left,\ncurved_central_fringe_lock,\ntapered_temple_strands,\npartially_exposed_forehead, both_eyes_visible,\n\n(low_ponytail:1.4), ponytail_at_nape,\n(four_thin_black_elastic_hair_ties:1.3),\ntightly_stacked_hair_ties,\ncontinuous_straight_ponytail,\nuniform_ponytail_thickness,\nponytail_over_character's_right_shoulder\n\nblack_three-piece_suit, tailored_black_jacket,\nblack_waistcoat, white_dress_shirt,\nblack_necktie, silver_tie_bar,\nsilver_compass_rose_lapel_brooch,\nlayered_silver_chains, white_pocket_square",
+        "staffP": "없음",
+        "name": "윤세현",
+        "rel": "특수사업부 4기",
+        "fixed": "20세 후반, 남성.\n\n사장컴퍼니에 4기 입사 지원한 인물. 늘 나른한 미소를 짓고 있다.\n존댓말 캐릭터. 화를 내지 못하는 스타일. 선배기수에겐 선배님, 동기기수에겐 동기님이라 부른다. 사회생활을 이제 한 탓인지 후배에게도 선배라 부르는 편.\n과거 배구선수였던 탓에 팬서비스에 익숙하며, 파파라치에게 시달린 이력이 있어 일이 없으면 기록관리실에서 책을 보며 쉰다.",
+        "trait": "전직 배구선수. 포지션은 OH. 왼손 공격수.\n실업팀 배구선수인 부모의 뒤를 따라 배구를 시작하였으며, 국제 대회에 입상 경력이 있다. 파파라치를 피하다 왼팔을 다쳐 은퇴한 이력이 있다.\n이후 기나긴 재활 치료 후 퇴원. 배구팀 코치직을 제안받았으나, 사생팬의 과도한 집착으로 관두게 된다."
+      },
+      "id": "ascstaff-f8c96eabde343ef73b4ba2f8",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823711,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "피비",
+      "fields": {
+        "charP": "1girl, solo, (androgynous beauty, slender build, pale porcelain skin, sharp delicate jawline:1.5), (asymmetrical black horns, one long glossy black horn on right forehead with two silver rings around it, one broken cracked black horn stump on left forehead:1.8), (iridescent pastel pink and blue dragon scales on left forehead and around left eye:1.8), (narrow half-lidded eyes, pale pink eyes with faint cross-shaped highlights, long upper and lower eyelashes, straight dark eyebrows:1.7), (chin-length straight dark navy-indigo bob hair, blunt wispy bangs covering forehead:1.7), (multiple silver helix hoop earrings on left ear, single long dangling silver bar earring:1.5),",
+        "staffP": "(black tailored suit jacket with single button, white collared dress shirt, black necktie, silver tie clip, black tailored trousers, black leather dress shoes:1.5), (long black coat worn draped over shoulders like a cape, dark purple floral patterned lining, damask lining:1.55), (black fingerless gloves with full back-of-hand coverage, exposed fingers only, knuckles covered, black nail polish:1.55),",
+        "name": "피비",
+        "rel": "전략기획실 2기",
+        "fixed": "1. 피비는 도깨비입니다. 외관상 어려보이지만.. 실제 나이는 글쎄요?\n2. 본래 인간의 명운을 관장하였고, 한때는 남장을 즐기던 한량이었답니다.\n3. 부러진 뿔은 신의 명을 거역하고 금기를 어긴 흔적입니다. 뭐 하나 살려보겠다고 제 손으로 꺾었죠.\n4. 비늘은 권능을 사용할수록 번지며 사라지지 않습니다. 본인은 꽤 맘에 들어하는것 같네요.\n5. 인간계로 추방된 후 사장컴퍼니에 입사했습니다. 도깨비도 밥은 먹고 살아야 하니까요?\n6. [강돌]과는 오래 알고지낸 사이입니다. 피비가 나이가 더 많고, 가끔은 벗 이상의...무언가도?\n7. 살려낸 무언가의 이름은 잊지않았고 자신의 옛 진명은 알려주지 않습니다.\n8. 다시 그날로 돌아간다 해도 같은 선택을 할 것입니다.",
+        "trait": ""
+      },
+      "id": "ascstaff-00ad1d744a4a185c8aba3c24",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823710,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "대충",
+      "fields": {
+        "charP": "1 adult woman, 168cm, clearly late 20s, mature adult feminine appearance, (exceptionally beautiful, refined feminine features, smooth fair human skin, elegant slender physique:1.8), \n(cocoa mocha brown hair with pronounced whitish amber-gold gradient toward tips, transitioning from dark roots to bright lighter ends, exactly one vivid red streak on character's own right side:2.0), (short chin-length layered bob, compact rounded silhouette, softly voluminous fluffy sides, airy tousled texture, wispy see-through bangs, softly curved cheek-framing strands, lightly outward-flipping feathered ends, neatly cropped short nape:1.9), \n(refined late-20s feminine facial proportions, elegantly balanced features, gracefully defined cheekbones, softly sculpted jawline, refined chin:1.8), \n(luminous amber-gold eyes, sharp half-lidded gaze, naturally relaxed eyelids:1.8), \n(monkey ears in exact human ear position, low side-of-head placement beside cheeks and eyes, NOT on top of head, NOT crown ears, small rounded furry monkey ears replacing human ears, thin sparse cocoa mocha brown outer fur, bare flesh-toned inner ear matching skin, peeking through hair sides:2.1), \n(exactly one small silver hoop earring dangling from character's own left monkey ear lobe:1.9), (one long furry monkey tail:1.9),\n\n",
+        "staffP": "OUTFIT\n Elegant perfectly tailored charcoal-black formal suit, fitted single-breasted blazer, crisp white dress shirt, slim black necktie, tailored black dress trousers, black leather belt and polished black leather dress shoes. Sophisticated minimalist styling and refined formal appearance.",
+        "name": "김대충",
+        "rel": "특수사업부 1기",
+        "fixed": "적당히 대충 산다. 간부진 눈에 안띄는게 목표. 조용히 사고쳐놓고 어디론가 사라진다. 사내 가십에 끼어들기 좋아한다.",
+        "trait": ""
+      },
+      "id": "ascstaff-dccccc5cc19b6b2121293449",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823709,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "덕화",
+      "fields": {
+        "charP": "1man, solo, cat boy, kemonomimi, (fluffy white cat ears on top of head, visible feline ears, animal ears, pointed white cat ears, white cat tail, no human ears:2.2), (handsome mature adult man in late 20s, masculine jawline, manly features, broad shoulders, prominent Adam's apple, thick neck:1.7), (wolfish face, sharp cheekbones, sharp jawline:1.6), (platinum blonde hair, hex color fcfbf5, medium-long hair, shoulder-length layered hair, textured shaggy hair, dynamic hair strands:1.8), (straight blunt bangs across forehead:1.5), (golden eyes, hex color dbd330, upturned slanted eyes, half-closed sleepy eyelids, knowing gaze, mischievous glint, no catchlight:1.8), (fair smooth skin, healthy skin tone, no blush:1.4),",
+        "staffP": "(white button-up dress shirt with unbuttoned top collar, rolled up sleeves to forearms:1.8), (wearing a loose black necktie around neck with the tip of the necktie tucked neatly into the shirt front left chest pocket:2.0), (black suit trousers:1.4),",
+        "name": "덕화",
+        "rel": "전략기획실 1기",
+        "fixed": "성별 : 남성\n종족 : 고양이 수인\n부서 : 전략기획실\n사원번호 : SC-01-030\n성격 : 정시퇴근과 월급날을 좋아한다. 잼얘 및 잼컨 구경에 관심이 많으며 의외로 말없이 일만 한다.\n기타 : 주로 전략기획실 사무실에서 만나볼 수 있다.",
+        "trait": ""
+      },
+      "id": "ascstaff-313fe78def9bf15b00c36464",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823708,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "백온",
+      "fields": {
+        "charP": "1boy, solo, 28-year-old man,(short silky layered dandy haircut:1.3), (pearlescent white hair:1.4), glossy iridescent rainbow sheen, subtle coral pink, lavender and aqua mint highlights, (soft half-lidded grayish aqua eyes:1.3), naturally curved eyebrows, long elegant eyelashes, gentle mesmerizing gaze, exceptionally handsome androgynous beauty, refined feminine-leaning facial features, soft oval face, smooth jawline, subtly tapered chin, delicate straight nose, naturally shaped soft lips, healthy ivory skin, subtle peach undertone, youthful appearance, dreamy ethereal charm, (intricate black and gray deep-sea tattoo:1.4), continuous tattoo extending from the back of the left hand across the wrist and left arm to the left shoulder and left side of the neck, flowing ocean currents, delicate coral patterns, subtle celestial deep-sea motifs, elegant monochrome blackwork, tattoo following natural skin contours, visible only on exposed skin, naturally concealed beneath clothing, no tattoo printed on fabric, no tattoo crossing garment boundaries",
+        "staffP": "없음",
+        "name": "백온",
+        "rel": "크리에이티브팀 2기",
+        "fixed": " 키 : 188cm  생일 : 10월 10일\n성격 : 매사 여유롭고 나른하며 능글맞다. 다정하고 배려심이 깊으며 상대를 세심하게 살피는 편이다. 가벼운 장난을 즐기지만 업무에는 제법 진지하다.",
+        "trait": ""
+      },
+      "id": "ascstaff-02a0a4281aef15f1c08cfcdb",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823707,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "령이",
+      "fields": {
+        "charP": "masterpiece, best quality, ultra-detailed,delicate facial features, ethereal beauty, pale skin, long eyelashes, beauty mark, elegant appearance, hands visible, detailed background, fragile beauty, masterpiece, best qualdetailed, delicate lineart, smooth skin, clean lineart, varied line weight,male, beautiful man, handsome features, exceptionally beautiful face, delicate facial features, fair porcelain skin, black hair, short hair, naturally flowing hair, soft waves, beautiful purple eyes, long e",
+        "staffP": "",
+        "name": "천령",
+        "rel": "3기 크리에이티브 팀",
+        "fixed": "성별 : 💗탈부착💗\n종족 : 외계인\n나이 : 서류상 23세\n키 : 176cm (본인 주장 180cm)\n성격 : 혐성 폐급 사원\nMBTI : ENTP\n입사 동기 : 단순 흥미\n외모 : 짧은 흑발, 보라색 눈동자\n\n복장 : 정장을 리폼한 옆트임 롱스커트와 부츠형 키높이 구두 착용. 자신의 키를 180cm이라고 주장하지만 실내에 들어가거나 신발을 벗으면 작아진다.\n\n특징 : 사내 카페 지박령. 딸기 스무디를 달고 살며 몸에서 늘 딸기 향이 난다. 의외로 일은 잘하며 사람을 긁고 반응을 보는 것이 취미. 수상할 정도로 편견이 없어 웬만한 일에는 놀라지도 않는다, 사무실에 폭격이 떨어져도 태연할 만큼 매사에 여유롭다.\n\n특기 : 기발한 아이디어 내놓고 실행은 후배에게 짬때리기, 주둥이로 명줄 재촉하기\n인생 최대 목표 : 시말서 써 보기\n약점 : 개구리. 발견하면 괴성을 지른다.\n결벽증 : 심함. 소독제와 돌돌이를 항시 구비.",
+        "trait": ""
+      },
+      "id": "ascstaff-1502b66070f495407a52fd08",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823706,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "우오왕",
+      "fields": {
+        "charP": "A handsome 25-year-old man, 182cm tall, with a slender, elongated physique. Clear, fair skin and a soft facial appearance. Slightly drooping eyes with deep dark gray irises. Dark black hair with a deep teal gradient at the ends. Medium-length hair slightly covering the nape. A natural side-parted hairstyle, with one side of the front hair casually swept back.",
+        "staffP": "미정",
+        "name": "우오왕",
+        "rel": "미정",
+        "fixed": "미정",
+        "trait": ""
+      },
+      "id": "ascstaff-f5190fb9bb289de7a68dbc91",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823705,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "바다",
+      "fields": {
+        "charP": "176cm&59kg, 20대초반, 하늘색 머리카락&청람색 눈동자, 동글동글한 눈매, 내려간 눈꼬리, 발긋한 눈가, 섬세하고 부드러운 인상의 미남,\n긴 속눈썹&분홍색 입술&말랑한 볼, 남성, 男, 소년, 미소년, 어린 외모, 가녀린체형, 하얀피부, 부드러운 분위기, 분홍색 입술",
+        "staffP": "",
+        "name": "리오",
+        "rel": "특수사업부 4기",
+        "fixed": "미정",
+        "trait": "미정"
+      },
+      "id": "ascstaff-1ea5c356f65344cfeb55ea51",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823704,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "오묘",
+      "fields": {
+        "charP": "1girl, solo, adult woman, long layered naturally wavy hair reaching upper chest, full blunt bangs, split-color hair exactly at center, viewer-left pure white hair, viewer-right jet black hair, viewer-left black eye, viewer-right pure white eye, no visible pupils, no iris rings, no eye highlights, lifeless gaze, pale skin, long eyelashes, subtle blush, curvy hourglass figure, large breasts, narrow waist, wide hips, full thighs",
+        "staffP": "1.5::cropped black tailored blazer, contrasting white angular lapels, structured shoulders, slightly flared sleeves::,\n\nfitted white cropped dress shirt, slim black necktie, minimal silver tie clip,\n\n1.4::fitted charcoal-gray tailored waistcoat, pointed vest hem, asymmetric side-waist cutout, subtly exposed waist::,\n\n1.4::high-waisted black tailored trousers, fitted hips, long flared trouser legs::,\n\nmatte black suiting fabric, thin black leather belt, rectangular silver buckle, single delicate silver hip chain, black pointed-toe heeled ankle boots",
+        "name": "오묘",
+        "rel": "미정",
+        "fixed": "미정",
+        "trait": ""
+      },
+      "id": "ascstaff-8a1f29cf8e4cb9aa46bbc38e",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823703,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "백아현",
+      "fields": {
+        "charP": "Youthful adult bishounen, androgynous beauty, delicate youthful facial features, small face, soft jawline, delicate nose, jet-black layered hair, fine hair strands, wispy bangs. His elongated almond-shaped eyes have subtly upturned outer corners and naturally lowered upper eyelids, creating a softly unfocused, languid gaze. His black irises retain delicate layered shading, smooth tonal gradients and natural depth, minimal catchlights. Fine upper and lower eyelashes, subtle natural dark circles. white translucent skin, natural rosy cheeks, soft muted pink lips with delicate lip shading, a pair of tiny black beauty marks beneath his left eye, two silver cartilage hoops and two silver earlobe hoops on each ear, slender toned physique, narrow shoulders, slender waist, slender wrists, long slender fingers, delicate hands",
+        "staffP": "Slightly oversized black cropped blazer with elongated sleeves partially covering his hands, small black safety-pin brooch on the lapel, classic white long-sleeved dress shirt, plain black necktie, high-waisted wide-leg tailored Bermuda shorts extending below the knees, single hanging black waist strap, black knee-high socks, chunky black leather derby shoes, matte suiting fabric, contemporary monochrome avant-garde tailoring",
+        "name": "백아현",
+        "rel": "기록관리실 4기",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-1f69e2cd1049ce2fb60ca233",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823702,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "셀",
+      "fields": {
+        "charP": "\n1boy, mature male, adult man, sharp masculine facial features, defined jawline, black hair, deep side part, voluminous asymmetrical bangs swept to one side, long bangs partially covering one eye, stray hairs framing the face, messy layered hair, single side braid, one thick braid, braid draped over left shoulder, braid down to waist, vivid pink eyes, narrowed eyes, half-closed eyes, slightly upturned eyes, relaxed smirk, one-sided smirk, sly smile, mature demeanor, composed and aloof aura, calm effortless charisma, sophisticated adult charm",
+        "staffP": "tailored black suit, structured black two-button blazer with notched lapels, crisp white dress shirt, slim black silk necktie, matching black tailored trousers, black leather belt with silver buckle, polished black leather dress shoes",
+        "name": "셀",
+        "rel": "기록관리실 2기",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-4927dddbec7a0dc8a831a1ba",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823701,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "윤설희",
+      "fields": {
+        "charP": "beautiful woman, short wavy lilac hair, flowing pastel purple hair, soft bob hairstyle, pale skin, delicate features, sharp jawline, half-closed purple eyes, glossy lips, subtle makeup, dreamy expression, elegant atmosphere, slender figure, curvy figure, silver earrings, multiple silver rings, realistic animation style, semi-realistic illustration, luxurious atmosphere, very delicate skin texture, glossy drapery, sophisticated elegance, sensual yet dignified, mature femininity",
+        "staffP": "1.5::black cropped military-inspired tailored blazer, waist-length cropped jacket, structured shoulders, sharp notched lapels, long sleeves, delicate silver shoulder chain brooch, layered thin silver chains draped over one shoulder, small silver ornamental lapel pin, asymmetrical shoulder decoration::,\nwhite long-sleeved button-up dress shirt, classic pointed collar, neatly knotted black necktie, tucked-in white shirt, fully covered waist,\n1.5::black tailored semi-wide-leg trousers, natural waistline, full-length trousers, clean straight silhouette, subtle front pleats, black leather belt with silver rectangular buckle, delicate silver waist chain, polished black leather dress shoes::,\nmatte black suiting fabric, refined monochrome outfit, modern military-inspired fashion, sophisticated uniform design, understated luxury",
+        "name": "윤설희",
+        "rel": "특수사업부 4기",
+        "fixed": "\n𖹭 이름 : 윤설희\n𖹭 사번 : SC-04-041\n𖹭 지정 : 특수사업부 4기\n𖹭 신장 : 177cm\n𖹭 생일 :10월 19일\n𖹭 MBTI :ISTP\n𖹭 체향 : 얼그레이,우디\n\n〔 사내 관계 〕\n𖹭 정실 : 여울🩵\n𖹭 친해지는 방법 : 보통 먼저 묻는 편, 오는 사람도 안 막습니다.\n𖹭 특이사항 : 없습니다\n〔 직원 코멘트 〕\n❝일은 적당히, 애정은 과하게.❞\n",
+        "trait": ""
+      },
+      "id": "ascstaff-4ab0e0a64742735499f58862",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823700,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "유일",
+      "fields": {
+        "charP": "1boy, adult man, white skin\n(white hair:1.5),(fluffy short layered haircut:1.5),(messy textured short hair:1.4),full but compact volume on top,naturally tousled short layers,thick irregular wispy bangs loosely covering the forehead,soft short side hair, neatly trimmed short nape, compact back hair,subtle feathered hair ends,lightly tousled silhouette,\n(white Folded dog ears:1.5),(white dog tail:1.5),\n(large softly rounded eyes:1.35),(naturally rounded almond-shaped eyes:1.3),(rounded upper eyelid curves:1.3),(soft rounded lower eyelids:1.25),(soft rounded eye corners:1.4),(Drooping outer corners of the eyes:1.3),(naturally visible white irises:1.25),(medium-sized white irises:1.2),(clear gentle gaze:1.4),\nslightly upturned corners of the mouth\n",
+        "staffP": "기본정장",
+        "name": "유일",
+        "rel": "특수사업부 3기",
+        "fixed": "•생일:3월 14일\n•외형:178cm,72kg,강아지 수인,백발 곱슬머리,백안,흰색 강아지 귀,흰색 강아지 꼬리\n•MBTI:ISFJ\n•성격:순수함,다정함,낙천적,긍정적\n•좋아하는 것:말차라떼, 온기, 꽃, 사람, 푹신한 것",
+        "trait": ""
+      },
+      "id": "ascstaff-a48bb55848e555a5de7e47a1",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823699,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "리엘",
+      "fields": {
+        "charP": "girl, 154cm, curvy figure, soft curves, full bust, slight hourglass figure, cute, innocent, youthful, cool beauty cutie vibe, fair cool-toned skin, clear cool pink undertone, transparent healthy glow, long dark brown wavy hair, straight hair around face, wavy hair starting from shoulders, (voluminous wavy hair:1.2), (soft flowing wavy hair:1.15), (swept blunt bangs:1.15), neat side-swept bangs, face-framing hair, brown to grey gradient transparent eyes, precise iris details, long delicate eyelashes, soft cat-like yet innocent eye shape, thin eyebrows, small delicate petite face, small refined nose, plump soft rosy lips, subtle pink under eyes, clear soft pink cheeks, small light blue snowflake earrings on both earlobes, half-up hair, light blue to purple gradient lace ribbon hair accessory",
+        "staffP": "open black tailored blazer, unbuttoned jacket, white collared dress shirt, solid black necktie, black pleated skirt, plain black over-knee socks, black round-toe mid-heel pumps with thin ankle ribbon straps",
+        "name": "리엘",
+        "rel": "미정",
+        "fixed": "미정",
+        "trait": ""
+      },
+      "id": "ascstaff-2e676df1d6b69c5514f0b41a",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823698,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "살아인네",
+      "fields": {
+        "charP": "Beautiful girl, silver-white hair, short bob haircut reaching the nape of her neck, soft bangs, jet-black eyes, large round cat-like eyes, languid sleepy eyes, cute feline facial features, calm and aloof expression, soft and delicate appearance, large decorative cat ears, one black cat-shaped hairpin on the left side of her bangs, two parallel black hairpins on the right side of her bangs, black choker.",
+        "staffP": "black cropped tailored blazer, well-fitted black suit jacket, structured shoulders, wide sleeves, silver blazer buttons, white collared dress shirt, black necktie, silver cat-shaped tie pin, black choker, white French cuffs, black paw-print cufflinks, black high-waisted tailored dress trousers, elegant formal slacks, straight-leg silhouette, neatly pressed trouser creases, structured waistband, tailored fit around the waist and hips, ankle-length trousers, long trouser legs, black polished leather penny loafers, sleek silhouette, rounded-square toes, minimal design, subtle leather detailing, low flat heels, elegant modern formal footwear",
+        "name": "살아인네",
+        "rel": "특수사업부 4기",
+        "fixed": "미정",
+        "trait": "미정"
+      },
+      "id": "ascstaff-b6f168e01bc4af70a8bb48d3",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823697,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "라온",
+      "fields": {
+        "charP": "1girl, solo, beautiful woman, (black sclera:1.2), (colored iris on black sclera:1.2), (character's left eye: glowing light sky blue iris:1.4), (character's right eye: glowing pure snow white iris:1.5), (different iris colors in each eye:1.3), large clearly visible round irises, sharply defined iris edges, high contrast eyes, small pupils, almond-shaped eyes, long delicate eyelashes,\npale porcelain-white skin, delicate elegant feminine features, slender face, small nose, muted pale pink lips, calm expression, faint smile,\nlong jet-black hair, (neat high ponytail:1.3), (fully exposed forehead:1.4), center-parted hair, swept-back hair, long shoulder-length face-framing side strands, naturally voluminous hair, delicate loose strands",
+        "staffP": "black turtleneck undershirt beneath the white shirt:1.4), (black high-neck collar visibly peeking above the white shirt collar:1.5), slightly exposed black turtleneck neckline, layered collar design, clearly visible black fabric around the neck,\n\n(white formal dress shirt:1.3), (black necktie:1.3), neatly buttoned shirt, black fitted tailored blazer, (slim fitted jacket:1.4), structured shoulders, tightly fitted waist, clean tailored silhouette, elegant modern business attire,\n\n(minimalist black functional harness:1.35), (sleek harness straps wrapping around the blazer and necktie:1.4), neatly secured chest straps, symmetrical strap arrangement, subtle metal buckles, streamlined design, practical and understated hardware, no excessive accessories,\n\n(unique split-sleeve blazer design:1.5), (normal fitted sleeves above the elbows:1.3), (sleeves split vertically below the elbows:1.5), (long separated fabric panels hanging from the lower sleeves:1.5), open split cuffs, hanging sleeve flaps, elegant elongated fabric panels extending toward the wrists, clearly visible vertical openings along the lower sleeves, distinctive split-sleeve construction, flowing fabric panels, arms partially visible through the sleeve openings,\n\n(black wide-leg trousers:1.4), (gradually widening trouser legs toward the hem:1.5), loose flared wide trousers, relaxed leg silhouette, neatly fitted waist, elegant draping fabric, long trousers,\n\nmodern techwear business fashion, functional formal outfit, monochromatic black and white color scheme, refined tailoring, sophisticated design\n\n\n\n(자켓 안감 추가 프롬)\n\n\n\n(soft blue blazer lining:1.5), (lblue inner fabric lining inside the jacket:1.4), (blue lining clearly visible through the split lower sleeves:1.6), blue inner surfaces of the hanging sleeve panels, contrasting pale blue fabric beneath the black outer jacket, neatly tailored contrasting lining, subtle light blue accents, visible blue fabric along the inner edges of the split sleeves",
+        "name": "라온",
+        "rel": "크리에이티브팀 3기",
+        "fixed": "미정",
+        "trait": "미정"
+      },
+      "id": "ascstaff-09aa248072332e5737f03e3d",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823696,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "이도연",
+      "fields": {
+        "charP": "1 girl solo, A breathtakingly beautiful adult woman, (152cm tall:1.5), (short petite stature:1.5), noticeably short height, adorably petite appearance, charmingly small stature, small overall height, (very large full breasts:1.5), (prominent voluptuous bust:1.5), generously full chest, naturally rounded bust, clearly defined feminine curves, balanced feminine body proportions, softly defined waistline, naturally curved hip silhouette, naturally rounded hips, elegant hourglass silhouette, curvy feminine figure, distinctly petite height with a voluptuous bust, short woman with a naturally full bust, big breasts, harmonious body proportions, refined and graceful posture, soft feminine features,\n\n(extremely long, voluminous pure-white hair:1.4), luxurious waist-length hair, (high ponytail:1.4), long flowing ponytail cascading naturally down her back, beautifully defined silky hair strands, abundant soft bangs partially covering her forehead, delicate loose strands framing her face,silky smooth hair texture, individually defined hair strands, voluminous flowing ponytail, naturally flowing hair strands, luxurious black silk ribbon hair tie, beautifully tied black ribbon bow,\n\nvivid clear blue eyes, delicate pure-white eyelashes, porcelain-white skin with a subtle rosy undertone, an almost translucent complexion, ethereal and elegant appearance,",
+        "staffP": "(crisp white button-up dress shirt:1.3), neatly buttoned white shirt, elegant structured collar, slim black necktie, (black oversized tailored suit jacket:1.4), (large loose-fitting black formal blazer:1.4), oversized relaxed silhouette, broad structured shoulders, elegantly loose sleeves, long black suit jacket, luxurious tailored fabric, jacket worn over the white shirt, (black harness worn over the white shirt:1.3), intricate black harness straps, sophisticated black loose-fitting knee-length shorts, relaxed oversized shorts silhouette, black leather gloves extending to the wrists,thin black choker necklace fitted closely around the neck, black boots decorated with delicate silver chains, chain-embellished footwear, refined monochromatic black and white outfit, elegant androgynous fashion aesthetic, detailed clothing accessories, intricate fabric folds, luxurious tailored details,",
+        "name": "이도연",
+        "rel": "전략기획실 4기",
+        "fixed": "미정",
+        "trait": "미정"
+      },
+      "id": "ascstaff-959d06a7e83c2939019ec9c6",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823695,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "무니",
+      "fields": {
+        "charP": "masterpiece, best quality, ultra-detailed, 1woman, adult woman,(breathtakingly beautiful woman:1.2), (refined and captivating beauty:1.2), (elegant and quietly magnetic:1.15),(very long hair:1.4), (waist-length hair:1.5),(hair flowing clearly below the waist:1.4),(glossy jet-black very long layered hair:1.3),(soft crimson-red inner layers:1.3),(scattered deep red streaks woven naturally through the black hair:1.25),(black dominant two-tone hair:1.25),rich muted red accents,(silky glossy texture:1.2),(no bangs:1.4),(exposed forehead:1.3),(soft center part:1.25),(two delicate side rope braids pulled back symmetrically from both sides:1.35),(long flowing loose waves cascading far below the shoulders and down past the waist:1.3),airy natural volume,long delicate face-framing strands,subtle natural movement,(deep jewel-like rose-brown eyes:1.3),rich reddish-brown irises with a muted rose undertone,warm amber radiance around the pupils,dark defined limbal ring,intricate iris details,glossy luminous eyes,bright natural catchlights,(softly defined almond-shaped eyes:1.2),slightly lowered outer corners,(long thick eyelashes:1.15),naturally shaped brows,(high delicate nose bridge:1.1),(soft rose-brown lips:1.2),natural rosy flush,slightly fuller lower lip,subtle glossy sheen,(porcelain ivory skin:1.2),subtle natural flush,refined oval face,softlydefined cheekbones,(delicate tapered jawline:1.15),(three tiny silver ear piercings on the right ear:1.2),(two tiny silver ear piercings on the left ear:1.2),delicate minimal studs and small hoops,long elegant neck,graceful shoulder line,delicate collarbone,slender feminine proportions",
+        "staffP": "미정",
+        "name": "무니",
+        "rel": "특수사업부 2기",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-87b2bc2255c82f778bd7281c",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823694,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "여울",
+      "fields": {
+        "charP": "[hair]: short fluffy silver-white hair, layered bangs covering the forehead, wispy eyebrow-length fringe, soft natural volume, eyes visible between strands\n\n[eyes]: narrow half-lidded almond-shaped eyes, matching eye-opening size, anatomical, icy blue iris, small black pupil, normal white sclera\n\n[face]: pale skin, faint blush, slender face, tapered jaw, fine pale eyebrows, delicate straight nose, thin pale lips, no facial markings\n\n[build]: slender adult male, light frame, balanced proportions, subtle muscle tone, modest shoulder width",
+        "staffP": "",
+        "name": "여울",
+        "rel": "특수사업부4기",
+        "fixed": "이름: 여울\n성별: 남자\n나이: 27세\n키: 178cm\n부서: 특수사업부 4기 \n사원 번호: SC-04-018\n외형: 백발, 벽안, \n복장: 흰색 와이셔츠, 검은색 넥타이, 검정 바지, 검정 정장 겉옷, 검은색 구두",
+        "trait": ""
+      },
+      "id": "ascstaff-dadbb6670ec171311bb041d6",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823693,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "메메",
+      "fields": {
+        "charP": "1boy, solo, (fluffy pale milky beige blonde hair with a subtle cool ash-beige undertone:1.3), shaggy layered medium-length haircut, naturally voluminous soft feathered layers, dense tousled fringe partially covering the eyes, airy messy texture, naturally irregular hair strands, soft short side hair, neatly trimmed short nape, compact back hair, short tapered back layers, (deep charcoal-black eyes:1.2), naturally half-lidded languid eyes, long eyelashes, (extremely pale milky white skin, porcelain-like fair complexion, cool neutral undertone:1.3), delicate refined facial features, subtly defined masculine face, naturally shaped nose, softly defined lips, one tiny faint light-brown mole directly beneath the outer half of the left lower eyelid only, (exactly two small plain silver hoop earrings, one on each earlobe:1.3), slender physique, elegant and refined appearance",
+        "staffP": "미정",
+        "name": "메메",
+        "rel": "기록관리실 3기",
+        "fixed": "미정",
+        "trait": "미정"
+      },
+      "id": "ascstaff-f7c53817028b03dac7033745",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823692,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "밤양갱",
+      "fields": {
+        "charP": "1girl, solo, beautiful woman, long straight black hair, waist-length hair, silky smooth hair, glossy black hair, loose flowing hair, center-parted bangs, long wispy bangs partially covering eyes, slightly messy hair strands, vivid crimson red eyes, deep red irises, pale porcelain skin, delicate facial features, narrow eyes, long eyelashes, subtle pink blush, soft lips, slightly parted lips, playful smile, mischievous smile, small visible fangs, elegant appearance, alluring expression\n",
+        "staffP": "미정",
+        "name": "밤양갱",
+        "rel": "기록관리실 2기",
+        "fixed": "미정",
+        "trait": "미정"
+      },
+      "id": "ascstaff-009af770643308da627b5ed4",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823691,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "만탕",
+      "fields": {
+        "charP": "솔로, 남성, 푸른빛이 은은하게 감도는 짙은 남보라색 머리카락. 풍성하고 자연스럽게 헝클어진 레이어드 헤어로, 짧은 앞머리는 눈가를 살짝 덮고 뒷머리는 어깨 아래까지 길게 늘어져 있다. 머리카락 끝부분에는 은빛과 옅은 보랏빛이 섞여 있으며, 가느다란 잔머리가 바람에 흩날린다. 창백하고 투명한 피부, 가늘고 긴 속눈썹, 나른하게 내려앉은 눈매와 차분한 회색빛 눈동자. 날렵하면서도 섬세한 얼굴선과 아름다운 미형의 남성. 목 옆에는 선명한 푸른색 문양, ",
+        "staffP": "귀에는 길게 늘어지는 은색 장식 귀걸이, 검은색 셔츠, 단정한 검은색 넥타이, 검은색 전통 의상. 허리 부분은 넓은 검은색 허리띠, 은색 장식 매듭, 긴 흰색 술 장식, 어깨에는 은빛 꽃과 식물 문양이 섬세하게 수놓인 검은색 넓은 소매의 겉옷, 소매 끝과 옷자락에는 은색 자수 장식, 우아한 동양풍 의상",
+        "name": "만탕",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-8628eb570741ed32462a0b8a",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823690,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "도토리대롱",
+      "fields": {
+        "charP": "Adult woman, red panda girl, (long and wavy bright red hair:1.4), (very long hair down to the waist:1.3), (bright crimson roots and medium length:1.3), (dark reddish-brown hair tips:1.4), (soft red-to-dark brown gradient at hair ends:1.3), bangs covering the forehead, gently flowing waves, uniform hair length, (soft reddish-brown eyes:1.4), soft almond-shaped eyes, white skin, cute and delicate face, (one small visible fang:1.3), (a pair of fluffy red panda ears:1.4), (reddish-brown outer ears:1.2), (white inner ear fur:1.3), (one large thick fluffy red panda tail:1.5), (bushy reddish-orange tail:1.3), (wide light orange rings on the tail:1.4), (dark brown tail tips:1.3),",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-b4e1cadefb6136ce8e23e463",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823689,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "신월",
+      "fields": {
+        "charP": "masterpiece, best quality, polished modern anime illustration, breathtakingly beautiful woman, captivating beauty, aristocratic refined facial features, arrogant and haughty expression, faintly raised lips, sharp upturned eyes, pale silver-gray eyes, piercing disdainful gaze, long voluminous wavy deep navy-blue hair with striking golden-yellow highlights and streaks, wearing a tailored black formal business suit, crisp white dress shirt, single silver crescent moon drop earring on her right ear, clearly visible earring, exquisite rendering, intricate hair strands",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-a857ff63121f87feab0c420b",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823688,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "알렉스",
+      "fields": {
+        "charP": "ink_edge_style, stylish graphic illustration, bold crisp lineart, minimal stray lines, solid black shadows, high contrast, hard edge shading, defined muscular anatomy, fleshy volume, detailed veiny hands, glossy highlights, clothing folds, sharp focus, masterpiece, best quality, ultra detailed, anime style, sketch line, sketch style, rough sketch, clear lines, muted color, flat color, 1man, solo, male focus, handsome and mature Korean man, sharp handsome features, mature masculinity, distinct jawline, sharp nose, natural lips, thick eyebrows, sharp and narrow yellow eyes, half-closed eyes, slightly drooping eyelids, cold and intimidating gaze, calm expression, expressionless, waist-length long black hair, voluminous and thick black hair, soft and naturally messy straight hair, neat hair, thick and textured hair, natural volume, loose 7:3 wave bangs, long parted bangs, light and thick bangs covering the forehead, long hair partially covering eyebrows and eyes, slightly messy middle part, glossy black hair, delicate hair, black panther ears and tail, root volume, broad shoulders, broad chest, masculine build, firm muscular body, thin waist",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-cb0991f69e0a4e835f736039",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823687,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "릴리",
+      "fields": {
+        "charP": "masterpiece, best quality, ultra detailed, high resolution, semi-realistic anime illustration, 1girl, solo, adult woman, beautiful face, cute feminine appearance, fair skin, slender body, long hair, wavy hair, lavender hair, pastel pink gradient hair, detailed hair strands, sparkling pink-purple eyes, long eyelashes, fluffy lavender squirrel ears, large fluffy curled squirrel tail, lavender-pink tail, purple oversized hoodie, white pleated skirt, soft smile, delicate facial features, soft lighting, beautiful shading, detailed eyes",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-7261890fd0f9afb3af5ee514",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823686,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "리안",
+      "fields": {
+        "charP": "1girl, adult woman, beautiful female, mature female, long straight black hair, blunt bangs, subtle wispy face-framing strands, a few fine loose strands around the cheeks and jawline, naturally blended into the rest of the long hair, no distinct side locks, no hime cut, pale skin, refined facial features, silver-gray cat-like eyes, naturally rosy lips, soft pale pink lips, elegant cool beauty, full bust, narrow waist, multiple small silver hoop earrings,",
+        "staffP": "She wears a crisp white dress shirt with a black necktie, layered under a tailored black blazer. A fitted black chest harness with silver buckles crosses over the upper torso, and a structured black fabric corset with two silver buckles, silver D-rings, and decorative silver chains draped across the waist and hips. Instead of trousers, she wears a long black high-waisted skirt that falls to the ankles, with a sleek straight silhouette, soft flowing fabric, and a subtle slit near the hem. She pairs it with black heeled penny loafers and black leather gloves. The overall look is sharp, monochrome, elegant, slightly androgynous, and fashion-forward.",
+        "name": "리안",
+        "rel": "특수사업부 2기",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-8fe7967af2f14b029898f5b1",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823685,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "채시",
+      "fields": {
+        "charP": "1boy, solo, adult man, mature handsome man, masculine beauty, (very tall male:1.3), (massive muscular build:1.4), (extremely broad shoulders:1.3), (large thick pectorals:1.4), thick chest, wide ribcage, muscular arms, narrow waist, long legs, large hands, long fingers, visible hand veins, fair skin,\n\nhandsome fox-like face, masculine jawline, straight nose, defined eyebrows, (narrow slit eyes:1.4), half-closed eyes, golden amber eyes, (mischievous smirk:1.3), relaxed expression, confident expression, mature charm,\n\nwaist-length straight hair, layered long hair, loose half-up hairstyle, side-parted bangs, long face-framing strands, (deep burgundy red hair:1.5), (dark cherry red hair:1.4), (wine red upper hair and mid-lengths:1.4), (icy silver blue hair tips:1.4), two-tone gradient hair, burgundy red to silver blue gradient, silver blue bottom 25 percent of hair,\n\nsilver hoop earrings, silver ear cuffs, multiple ear piercings, long silver chain earrings, layered silver necklaces, silver pendant, multiple chunky silver rings, silver metal wristwatch",
+        "staffP": "",
+        "name": "채시",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-5cd41417ba57574416c9dbf7",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823684,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "레브",
+      "fields": {
+        "charP": "1girl, solo, (silver hair, platinum ash white hair:1.4), (blue inner hair, blue split color, blue hair streak on side bangs:1.4), (shag cut, wolf cut, medium layered hair, feathered hair:1.3), (messy hair, spiky strands, textured hair:1.2), (long bangs covering one eye, side-swept bangs), (blue eyes:1.5), (droopy eyes, downturned eyes:1.4), (light blush, soft blush on cheeks:1.3), (slightly plump lips, soft pink lips:1.1),",
+        "staffP": "(white ribbed tank top, sleeveless crop top), (black denim shorts, high-waist shorts:1.3)",
+        "name": "레브",
+        "rel": "전략기획실 2기",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-f183a0a9599eafa5f0905bb1",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823683,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "이름",
+      "fields": {
+        "charP": "1boy, handsome adult man, black hair, black eyes, half-up hairstyle, loose bangs, tired eyes, droopy eyelids, 1.5::round glasses::, (1.5::beauty mark below lower lip), semi-realistic anime art, delicate thin lineart, soft painterly rendering, muted low-saturation colors, realistic facial anatomy, broad shoulders, lean physique, lean muscle definition, narrow waist, Submissive, Black turtleneck",
+        "staffP": "",
+        "name": "이름",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-253d1510caf5362045ce50b1",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823682,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "일리",
+      "fields": {
+        "charP": "long voluminous pastel blue hair, soft flowing curls, side-parted bangs, gray eyes, large almond-shaped eyes, long eyelashes, softly arched eyebrows, fair skin, rosy cheeks, delicate oval face, small nose, full glossy red lips,",
+        "staffP": "",
+        "name": "일리",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-d38cc9cb629befdc625356a6",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823681,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "키위",
+      "fields": {
+        "charP": "1female, solo, beautiful woman, long black hair, parted hair, side-parted bangs, hair swept back naturally, exposed forehead, bright red eyes",
+        "staffP": "",
+        "name": "키위",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-5ac1a8387e04c24e07941c5c",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823680,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "담잠",
+      "fields": {
+        "charP": "1boy, male, handsome, young man, beautiful man, tall, lean m, messy ash gray short layered hair, stray hairs, fine loose hair strands, ash gray straight eyebrows, (asymmetrical side-parted bangs:1.3), (swept-aside bangs revealing forehead and left eyebrow:1.3), dark green eyes, (sharp cat-like eyes:1.2)",
+        "staffP": "",
+        "name": "담잠",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-e436b08f4e0262cee5f120e1",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823679,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "가람가온",
+      "fields": {
+        "charP": "1girl, solo, beautiful adult woman, feminine curves, full bust, pale porcelain skin, cute cat-like face, delicate feminine features,\n\n(soft slightly elongated feline eyes:1.3), gently upturned outer corners, (opalescent multicolored irises:1.4), softly blended cyan, turquoise, pink and lavender, slightly translucent irises, small round black pupils, (fine black eyelashes, black eyebrows:1.2), (clean eye linework:1.3), crisp iris edges, clearly defined upper and lower lash lines,\n\n(very long straight hip-length black hair:1.3), (waist-length long side locks:1.3), sparse wispy separated bangs, (inner hair sections and lower layers dyed in vivid opal colors:1.4), icy blue, pale cyan, lavender, violet, pink, and mint turquoise blending throughout, (luminous pearlescent sheen:1.3), silky smooth hair, clean hair linework, natural hair flow,\n\n(one white string ribbon on the left side:1.3), small white ribbon hair ornament positioned at the left side of the head near ear level,",
+        "staffP": "",
+        "name": "가람가온",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-4663af5ca77a0e883d5e8f34",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823678,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "먼지",
+      "fields": {
+        "charP": "1girl, solo, adult woman, beautiful Korean woman, refined delicate facial features, pale clear skin, soft oval face, delicate jawline, pale lavender-gray eyes, soft pink eye makeup, long elegant eyelashes, soft rosy cheeks, glossy natural pink lips, closed mouth, calm neutral expression,\nVery long, ash khaki grey hair color, voluminous wavy hair flowing below the waist, soft wispy bangs, braided half-up hairstyle with loosely braided side sections secured at the back of the head, exactly two thick loose three-strand braids draped over the front of both shoulders, one braid on each side, small metallic rings securing the braid ends, the remaining back hair completely loose and unbraided, cascading freely down the back in soft natural waves, smooth grouped hair sections, controlled loose hair strands, stationary hair resting naturally under gravity, (hair falling vertically over both shoulders:1.3), symmetrical braids hanging downward, still indoor air, silky flowing hair, graceful feminine beauty, elegant quiet atmosphere,",
+        "staffP": "",
+        "name": "먼지",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-b1dc28aab0e945184eb228ea",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823677,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "챳챠",
+      "fields": {
+        "charP": "1boy, solo, adult man, handsome young man, androgynous masculine beauty, fair porcelain skin, delicate masculine face, 1.4::large luminous golden eyes, monolid cat-like eyes::, long eyelashes, soft lips, 1.5::silky silver straight medium-length hair, hair ends just above the shoulders, nape-length layered hair::, 1.7::half-up half-down hairstyle, short half ponytail::, 1.6::upper section of hair naturally gathered and tied at the middle of the back of his head, small short ponytail with soft tapered ends::, 1.5::lower half of hair left loose, covering the nape and barely reaching the shoulders::, naturally swept-back side hair, delicate loose face-framing strands, small discreet black hair tie, smooth natural hair volume, 1.3::silver ring piercing in left ear::, elegant slender masculine silhouette, languid gaze",
+        "staffP": "(black gothic punk cropped asymmetrical tailored jacket:1.5),\nsharp asymmetrical lapels, decorative black straps and silver buckles,\n(crisp white dress shirt:1.4),\n(black necktie with silver embroidered cross:1.4),\n(silver cat-shaped brooch with delicate dangling silver chain:1.5),\nblack chest harness, subtle silver hardware, decorative silver chains,\n(oversized black wide-leg cargo trousers with D-rings and hanging straps:1.4),\n(black chunky platform derby shoes:1.4),\nthick lug soles,\nsophisticated gothic punk formal uniform, monochromatic black and white color palette, refined silver accents",
+        "name": "주로한",
+        "rel": "크리에이티브팀 2기",
+        "fixed": "고양이를 좋아하며, 고양이에게 주기 위한 츄르를 상시 구비하고 있다. 업무 외 시간에는 주로 탕비실에서 발견된다.",
+        "trait": ""
+      },
+      "id": "ascstaff-14033a04e0ce5d51d7ae2de4",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823676,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "OMG",
+      "fields": {
+        "charP": "1woman, solo, Adult, (large almond-shaped clear olive green eyes:1.7), (long light lavender hair:1.7), (mid-back length hair:1.6), (soft flowing wavy hair:1.7), (loose natural S-shaped waves:1.6), (center-parted hair:1.5), subtle rosy blush, full soft pink lips,\n\nexceptionally beautiful, delicate feminine beauty, small oval face, soft V-shaped jawline, refined facial features, pale flawless porcelain skin, smooth luminous skin, slightly droopy alluring eyes, fine natural lower lashes, delicate double eyelids, long curled eyelashes, straight elegant nose, small nose tip, slightly parted lips, naturally defined cupid's bow, silky glossy hair, soft natural hair layers, wispy face-framing strands, loose strands falling across the forehead and cheeks, delicate slender neck, elegant collarbones, feminine figure, naturally full bust, graceful shoulders, slender arms, refined and sophisticated appearance, mature sensual elegance, soft delicate expression, semi-realistic style, varied line weight",
+        "staffP": "",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-c00862d1c6c1cf7c1b493883",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823675,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "CRT",
+      "fields": {
+        "charP": "solo, 1man, adult male humanoid, 220cm tall,\n[Head]\n(object head:1.6),\n(proportionate CRT monitor head:1.4),\n(CRT monitor replacing entire human head:1.6),\n(featureless curved black glass screen:1.5),\nvintage silver-gray metallic casing,\npurple digital glitches, lavender static, scanlines,\nscratches, small cracks, ventilation slits,\ncontrol buttons, purple power button, barcode sticker,\nno human facial features, no hair, no human ears,\n[Body]\n(natural human neck:1.5),\nfair skin, prominent Adam's apple, thick neck,\nbroad shoulders, muscular V-shaped physique,\nthick muscular torso,\n(extremely large pectoral muscles:1.7),\n(full rounded masculine pectorals:1.6),\n(forward-projecting muscular chest:1.5),\nwide ribcage, defined pectoral separation,\n[Clothing]\n(naturally draped clothing:1.4),\n(non-clinging fabric:1.4),\n[Style]\nKorean webtoon manhwa style,\nsemi-realistic illustration, sharp lineart,\nhighly detailed, masterpiece, best quality\n",
+        "staffP": "tailored black suit jacket, white dress shirt, black necktie",
+        "name": "",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-658fda4a729fabffe14e0552",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823674,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
+    },
+    {
+      "title": "검콩",
+      "fields": {
+        "charP": "1girl, solo, young woman, pale cool skin, oval face, gentle feline almond eyes, charcoal-black irises, (neutral silver-white eyelashes:1.1),  straight light ash-gray eyebrows, soft rosy gradient lips, (tiny dark brown beauty mark below left eye:1.4), soft approachable feminine beauty, (long silky neutral silver-white straight hair:1.5), waist-length, (soft see-through bangs covering the forehead:1.4), eyebrow-length bangs, face-framing strands, fine detailed silky strands, soft sheen,",
+        "staffP": "[glasses]\ndelicate silver bottom-rim semi-rimless glasses, thin silver lower rims, rimless top edges, small narrow rectangular lenses,\n\n[clothes]\nwhite dress shirt, black necktie, fitted black V-neck waistcoat, slim black leather sleeve garters around both upper arms, black high-waisted trousers, (extra-wide-leg trousers:1.4), wide straight silhouette, front pleats, (floor-skimming hems ending just above the ground:1.4), (hems covering shoes with only shoe toes peeking out:1.4), heavy draping fabric,",
+        "name": "검콩",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "id": "ascstaff-95edf0467331de31b15f1386",
+      "cat": "sc",
+      "hidden": true,
+      "images": [],
+      "at": 1798609823673,
+      "char": "gang",
+      "note": "",
+      "noteClr": "sky"
     }
   ],
   "outfits": {
