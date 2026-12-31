@@ -8135,6 +8135,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5y03w",
+      "title": "설온",
+      "images": [],
+      "at": 1798697321996,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1girl, small round face, soft delicate facial features, fair skin, rosy cheeks, large round clear sky-blue eyes, glossy eyes, long eyelashes, pastel sky-blue hair gradually fading into soft pastel pink toward the tips, smooth top-to-bottom ombre gradient, wispy bangs, twin low buns with long braided twin tails, small white lace bows on buns, red ribbon bows at braid ends, fluffy rounded snow leopard ears with pink inner ears and dark gray markings, thick fluffy white snow leopard tail with gray rosette spots, adorable appearance.",
+        "staffP": "",
+        "name": "설온",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
