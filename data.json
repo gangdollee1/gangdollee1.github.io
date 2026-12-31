@@ -8154,6 +8154,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb61h45",
+      "title": "무채",
+      "images": [],
+      "at": 1798697484005,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "girl, white hair, many-layered free-flowing wavy hair, waist-length hair, 5:5 parting showing forehead, symmetrical curtain bangs at the length of the upper eyelid line, clear and vivid gray eyes, wide horizontally with round center, slightly upturned eye corners, long and lush white eyelashes, beautiful, expressionless, pale skin, slim body, voluminous and full hair, detailed and finely textured hair, 7.5-head-tall body proportions, natural adult body proportions, long legs",
+        "staffP": "oversized white button-up shirt, voluminous long sleeves, dropped shoulders, loose sleeves, buttoned cuffs, black tailored V-neck waistcoat, fitted vest, black necktie, high-waisted black wide-leg trousers, double pleated trousers, black leather belt, rectangular silver buckle, loose-fitting slacks, polished black derby shoes, elegant monochrome uniform, androgynous formal fashion, relaxed silhouette, minimalist tailoring, no jacket,",
+        "name": "무채",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
