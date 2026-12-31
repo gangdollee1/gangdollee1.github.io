@@ -8116,6 +8116,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5wx5p",
+      "title": "천류하",
+      "images": [],
+      "at": 1798697271517,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "An exceptionally handsome adult man, strikingly beautiful masculine facial features, refined and symmetrical face, sharp and elegant jawline, high straight nose bridge, perfectly proportioned features,\n\nglossy jet-black hair, naturally layered black hair, soft and slightly tousled hairstyle, gently falling bangs framing the forehead, naturally parted fringe, subtle volume, silky hair texture, effortlessly neat and sophisticated appearance,",
+        "staffP": "",
+        "name": "천류하",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
