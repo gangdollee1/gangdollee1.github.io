@@ -8097,6 +8097,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5wdwf",
+      "title": "이비",
+      "images": [],
+      "at": 1798697246559,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1girl, solo, adult woman, mature and sophisticated appearance, elegant feminine beauty, delicate facial features,\n\n2.5::extremely long jet-black hair extending below the waist, thick voluminous hair, natural layered hairstyle, mostly straight hair with soft flowing waves, light and dense bangs covering the eyebrows, layered face-framing side locks, delicate wispy strands, subtle natural hair sheen::,\n\n2.3::desaturated pale lavender-gray eyes, matching eye colors, elongated cat-like eyes, slightly upturned outer eye corners, long thick black eyelashes, delicate lower eyelashes, natural black eyebrows::,\n\n2::porcelain-white skin, clear translucent complexion, soft natural skin shading, subtle rosy undertones::,\n\ndelicate oval face, softly defined jawline, small elegant nose with a refined nose bridge, naturally full soft pink lips,\n\nslender graceful neck, narrow feminine shoulders, delicate collarbones, naturally slender waist, balanced feminine figure, elegant silhouette, natural body proportions.",
+        "staffP": "",
+        "name": "이비",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
