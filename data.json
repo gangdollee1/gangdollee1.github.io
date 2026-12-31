@@ -7963,6 +7963,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5l8sw",
+      "title": "error404",
+      "images": [],
+      "at": 1798696726736,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "solo, male, slender body, 1.5::curled black goat horns::,red eyes, narrow eyes, 1.5::glasses::, messy bangs covering eyebrows, 1.5::floor-length black hair::, sharp pointed teeth, multiple ear piercings, 1.5::human ears::,demon tail,1.5::",
+        "staffP": "disheveled oversized black suit::, loose-fitting black suit jacket, loosely worn black necktie, white chunky ugly sneakers,",
+        "name": "error404",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
