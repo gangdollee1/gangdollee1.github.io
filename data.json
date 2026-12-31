@@ -8040,6 +8040,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5snuq",
+      "title": "빅츄",
+      "images": [],
+      "at": 1798697072834,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1boy, young handsome mature korean male., 1boy, young handsome mature korea male, 193cm tall, white hair, long almond-shaped eyes, royal Grey eyes, Small and distinct iris, Thin and clean eyeliner , A straight nose, thick lips, a sharp jawline,  tanned skin,\nthick neck, (1.3::A vivid black ink tattoo on the left side of the neck::),\nmusculer body, toned body, well-built physique,anatomically proportional body, A thin and thick waist proportional to the waist.",
+        "staffP": "",
+        "name": "빅츄",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
