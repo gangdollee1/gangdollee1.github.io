@@ -8059,6 +8059,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5tn3i",
+      "title": "우렌",
+      "images": [],
+      "at": 1798697118510,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1.8::fox ears::, 1.7::large fluffy fox ears::, 1.5::upright fox ears::, 1.4::auburn fox ears::, 1.3::cream-colored inner ears::,1.8::1boy::, 1.9::crimson red eyes::, 1.8::deep ruby red irises::, 1.6::vivid red eyes::, 1.4::narrow elegant eyes::,\n1.3::upturned eyes::, 1.7::male::, 1.6::handsome mature man::, 1.5::masculine facial features::, 1.4::adult male::, 1.3::masculine appearance::, 1.3::broad shoulders::, 1.2::defined jawline::, 1.2::masculine body proportions::,\n1.5::auburn hair::, 1.5::very long hair::, 1.4::waist-length hair::, 1.4::fully loose hair::, 1.4::completely untied hair::, 1.4::long flowing wavy hair::, 1.3::soft natural waves::, 1.3::loose cascading curls::, 1.2::voluminous flowing hair::,\n1.2::hair falling freely over both shoulders::,1.2::hair cascading down the back::, 1.2::naturally flowing hair strands::, 1.2::middle-parted hair::, 1.2::curtain bangs::, 1.2::long face-framing bangs::,\n1.2::long face-framing bangs::, 1.1::loose forehead strands::, 1.1::hair ribbon as decoration::,1.7::fluffy fox tail::, 1.5::large bushy fox tail::",
+        "staffP": "",
+        "name": "우렌",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
