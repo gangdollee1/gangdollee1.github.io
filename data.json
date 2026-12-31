@@ -7944,6 +7944,25 @@
       "noteClr": "sky",
       "fields": {},
       "char": "gang"
+    },
+    {
+      "id": "amyb5hw2q",
+      "title": "서린",
+      "images": [],
+      "at": 1798696570274,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "성숙한 여성, 갸름하고 부드러운 얼굴형, 살짝 뾰족한 턱, 다크 그레이 어깨까지 닿는 단발, 풍성한 웨이브 펌, 자연스럽게 헝클어진 머리, 눈가를 덮는 긴 앞머리, 얼굴을 감싸는 웨이브, 여러 방향으로 말린 머리, 길고 살짝 올라간 눈매, 채도 낮은 연보라색 나른하게 반쯤 감긴 눈, 길고 섬세한 속눈썹, 자연스럽고 완만한 눈썹, 작고 섬세한 코, 자연스러운 분홍빛 입술, 밝고 매끄러운 피부, 뺨과 코 주변의 은은한 홍조, 작고 심플한 은색 귀걸이, 나른하고 차분한 분위기, 세련되고 중성적인 이미지, 168cm의 키, 풍만하고 둥근 가슴, 도드라진 쇄골, 여성스러운 늘씬한 몸매",
+        "staffP": "Monochrome corporate uniform, gothic tailoring, androgynous elegance. Black cropped fitted blazer, structured shoulders, sharp lapels, slim sleeves covering wrists, black cuffs. Single leather strap with silver buckle on left lapel. Buttoned white dress shirt, pointed collar, tucked in, black necktie. High-waisted slim straight black slacks, pressed creases, side pockets, extra-long hems covering ankles and boot shafts. Single matte fabric drape from right waistband (viewer-left) to lower calf, opposite side plain, beltless. Laceless black leather ankle boots, pointed toes, low block heels. Matte wool, black and white palette. Full-body front view, hands in pockets, natural anatomy and neck length, semi-realistic anime, gray background. Preserve original appearance.",
+        "name": "서린",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
