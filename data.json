@@ -8078,6 +8078,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5um75",
+      "title": "서연",
+      "images": [],
+      "at": 1798697164001,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "\n1girl, solo, cute woman, waist-length straight black hair, middle part, curtained hair, forehead, large round gentle eyes, deep black eyes, soft droopy eyes, puppy-like eyes, innocent and sweet appearance, adorable facial features, small button nose, cute and charming appearance, petite height, small stature, semi-realistic anime art, delicate thin lineart, soft painterly rendering, muted low-saturation colors, realistic facial anatomy",
+        "staffP": "",
+        "name": "서연",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
