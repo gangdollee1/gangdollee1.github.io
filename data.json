@@ -8192,6 +8192,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb66fq2",
+      "title": "수조",
+      "images": [],
+      "at": 1798697715482,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1woman, Korean, delicate FEMININE beauty, athletic slender body, (slender oval face, short mid-face, soft oval jawline, pale skin:1.7), (short philtrum, short nose:1.2), ridge of the nose and cheeks continues brown freckles, (plump thick lips:1.5), soft matte lips, prominent cupid's bow, defined lip line, (small elongated jet-black irises, narrow slit eyes, fox eye, thin almond-shaped eyes:1.5), (smooth bare white skin above the eyes, clean seamless brow-to-lash area, minimal eye line art:1.5), (sharp upturned outer eye corners, subtle inner epicanthic fold, cool aloof gaze:1.4), thin arched straight black eyebrows, silver earrings, small ear barbell piercings, subtle relaxed half-smile, (long jet-black hair, soft natural root volume, fine slightly tousled texture with airy wispy ends, flowing past the shoulders:1.7), (thin wispy swept bangs face-framing strands falling loosely across the forehead and cheeks:1.7),",
+        "staffP": "",
+        "name": "수조",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
