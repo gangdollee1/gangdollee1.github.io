@@ -7983,6 +7983,25 @@
       },
       "char": "gang",
       "pin": false
+    },
+    {
+      "id": "amyb5nsqb",
+      "title": "error404",
+      "images": [],
+      "at": 1798696845875,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1boy, solo, 190cm의 키, extremely handsome adult man, soft puppy-like appearance, gentle and innocent expression, naturally broad shoulders, moderately broad upper body, slightly muscular build, well-defined chest, subtly thick arms, firm masculine physique, lean waist, balanced body proportions, voluminous naturally tousled wavy chestnut brown hair, long wispy bangs slightly covering forehead, warm brown eyes, thick dark black eyelashes, dark eyebrows, pale porcelain skin, delicate yet masculine facial features, defined jawline, plump soft pink lips, subtle gentle smile",
+        "staffP": "wearing a perfectly tailored pure black formal business suit, solid jet-black two-button suit jacket, matching black tailored trousers, crisp white dress shirt, plain black silk necktie, black leather belt, polished black leather Oxford shoes, no accessories",
+        "name": "error404",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
