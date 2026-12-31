@@ -8173,6 +8173,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb63pk8",
+      "title": "노아",
+      "images": [],
+      "at": 1798697588264,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1boy, solo, adult, mature male, short stature, slim body, fair skin, porcelain skin, smooth skin, thin eyebrows, straight nose, soft jawline, deep-set eyes, glass-like eyes, very long braid, {{white hair}}, {{gradient hair}}, {{aqua hair}}, {{white eyes}}, {{red pupils}}, {{mole under eye}}, {{ball-jointed body}}, {{visible doll joints}}, {{old necklace}}, choker, toned male,140CM",
+        "staffP": "(상의)  \ncrisp white short-sleeved button-up dress shirt, neat pointed collar, neatly tucked-in shirt, slim black necktie, black suspenders worn over the shirt, two visible shoulder straps, suspenders securely attached to the waistband of the shorts with metal clips, fitted and tidy silhouette, black formal suit jacket casually draped over both shoulders, jacket worn without putting arms through sleeves  \n\n(하의) \n black tailored short trousers, elegant formal shorts, three-quarter-length shorts, mid-thigh length, hem ending around mid-thigh, above-knee cut, straight tailored silhouette, slightly loose fit, high-waisted design, clean waistband, belt loops, neat pressed fabric, minimalist formal design \n\n(신발 및 양말)  \nblack formal dress shoes, polished glossy black leather, black glossy leather heeled loafers, rounded toe, single strap across the instep, elegant silver metal buckle detail, moderately high chunky block heels, thick sturdy heels, polished patent leather finish, sleek formal design, classic elegant Mary Jane loafer style, black mid-calf socks, plain black socks reaching mid-calf, socks covering the calves",
+        "name": "노아",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
