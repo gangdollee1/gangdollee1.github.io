@@ -8021,6 +8021,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5quod",
+      "title": "이오",
+      "images": [],
+      "at": 1798696988365,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "1.9::masterpiece, best quality, highly detailed anime illustration, elegant mature anime art style, sophisticated character design, refined lineart, beautiful cel shading::,\n\n1.9::one main character, consistent character design, identical character appearance, adult character proportions, approximately 7.5 to 8 heads tall, naturally proportioned head size, tall and slender body, elongated limbs, long legs, well-defined body silhouette, anatomically balanced proportions::,\n\n2::1boy, adult male::,\n\n1.8::abundant silver-white hair, cold platinum-white hair, richly layered hair, natural volume on top of the head, side hair softly extending outward on both sides, irregular bangs partially covering the forehead and eyebrows, long back hair reaching down to the neck and shoulders::,\n\n1.7::large round gray-blue eyes, vivid teal and orange accents in the irises, delicate eyelashes, calm and slightly expressionless gaze::,\n\n1.8::a vivid red marking drawn on the left side of the face, a short red dotted line starting from the left side of the forehead and running vertically across above the eyebrow, a horizontal red dotted line extending from below the left eye toward the center of the cheek, a short vertical red dotted line near the center of the cheek, a distinctive red dotted-line marking drawn directly on the face, thin and clear red lines, the position, direction, and shape of the marking fixed::,\n\n1.9::a pair of black pointed demon horns rising from the top of the head, long horns curving smoothly upward, a subtle iridescent rainbow sheen at the tips of the horns, the fixed position and shape of the horns maintained::,\n\n1.9::one long and flexible octopus tentacle tail extending from behind the body, deep charcoal black and black overall, the inner side of the tentacle in vivid teal, round suckers regularly arranged along the inner side of the tentacle, suckers with silver rims and teal centers, the tip curling inward in a round shape, smooth and glossy tentacle surface::,\n\n1.9::a small mini marine creature character always appearing at the character's right side, an independent small mascot distinct from the main character, a round and large ivory spherical head, small teal eyes, a small and short teal octopus-shaped body beneath the head, short tentacle-shaped limbs, a cute and simple silhouette, kept as a character separate from the main character::,\n\n1.7::the main character in mature and elegant anime proportions, a realistic adult body structure, long and slender legs, long extended arms, naturally balanced head and body proportions, sophisticated anime character illustration style::,\n\n1.6::only the small marine mascot in cute chibi proportions, a large round head, a very small body, short and small tentacle-shaped limbs, an independent appearance clearly distinct from the main character::,\n\n1.8::a consistent deep emerald green, dark teal, charcoal black, ivory, and antique gold color palette, harmonious color scheme::,",
+        "staffP": "",
+        "name": "이오",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
