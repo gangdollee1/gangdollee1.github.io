@@ -8002,6 +8002,25 @@
         "trait": ""
       },
       "char": "gang"
+    },
+    {
+      "id": "amyb5qaso",
+      "title": "사샤",
+      "images": [],
+      "at": 1798696962600,
+      "cat": "sc",
+      "hidden": false,
+      "note": "",
+      "noteClr": "sky",
+      "fields": {
+        "charP": "adult, male wild cat beastfolk, solo. His only ears are two very tall, wide, rounded animal ears on top of his head, tawny in front, with black backs marked by a single white patch. A long tawny tail with black spots and rings. blonde short hair, Choppy hair, curtained hair, pale gray droopy eyes, pale skin,",
+        "staffP": "",
+        "name": "사샤",
+        "rel": "",
+        "fixed": "",
+        "trait": ""
+      },
+      "char": "gang"
     }
   ],
   "outfits": {
